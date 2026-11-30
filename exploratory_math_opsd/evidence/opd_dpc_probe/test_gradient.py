@@ -17,6 +17,8 @@ def checks():
             assert dpc.sum(-1).abs().max()<=TOL
             assert (dpc.abs()<=g.abs()+TOL).all()
             assert (dpc.abs().sum(-1)+TOL>=scale.abs().sum(-1)).all()
+        near_equal = torch.tensor([[1e-8, -1.5e-8, 0.]])
+        torch.testing.assert_close(gradients(near_equal,cap)[1],near_equal,atol=0,rtol=0)
         scale,dpc=gradients(pair,cap)
         torch.testing.assert_close(dpc,scale,atol=TOL,rtol=0)
         scale,dpc=gradients(asymmetric,cap)

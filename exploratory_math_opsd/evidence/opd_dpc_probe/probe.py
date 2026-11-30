@@ -37,7 +37,10 @@ def gradients(g, cap):
     sp, sn = pos.sum(-1, keepdim=True), neg.sum(-1, keepdim=True)
     mass = torch.minimum(sp, sn)
     tiny = torch.finfo(g.dtype).tiny
-    return scale, pos * (mass / sp.clamp_min(tiny)) - neg * (mass / sn.clamp_min(tiny))
+    limited = pos * (mass / sp.clamp_min(tiny)) - neg * (mass / sn.clamp_min(tiny))
+    # Below the cap both transforms are the identity analytically. Avoid amplifying
+    # FP32 mass imbalance when subtracting two almost identical softmax rows.
+    return scale, torch.where(maximum <= cap, g, limited)
 
 
 def describe(x):
@@ -84,6 +87,7 @@ def position_stats(student_logits, teacher_logits):
         sc, dp = gradients(g,cap)
         norm = sc.norm(dim=-1)*dp.norm(dim=-1)
         cos = (sc*dp).sum(-1)/norm.clamp_min(1e-38)
+        cos = torch.where((largest[:,0] <= cap) & (l1 > 0), 1., cos)
         fields.extend([sc.abs().sum(-1),dp.abs().sum(-1),cos.clamp(-1,1)])
     return torch.stack(fields,1).cpu().numpy()
 
@@ -112,6 +116,14 @@ def report(overall,groups):
         lines.append('至少一档触发位置的平均预算比达到探索性参考值 1.3。进入训练前，应结合上表的全局保留差异和余弦判断其实际价值。')
     else:
         lines.append('三档均未达到触发位置平均预算比 1.3 的参考值。暂缓进入训练，具体保留量与方向差异见上表。')
+    lines.extend(['','|c|触发位置占原始 L1|触发位置中 ρ > 1.3|触发位置 C2 与 ρ 的 Spearman 相关|',
+                  '|---:|---:|---:|---:|'])
+    for cap in CAPS:
+        row=overall[str(cap)]
+        if row['rho_trigger'] and row['c2_rho_trigger_spearman'] is not None:
+            lines.append(f"|{cap}|{row['trigger_raw_l1_share']:.1%}|{row['rho_above']['1.3']:.1%}|"
+                         f"{row['c2_rho_trigger_spearman']:.3f}|")
+    lines.append('')
     lines.append('本诊断只测量固定回答前缀上的梯度分配。准确率收益仍待验证。')
     (HERE/'REPORT.md').write_text('\n'.join(lines)+'\n')
 
