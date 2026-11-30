@@ -1,0 +1,130 @@
+{
+  "OPD-FKL@100": {
+    "aime24": {
+      "layout": "4xTP1",
+      "sha256": "b9015c2de4164402a8a0c3629f5bc8885a7e32ac2b9d3bc1c6d4825f0e21b414",
+      "adapter_sha256": "d8fd6317cac9f9827b6d7af3cda94c76410d9e40d38f88c579bf6a1677bb9925",
+      "wall_seconds": 4308.211539882999,
+      "rate": 58.888888888888886
+    },
+    "nonthinking": {
+      "config": {
+        "enable_thinking": false,
+        "adapter": "/mnt/data/ForkAudit/math-opsd/run/OPD-FKL/checkpoint-100",
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "max_new_tokens": 16384,
+        "seed": 1001,
+        "val_n": 2
+      },
+      "data_sha256": "35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132",
+      "adapter_sha256": "d8fd6317cac9f9827b6d7af3cda94c76410d9e40d38f88c579bf6a1677bb9925",
+      "evaluator_sha256": "3e41466b7cf971bcefa8cf53275e78639b79e94b816d6665d044b25f65076450",
+      "answers": 1000,
+      "accuracy_percent": 73.9,
+      "mean_tokens": 1263.865,
+      "truncated_pct": 1.0,
+      "wall_seconds": 653.3286619649989,
+      "answers_sha256": "1dc5e0e3e9fcb070bef4dea3110104d8166a52332e8909337d8411369ce84d40"
+    }
+  },
+  "OPD-FKL@200": {
+    "aime24": {
+      "layout": "4xTP1",
+      "sha256": "d4600327bc987e4622282499a138263738551a583fe825ac514b5d386e35a8a2",
+      "adapter_sha256": "480cb9777fe08d373a52c3e9ee0d3e9b42e7b3ea1e986c26221be5ffbc7e3d03",
+      "wall_seconds": 4479.516472214997,
+      "rate": 53.611111111111114
+    },
+    "nonthinking": {
+      "config": {
+        "enable_thinking": false,
+        "adapter": "/mnt/data/ForkAudit/math-opsd/run/OPD-FKL/checkpoint-200",
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "max_new_tokens": 16384,
+        "seed": 1001,
+        "val_n": 2
+      },
+      "data_sha256": "35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132",
+      "adapter_sha256": "480cb9777fe08d373a52c3e9ee0d3e9b42e7b3ea1e986c26221be5ffbc7e3d03",
+      "evaluator_sha256": "3e41466b7cf971bcefa8cf53275e78639b79e94b816d6665d044b25f65076450",
+      "answers": 1000,
+      "accuracy_percent": 74.9,
+      "mean_tokens": 1262.324,
+      "truncated_pct": 0.6,
+      "wall_seconds": 657.4005030829976,
+      "answers_sha256": "8df94e2064baca0c09c6091f8ce697f1bb3516e0e3b89c41d0ee4aeee8ed8fb9"
+    }
+  },
+  "OPD-RKL32@100": {
+    "aime24": {
+      "layout": "4xTP1",
+      "sha256": "c4761536814cb47853bcb9069ca96ac88f3c3fbcf9ee9ee1e7e914cc833bf4fd",
+      "adapter_sha256": "14de2416ba21f13d8a1180285ab2038a73bc8f0bf2ca2edf5c9a69d15a3e4029",
+      "wall_seconds": 3752.0581105679994,
+      "rate": 51.666666666666664
+    },
+    "nonthinking": {
+      "config": {
+        "enable_thinking": false,
+        "adapter": "/mnt/data/ForkAudit/math-opsd/run/OPD-RKL32/checkpoint-100",
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "max_new_tokens": 16384,
+        "seed": 1001,
+        "val_n": 2
+      },
+      "data_sha256": "35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132",
+      "adapter_sha256": "14de2416ba21f13d8a1180285ab2038a73bc8f0bf2ca2edf5c9a69d15a3e4029",
+      "evaluator_sha256": "3e41466b7cf971bcefa8cf53275e78639b79e94b816d6665d044b25f65076450",
+      "answers": 1000,
+      "accuracy_percent": 74.2,
+      "mean_tokens": 1200.651,
+      "truncated_pct": 0.9,
+      "wall_seconds": 664.2390520980007,
+      "answers_sha256": "f6f133e3de139ba0b22f445ffdb850dd7a19972b58dd6a376322bfe0d77123ca"
+    }
+  },
+  "OPD-RKL32@200": {
+    "aime24": {
+      "layout": "4xTP1",
+      "sha256": "44cc887747f2e32ddbe10b1cb4f8273a30b35357ecdbbee4d27d99fadb7de037",
+      "adapter_sha256": "a74d96ad7f2774baf7f0df463dc7d3be00ce257d314c9381f5c45b956a86217e",
+      "wall_seconds": 3473.6533969309967,
+      "rate": 55.0
+    },
+    "nonthinking": {
+      "config": {
+        "enable_thinking": false,
+        "adapter": "/mnt/data/ForkAudit/math-opsd/run/OPD-RKL32/checkpoint-200",
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "max_new_tokens": 16384,
+        "seed": 1001,
+        "val_n": 2
+      },
+      "data_sha256": "35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132",
+      "adapter_sha256": "a74d96ad7f2774baf7f0df463dc7d3be00ce257d314c9381f5c45b956a86217e",
+      "evaluator_sha256": "3e41466b7cf971bcefa8cf53275e78639b79e94b816d6665d044b25f65076450",
+      "answers": 1000,
+      "accuracy_percent": 73.2,
+      "mean_tokens": 1191.813,
+      "truncated_pct": 1.1,
+      "wall_seconds": 667.402466528998,
+      "answers_sha256": "a1b1e53131aea9d7ce551a5ce0812f964b5029378e4ba428cc070fcde23fdb37"
+    }
+  }
+}
