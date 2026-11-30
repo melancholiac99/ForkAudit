@@ -48,16 +48,21 @@ def ordinary_loss(tr,model,inputs,return_outputs=False,num_items_in_batch=None):
     o=model(**kw,output_hidden_states=True,logits_to_keep=1)
     sh=o.hidden_states[-1][mask]
     del o
-    def block(h,target_hidden):
+    def block(h,target_hidden,base_hidden):
+        student_logits=head(h)
         with torch.no_grad():
-            target=teacher.lm_head(target_hidden).float()
-        return loss_rows(head(h).float(),target,arm).sum()
+            target_logits=teacher.lm_head(target_hidden)
+        loss=loss_rows(student_logits.float(),target_logits.float(),arm).sum()
+        with torch.no_grad():
+            counts=metrics(student_logits,target_logits,head(base_hidden),tr.eos)
+        return loss,counts
+
     total=sh.new_zeros((),dtype=torch.float32)
     for i in range(0,len(sh),32):
         a,z,b=[h[i:i+32] for h in (sh,th,bh)]
-        total=total+checkpoint(block,a,z,use_reentrant=False)
-        with torch.no_grad():
-            tr.counts[4:]+=metrics(head(a),teacher.lm_head(z),head(b),tr.eos)
+        value,counts=checkpoint(block,a,z,b,use_reentrant=False)
+        total=total+value
+        tr.counts[4:]+=counts
     tr.counts[3]+=len(sh)
     loss=total/len(sh)
     return (loss,{'loss':loss}) if return_outputs else loss
