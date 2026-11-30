@@ -51,6 +51,8 @@ def evaluate_all():
 
 
 def audits():
+    # Isolated CPU dependency used by the archived suffix-array audit.
+    sys.path.insert(0,str(WORK/'cpu-libs'))
     path=HERE.parent/'trajectory_audit/lambda_efficiency'
     sys.path.insert(0,str(path))
     import measure, summarize
