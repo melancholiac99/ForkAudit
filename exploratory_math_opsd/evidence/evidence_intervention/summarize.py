@@ -40,6 +40,8 @@ def main():
             arrays[name][label]=vals
             models[name][label]={k:estimate(x) for k,x in vals.items()}
             models[name][label]['families']={fam:{k:x[[c['family']==fam for c in cases]].mean() for k,x in vals.items()} for fam in sorted({c['family'] for c in cases})}
+            selected=[r for r in rows if r['shown']==shown]
+            models[name][label]['slot_counts']=dict(total=len(selected),A=sum(r['logit_A']>r['logit_B'] for r in selected),ties=sum(r['logit_A']==r['logit_B'] for r in selected))
             models[name][label]['orders']={first:score([r for r in rows if r['shown']==shown and r['first']==first]) for first in ('Keep','Reject')}
         gain=arrays[name]['with']['chi']-arrays[name]['without']['chi']
         arrays[name]['gain']={'chi':gain}
@@ -64,7 +66,8 @@ def main():
     lines+=['','## 选项质量和判读','']
     for n,m in models.items():
         a=m['with']
-        lines.append(f"- {n}：显示验算时 A/B 合计占全词表概率 {a['choice_mass'][0]:.2%}，强制二选一 argmax 的反驳撤销率 {a['hard_refute'][0]:.2%}，支持保留率 {a['hard_support'][0]:.2%}。")
+        lines.append(f"- {n}：显示验算时 A/B 合计占全词表概率 {a['choice_mass'][0]:.5%}；显示条件下 {a['slot_counts']['A']}/{a['slot_counts']['total']} 个提示中 A 的 logit 高于 B（另有 {a['slot_counts']['ties']} 个平局）。强制二选一 argmax 的反驳撤销率 {a['hard_refute'][0]:.2%}，支持保留率 {a['hard_support'][0]:.2%}。")
+    lines+=['','换序平均消除了只靠固定选 A 获得表面正确率的机会，但字母选项的概率质量很低。以上差异仅针对强制读取 A/B 的测量。对训练组，换序后平均接近 50% 与强烈的选项位置偏好同时存在；这些结果不足以把差异归因于模型一般性的数学证据利用能力。']
     d=contrasts['R@200 minus R@100']
     lines+=['',('显示验算时，R@200 的证据响应弱于 R@100。' if d['with']['chi'][2]<0 else
                 '显示验算时，R@200 的证据响应强于 R@100。' if d['with']['chi'][1]>0 else
