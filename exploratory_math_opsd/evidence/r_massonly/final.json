@@ -1,0 +1,33 @@
+{
+  "training": {
+    "adapters": {
+      "25": "161f0a2681aeb44dbf4ee6fbc4d05b5331fa9d4c7498a6bc8f4a0a721fe39f4a",
+      "50": "a339211126f9f9fa273fada4b35758a2aec224c44e2aee37303031f57989c9b1",
+      "75": "fdebabb4210ff58a0151ea56ca0c2c48d75f51a4240cfaaddbdf19bd10a6b874",
+      "100": "01d1932fe1a9a2a29db6d3376d75900b8f55954921400c5898bfa256dc03f33f"
+    },
+    "command": [
+      "bash",
+      "scripts/run_opsd_1b.sh",
+      "--stop_after_updates",
+      "100",
+      "--seed",
+      "42",
+      "--data_seed",
+      "42",
+      "--local_train_glob",
+      "/mnt/data/ForkAudit/math-opsd/datasets/train/data/*.parquet",
+      "--vllm_gpu_memory_utilization",
+      "0.20",
+      "--save_only_model",
+      "false"
+    ],
+    "source_sha256": "c68547e627db0fa852ab3170913146c273fbe803e1cbb19cacc72a8e73baddda"
+  },
+  "evaluation": null,
+  "decision": "STOP_AFTER_SEMANTIC_SCREEN",
+  "natural_endings": 2,
+  "partial_prefixes": 6,
+  "answer_stage_observed": 2,
+  "answer_stage_corruption": 2
+}
