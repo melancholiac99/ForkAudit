@@ -1,0 +1,53 @@
+{
+  "positions": 76525,
+  "trajectories": 100,
+  "regret_nats": {
+    "p0": 0.0,
+    "p10": 0.0,
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "p90": 0.11363635957241058,
+    "p95": 1.1363636255264282,
+    "p99": 3.295454502105713,
+    "p100": 16.02272605895996
+  },
+  "thresholds": {
+    "2.0": {
+      "triggered": 100,
+      "never_triggered": 0,
+      "first_position_1based_triggered_only": {
+        "p0": 1.0,
+        "p10": 5.0,
+        "p25": 13.75,
+        "p50": 33.0,
+        "p75": 69.0,
+        "p90": 107.10000000000001,
+        "p95": 132.39999999999998,
+        "p99": 279.1600000000011,
+        "p100": 493.0
+      },
+      "retained_tokens": 5218,
+      "pooled_strict_prefix_fraction": 0.06818686703691604,
+      "mean_trajectory_prefix_fraction": 0.07724439851515102
+    },
+    "3.0": {
+      "triggered": 99,
+      "never_triggered": 1,
+      "first_position_1based_triggered_only": {
+        "p0": 4.0,
+        "p10": 10.8,
+        "p25": 25.5,
+        "p50": 68.0,
+        "p75": 115.5,
+        "p90": 271.80000000000007,
+        "p95": 377.79999999999984,
+        "p99": 710.2599999999998,
+        "p100": 772.0
+      },
+      "retained_tokens": 10562,
+      "pooled_strict_prefix_fraction": 0.1380202548186867,
+      "mean_trajectory_prefix_fraction": 0.15229471142128026
+    }
+  }
+}
