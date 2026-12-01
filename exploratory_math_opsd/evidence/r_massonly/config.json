@@ -1,0 +1,29 @@
+{
+  "model": "Qwen3-1.7B",
+  "start": "initial base, new LoRA and optimizer",
+  "seed": 42,
+  "data_seed": 42,
+  "temperature": 1.1,
+  "cap": 0.05,
+  "updates": 100,
+  "save_steps": 25,
+  "rollout_limit": 1024,
+  "effective_batch": 32,
+  "per_device_batch": 4,
+  "gradient_accumulation": 2,
+  "lora_r": 64,
+  "lora_alpha": 128,
+  "learning_rate": 5e-06,
+  "max_grad_norm": 0.1,
+  "schedule": "historical 30-epoch linear schedule stopped at update 100",
+  "sampling": "R official vLLM",
+  "vllm_memory_fraction": 0.2,
+  "eval": "AIME24 thinking, 30x12, four TP1 engines, 38912 tokens, seed 1001",
+  "bootstrap": [
+    10000,
+    20261124
+  ],
+  "objective": "conditional fitting plus zero-sum piecewise-constant group migration",
+  "precision": "FP32 masked logsumexp",
+  "norm": "temperature-scaled logits"
+}
