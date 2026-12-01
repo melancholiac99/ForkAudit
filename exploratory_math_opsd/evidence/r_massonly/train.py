@@ -26,7 +26,7 @@ def train():
     cfg=json.loads((HERE/'config.json').read_text())
     src=WORK/'source'
     shutil.copytree(ROOT/'source',src,dirs_exist_ok=True,ignore=shutil.ignore_patterns('.git','__pycache__'))
-    for f in ('objective.py','runtime.py'):
+    for f in ('objective.py','runtime.py','review_batch.py'):
         shutil.copy(HERE/f,src/f)
     p=src/'opsd_trainer.py'
     text=p.read_text()
