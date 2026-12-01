@@ -65,7 +65,7 @@ def audit(ds, name, levels):
     milestone(HERE,f'Audit {name} on {ds}',[f'{ds}_{name}.jsonl.gz','paired.json','summary.json'])
 
 
-def main():
+def archive_training():
     out=WORK/ARM
     hashes={}
     for k in range(25,201,25):
@@ -78,6 +78,11 @@ def main():
     with (out/'train.log').open('rb') as src,gzip.open(HERE/'train.log.gz','wb') as dst:
         shutil.copyfileobj(src,dst)
     milestone(HERE,'Archive completed FC-OPD-FKL training',['checkpoint_hashes.json','train.log.gz'])
+    return hashes
+
+
+def main():
+    hashes=archive_training()
     subprocess.run([sys.executable,str(HERE/'fixed.py')],check=True)
     milestone(HERE,'Measure FC checkpoints on the original fixed prefixes',['fixed_probe.json'])
     assert sha(DATA/'test.jsonl')==DIGEST
@@ -118,4 +123,7 @@ def main():
 
 
 if __name__=='__main__':
-    main()
+    if (HERE/'CANCEL_EVAL.md').exists():
+        archive_training()
+    else:
+        main()
