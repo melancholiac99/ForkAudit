@@ -1,0 +1,9 @@
+# Origin of the apparent orthogonality in clipped OPSD
+
+Post-hoc frozen-prefix diagnostic after TCR and MassOnly. Reuse the first 100 numerically sorted question IDs of the archived 1,500-question probe, all their answer positions, BF16 archived teacher/base hidden states and checkpoint forwards as in repulsion_probe; full-vocabulary FP64 temperature-1.1 probabilities and diagnostics. States B and original R at 25,50,75,100,200. Validate input archives and adapters. Use both q(log q−log p)>0.05 and the base model's fixed mask. No sampling, training or test evaluation.
+
+For nonzero gradients report signed and absolute cosine, sign fractions, |cos|≤0.1 and norm-product-weighted cosine. Record exact zero norms separately. Compute direction cos(q_U−p_U,p_U), geometry ||p_U||/sqrt(||p_U||²+||p_A||²), and verify their product independently against the full-gradient cosine. Report means and P10/25/50/75/90. For fixed A0 pair B and each later state on their common valid positions and decompose change into mean geometry × direction change plus mean direction × geometry change (within each position).
+
+Measure Cq, Cp, E and S=Cq−Cp−E and verify dot(gU,gG)=q(U)²p(A)S/2. Report concentration statistics including empty-set rows where U is defined, plus the nonzero-gradient rows used to interpret orthogonality. On matched rows inspect |S|, norms and conditional concentration relative to 1/|U|. Preserve per-position scalars, question IDs, token offsets and denominators.
+
+A falling absolute direction cosine supports directional decoupling. Stable direction with declining geometry supports attenuation. Small signed but substantial absolute cosine supports cancellation. Differences between dynamic and fixed masks indicate a contribution from mask selection. Explanations may coexist; no accuracy fit, thresholds tuned to results or optimization claim.
