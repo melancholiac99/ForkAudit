@@ -82,9 +82,17 @@ def main(r100_only=False):
             label=f'{field}: R@100 minus {model}'
             paired[label]=dict(difference=float(ds.mean()),interval=ci.tolist(),same_seed_disagreements=flips)
             report.append(f'- {label}, {100*ds.mean():+.2f} pp (95% question interval {100*ci[0]:+.2f} to {100*ci[1]:+.2f}).')
+    report.extend(['', '## Paired disagreements', '',
+                   'Each count is for a shared prefix and seed. Columns count outcomes in opposite directions. The intervals above resample whole questions.', '',
+                   '| Endpoint and comparison | Prefix source | R@100 only | Comparator only |',
+                   '|---|---|---:|---:|'])
+    for label, result in paired.items():
+        for source, (left, right) in result['same_seed_disagreements'].items():
+            report.append(f'| {label} | {source} | {left} | {right} |')
+    report.extend(['', 'Two matched examples show correction of a counting multiplicity and a failure in final arithmetic. [Case review](DISCORDANT_CASES.md)'])
     pilot.put(HERE/'results.json',dict(cells=cells,paired=paired,rows=rows,prefixes_sha256=pilot.sha(HERE/'prefixes.json'),archives={p.name:pilot.sha(p) for p in parts}))
     (HERE/'REPORT.md').write_text('\n'.join(report)+'\n')
-    subprocess.run([sys.executable,str(HERE.parent.parent/'fc_opd_fkl/publish.py'),'Archive expanded crossed continuations and paired question-level results','REPORT.md','results.json',*manifest_parts,*[p.name for p in sorted(HERE.glob('speed-*.json'))],*[p.name for p in parts]],cwd=HERE,check=True)
+    subprocess.run([sys.executable,str(HERE.parent.parent/'fc_opd_fkl/publish.py'),'Archive expanded crossed continuations and paired question-level results','REPORT.md','DISCORDANT_CASES.md','results.json','run.sh','score.py',*manifest_parts,*[p.name for p in sorted(HERE.glob('speed-*.json'))],*[p.name for p in parts]],cwd=HERE,check=True)
 
 
 if __name__=='__main__':
