@@ -174,6 +174,13 @@ def run(model, lane):
                 if phase == len(widths):
                     width = max(rates, key=lambda k: sum(rates[k]) / len(rates[k]))
                     print(f'selected width={width} measurements={rates}', flush=True)
+                    if width == 16 and 18 not in rates:
+                        # Only test a wider queue when the previous increase
+                        # improved throughput. Compare concurrent workloads
+                        # in reversed order on the two lanes.
+                        widths += (16, 18, 18, 16) if lane == 0 else (18, 16, 16, 18)
+                        rates = {16: [], 18: []}
+                        width = widths[phase]
                 else:
                     width = widths[phase]
                 window_start = now
