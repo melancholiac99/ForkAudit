@@ -8,13 +8,21 @@ from statistics import mean
 from expand import HERE, SEEDS, np, pilot, scoring
 
 
-def main():
+def main(r100_only=False):
+    models = (pilot.MODELS[0],) if r100_only else pilot.MODELS
     tok = pilot.AutoTokenizer.from_pretrained(pilot.BASE, local_files_only=True)
     metric = pilot.grader()
     prefixes = {r['id']: r for r in pilot.read(HERE/'prefixes.json')['records']}
+    # Store byte-exact manifest chunks within the GitHub connector upload limit.
+    manifest_parts = []
+    with (HERE/'prefixes.json').open('rb') as stream:
+        while block := stream.read(800_000):
+            name = f'prefixes.json.part{len(manifest_parts):03}.gz'
+            (HERE/name).write_bytes(gzip.compress(block, mtime=0))
+            manifest_parts.append(name)
     rows = []
     seen = set()
-    parts = sorted(HERE.glob('*-*-*.jsonl.gz'))
+    parts = sorted(path for m in models for path in HERE.glob(f'{m}-*-*.jsonl.gz'))
     for path in parts:
         with gzip.open(path, 'rt') as f:
             for line in f:
@@ -33,7 +41,7 @@ def main():
                 rows.append(dict(id=r['id'],question=r['question'],source=r['source'],model=row['model'],seed=row['seed'],
                                  correct=bool(scoring.grade_answer(pred,r['gold'])),hit=bool(hits),first_hit_tokens=first,
                                  remaining=len(row['ids']),missing=pred is None,cap=row['finish']=='length',natural=row['finish']=='stop'))
-    assert seen == {(i,m,s) for i in prefixes for m in pilot.MODELS for s in SEEDS}
+    assert seen == {(i,m,s) for i in prefixes for m in models for s in SEEDS}
     questions = {s:{r['question'] for r in rows if r['source']==s} for s in pilot.SRC}
     shared = sorted(set.intersection(*questions.values()))
     cells = {}
@@ -41,7 +49,7 @@ def main():
               '| Source | Model | First hits / 200 | Correct / 200 | Mean remaining | Mean distance among hits | Missing | Capped |',
               '|---|---|---:|---:|---:|---:|---:|---:|']
     for source in pilot.SRC:
-        for model in pilot.MODELS:
+        for model in models:
             cell = [r for r in rows if (r['source'],r['model'])==(source,model)]
             hits = [r['first_hit_tokens'] for r in cell if r['hit']]
             d = {k:sum(r[k] for r in cell) for k in ('hit','correct','missing','cap','natural')}
@@ -49,6 +57,15 @@ def main():
             hmean = f'{mean(hits):.1f}' if hits else 'NA'
             report.append(f"| {source} | {model} | {len(hits)} | {d['correct']} | {mean(r['remaining'] for r in cell):.1f} | {hmean} | {d['missing']} | {d['cap']} |")
     report += ['',f'Eligible prefixes selected from {len(set.union(*questions.values()))}/30 questions, including {len(shared)} shared across sources. Comparative intervals below weight shared questions equally and sources equally within question. Each prefix contributes both samples.','']
+    if r100_only:
+        assert len(rows) == 400 and len(prefixes) == 200
+        report[0] += ' — R@100 interim results'
+        report = report[:-2]
+        report += ['', 'All 400 R@100 continuations are accounted for. The two rows condition on different prefix sources. Cross-model comparisons will follow when the other models finish. Reconstruct the original prefix manifest with `gzip -dc prefixes.json.part*.gz > prefixes.json`; its SHA-256 is recorded in r100_results.json.']
+        pilot.put(HERE/'r100_results.json',dict(cells=cells,rows=rows,prefixes_sha256=pilot.sha(HERE/'prefixes.json'),archives={p.name:pilot.sha(p) for p in parts}))
+        (HERE/'R100_REPORT.md').write_text('\n'.join(report)+'\n')
+        subprocess.run([sys.executable,str(HERE.parent.parent/'fc_opd_fkl/publish.py'),'Publish all 400 expanded R@100 long-prefix continuations and scores','R100_REPORT.md','r100_results.json','score.py',*manifest_parts,*[p.name for p in parts]],cwd=HERE,check=True)
+        return
     paired = {}
     for field in ('hit','correct'):
         for model in pilot.MODELS[1:]:
@@ -67,8 +84,11 @@ def main():
             report.append(f'- {label}, {100*ds.mean():+.2f} pp (95% question interval {100*ci[0]:+.2f} to {100*ci[1]:+.2f}).')
     pilot.put(HERE/'results.json',dict(cells=cells,paired=paired,rows=rows,prefixes_sha256=pilot.sha(HERE/'prefixes.json'),archives={p.name:pilot.sha(p) for p in parts}))
     (HERE/'REPORT.md').write_text('\n'.join(report)+'\n')
-    subprocess.run([sys.executable,str(HERE.parent.parent/'fc_opd_fkl/publish.py'),'Archive expanded crossed continuations and paired question-level results','REPORT.md','results.json','prefixes.json',*[p.name for p in sorted(HERE.glob('speed-*.json'))],*[p.name for p in parts]],cwd=HERE,check=True)
+    subprocess.run([sys.executable,str(HERE.parent.parent/'fc_opd_fkl/publish.py'),'Archive expanded crossed continuations and paired question-level results','REPORT.md','results.json',*manifest_parts,*[p.name for p in sorted(HERE.glob('speed-*.json'))],*[p.name for p in parts]],cwd=HERE,check=True)
 
 
 if __name__=='__main__':
-    main()
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--r100-only", action="store_true")
+    main(parser.parse_args().r100_only)
