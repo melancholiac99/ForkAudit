@@ -16,8 +16,10 @@ from launch import validate_checkpoint, sha, save
 
 def link(alias,dest):
     dest.mkdir(parents=True,exist_ok=True)
-    if not alias.exists():
+    try:
         alias.symlink_to(dest,target_is_directory=True)
+    except FileExistsError:
+        pass
     assert alias.resolve()==dest
 
 
