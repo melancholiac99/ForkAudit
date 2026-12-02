@@ -41,5 +41,15 @@ def main():
     assert all(git('rev-parse',head+':'+prefix+f)==h for f,h in blobs.items())
     save(WORK/'delivery.json',dict(commit=head,blobs=blobs))
     print('Verified final delivery',head,flush=True)
+    # Give the research session the immutable report link while the host is still reachable.
+    message = ('本实验已完成，远端文件已逐项核验。请把最终结果和固定链接告知研究者。'
+               '收尾脚本随后自动保盘退租。链接 https://github.com/melancholiac99/ForkAudit/blob/'
+               + head + '/' + prefix + 'REPORT.md')
+    try:
+        subprocess.run(['/root/.local/bin/codex', 'exec', 'resume',
+                        (WORK/'report-thread').read_text().strip(),message],
+                       cwd='/root/ForkAudit',timeout=90,check=True)
+    except (OSError, subprocess.SubprocessError) as err:
+        print('Completion notification:',type(err).__name__,flush=True)
 
 if __name__=='__main__':main()
