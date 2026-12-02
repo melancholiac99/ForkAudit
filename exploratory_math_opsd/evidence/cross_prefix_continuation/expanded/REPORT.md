@@ -34,3 +34,5 @@ Each count is for a shared prefix and seed. Columns count outcomes in opposite d
 | correct: R@100 minus R-noclip@100 | R-extension@200 | 9 | 13 |
 
 Two matched examples show correction of a counting multiplicity and a failure in final arithmetic. [Case review](DISCORDANT_CASES.md)
+
+[Interpretation of the expanded study](INTERPRETATION.md)
