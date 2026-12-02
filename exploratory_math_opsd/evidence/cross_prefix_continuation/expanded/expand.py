@@ -10,7 +10,10 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import evaluate as pilot
-import analyze as scoring
+import importlib.util
+spec = importlib.util.spec_from_file_location('cross_prefix_scoring', HERE.parent / 'analyze.py')
+scoring = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(scoring)
 
 SEEDS = (2002, 3003)
 
