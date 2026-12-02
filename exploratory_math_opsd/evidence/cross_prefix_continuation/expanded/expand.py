@@ -134,8 +134,11 @@ def run(model, lane):
         pack(start,seed)
     if not pending:
         return
-    llm, _ = official.load_vllm_model(str(pilot.BASE),str(ck),gpu_memory_utilization=.90,
-                                      tensor_parallel_size=1,max_model_len=40960,enable_thinking=True)
+    from decode_speed import choose, executor
+    backend = choose(model,lane) if model != 'R@100' else 'mp'
+    with executor(official,backend):
+        llm, _ = official.load_vllm_model(str(pilot.BASE),str(ck),gpu_memory_utilization=.90,
+                                          tensor_parallel_size=1,max_model_len=40960,enable_thinking=True)
     engine = llm.llm_engine
     req = LoRARequest('checkpoint_lora',1,str(ck))
     engine.add_lora(req)
