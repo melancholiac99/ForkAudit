@@ -143,10 +143,42 @@ def run(model, lane):
     configs = {seed:SamplingParams(n=1,seed=seed,temperature=1.,top_p=.95,top_k=-1,min_p=0.,
                                    presence_penalty=0.,max_tokens=pilot.LIMIT-pilot.CUT,
                                    output_kind=RequestOutputKind.FINAL_ONLY) for seed in SEEDS}
+    # Count emitted IDs even for requests still in flight. FINAL_ONLY disk
+    # output otherwise makes short timing windows depend on completion lengths.
+    emitted = 0
+    process_outputs = engine.output_processor.process_outputs
+    def count_outputs(outputs, *args, **kwargs):
+        nonlocal emitted
+        emitted += sum(len(o.new_token_ids) for o in outputs)
+        return process_outputs(outputs, *args, **kwargs)
+    engine.output_processor.process_outputs = count_outputs
+
+    widths = (14, 16, 16, 14) if lane == 0 else (16, 14, 14, 16)
+    phase = 0
+    width = widths[phase]
+    rates = {14: [], 16: []}
+    window_start = time.monotonic()
+    sample_start = None
     cursor = completed = 0
     started = time.monotonic()
     while cursor < len(pending) or active:
-        while cursor < len(pending) and len(active) < 14:
+        if phase < len(widths) and cursor < len(pending):
+            now = time.monotonic()
+            if sample_start is None and now - window_start >= 90 and len(active) <= width:
+                sample_start = (now, emitted)
+            if sample_start is not None and now - sample_start[0] >= 180:
+                rate = (emitted - sample_start[1]) / (now - sample_start[0])
+                rates[width].append(rate)
+                print(f'width={width} measured_output_tokens_per_second={rate:.1f}', flush=True)
+                phase += 1
+                if phase == len(widths):
+                    width = max(rates, key=lambda k: sum(rates[k]) / len(rates[k]))
+                    print(f'selected width={width} measurements={rates}', flush=True)
+                else:
+                    width = widths[phase]
+                window_start = now
+                sample_start = None
+        while cursor < len(pending) and len(active) < width:
             index,seed = pending[cursor]
             record = records[index]
             key = f'{index}-{seed}'
