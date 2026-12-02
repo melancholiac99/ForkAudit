@@ -121,6 +121,25 @@ def main():
         metrics=[a['global_metrics'] for a in rs];first=rs[0];b=first['buckets']
         report.append(f"|{state}|{np.mean([v['removed_to_retained'] for v in metrics]):.3f}|{np.mean([v['retained_removed_cosine'] for v in metrics]):.3f}|{np.mean([v['full_retained_cosine'] for v in metrics]):.3f}|{max(v['identity_relative_error'] for v in metrics):.4f}|{b['[0,.25)'][0]/sum(x[0] for x in b.values()):.2%}|{metrics[0]['bins']['[0,.25)']['signed_projection']:.3f}|")
     report+=['','Budget curves rescore the same generated answers after truncation. Layer statistics, signed bucket projections, row counts and teacher/checkpoint fingerprints accompany this report. AdamW counterfactual steps were optional and omitted. Existing comparisons use one training seed; uncertainty across training seeds is unmeasured.']
+    report+=['','## Mechanism and budget','']
+    for ds in TASKS:
+        effects=final[ds]['effects']
+        w,t=(effects['score'][name] for name in ('W_given_q','T_given_1'))
+        def fmt(x):
+            return f"{x['estimate']:+.2f} pp [{x['ci95'][0]:+.2f}, {x['ci95'][1]:+.2f}]"
+        report.append(f"On {ds}, changing only the position weight relative to Noclip gave {fmt(w)}. Changing only the teacher target gave {fmt(t)}. The interaction was {fmt(effects['score']['interaction'])}.")
+        for field in ('W_main','T_main'):
+            x=effects['budget'][field]
+            report.append(f"The {field} accuracy effect at the shortest archived budget was {x['estimate'][0]:+.2f} pp [{x['ci95'][0][0]:+.2f}, {x['ci95'][1][0]:+.2f}], compared with {fmt(effects['score'][field])} at the full budget.")
+        report.append('')
+    supported=[ds for ds in TASKS if final[ds]['effects']['score']['W_given_q']['ci95'][0]>0]
+    report.append('Weight-only improved on its full-FKL control with a positive paired lower bound in '+(', '.join(supported) if supported else 'neither evaluation')+'. '
+                  'A position-shuffle follow-up would address the value of assigning each weight to its specific position. These two runs also change the overall gradient magnitude and the subsequent on-policy rollouts.')
+    report+=['','## Fixed-prefix comparison','','|Model|Content positions|Entropy (nat)|Teacher FKL (nat)|Teacher top-1 agreement|','|---|---:|---:|---:|---:|']
+    for arm,x in probe.items():
+        v=x['metrics']['content']
+        report.append(f"|{arm}|{v['positions']}|{v['entropy']:.4f}|{v['teacher_KL']:.4f}|{v['teacher_top1_agreement']:.2%}|")
+    report+=['','The LoRA audit measures aggregate gradients before optimizer preconditioning. The signed projections describe alignment with the full batch gradient. Loss of alignment alone does not establish harm to accuracy.']
     save(HERE/'per_question.json',per)
     save(HERE/'final.json',dict(tasks=final,training='training.json',parameter_audit='parameter_gradients.json',fixed_probe='fixed_probe.json'))
     (HERE/'REPORT.md').write_text('\n'.join(report)+'\n')
