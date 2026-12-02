@@ -3,6 +3,7 @@ import gzip
 import json
 import random
 import sys
+import time
 from pathlib import Path
 
 import numpy as np
@@ -80,13 +81,18 @@ def select():
 def run(model, lane):
     from vllm import SamplingParams
     from vllm.lora.request import LoRARequest
+    from vllm.sampling_params import RequestOutputKind
     import evaluate_math as official
     arm, step = model.split('@')
     ck = pilot.ROOT / f'run/{arm}/checkpoint-{step}'
     digest = pilot.sha(ck/'adapter_model.safetensors')
     assert digest == pilot.read(pilot.ROOT/f'run/evaluation/{model}/aime24/1001.receipt.json')['adapter_sha256']
     records = pilot.read(HERE/'prefixes.json')['records'][lane::2]
-    llm = None
+    cache = HERE / '.completed' / model / str(lane)
+    cache.mkdir(parents=True, exist_ok=True)
+    shards = {}
+    pending = []
+    active = {}
     for start in range(0, len(records), 10):
         batch = records[start:start+10]
         for seed in SEEDS:
@@ -95,22 +101,73 @@ def run(model, lane):
                 with gzip.open(dst, 'rt') as f:
                     done = [json.loads(line) for line in f]
                 assert [r['input_hash'] for r in done] == [r['input_hash'] for r in batch]
-                assert all(r['adapter_sha256'] == digest and r['seed'] == seed for r in done)
+                assert all(r['adapter_sha256']==digest and r['seed']==seed for r in done)
                 continue
-            if llm is None:
-                llm, _ = official.load_vllm_model(str(pilot.BASE), str(ck), gpu_memory_utilization=.90, tensor_parallel_size=1,max_model_len=40960,enable_thinking=True)
-                req = LoRARequest('checkpoint_lora', 1, str(ck))
-                llm.llm_engine.add_lora(req)
-                assert 1 in llm.llm_engine.list_loras()
-            cfg = SamplingParams(n=1,seed=seed,temperature=1.,top_p=.95,top_k=-1,min_p=0.,presence_penalty=0.,max_tokens=pilot.LIMIT-pilot.CUT)
-            outputs = llm.generate([dict(prompt_token_ids=r['prompt_ids']+r['prefix_ids']) for r in batch],cfg,lora_request=req)
+            shards[start,seed] = dst
+        # Adjacent seeds for one input can share its cached 16k prefill.
+        for index, record in enumerate(batch, start):
+            for seed in SEEDS:
+                if (start,seed) not in shards:
+                    continue
+                path = cache / f'{index}-{seed}.json'
+                if path.exists():
+                    saved = pilot.read(path)
+                    assert (saved['input_hash'],saved['seed'],saved['adapter_sha256']) == (record['input_hash'],seed,digest)
+                else:
+                    pending.append((index,seed))
+
+    def pack(start, seed):
+        dst = shards.get((start,seed))
+        if dst is None:
+            return
+        paths = [cache/f'{i}-{seed}.json' for i in range(start,min(start+10,len(records)))]
+        if all(p.exists() for p in paths):
             with gzip.open(dst.with_suffix('.pending'),'wt') as f:
-                for r,o in zip(batch,outputs,strict=True):
-                    assert pilot.tokenhash(o.prompt_token_ids)==r['input_hash']
-                    s, = o.outputs
-                    assert s.finish_reason in ('length','stop') and 0<len(s.token_ids)<=22528
-                    print(json.dumps(dict(id=r['id'],model=model,seed=seed,input_hash=r['input_hash'],adapter_sha256=digest,suffix=s.text,ids=list(s.token_ids),finish=s.finish_reason)),file=f)
+                for path in paths:
+                    f.write(path.read_text())
             dst.with_suffix('.pending').replace(dst)
+            del shards[start,seed]
+            for path in paths:
+                path.unlink()
+
+    for start, seed in list(shards):
+        pack(start,seed)
+    if not pending:
+        return
+    llm, _ = official.load_vllm_model(str(pilot.BASE),str(ck),gpu_memory_utilization=.90,
+                                      tensor_parallel_size=1,max_model_len=40960,enable_thinking=True)
+    engine = llm.llm_engine
+    req = LoRARequest('checkpoint_lora',1,str(ck))
+    engine.add_lora(req)
+    assert 1 in engine.list_loras()
+    configs = {seed:SamplingParams(n=1,seed=seed,temperature=1.,top_p=.95,top_k=-1,min_p=0.,
+                                   presence_penalty=0.,max_tokens=pilot.LIMIT-pilot.CUT,
+                                   output_kind=RequestOutputKind.FINAL_ONLY) for seed in SEEDS}
+    cursor = completed = 0
+    started = time.monotonic()
+    while cursor < len(pending) or active:
+        while cursor < len(pending) and len(active) < 14:
+            index,seed = pending[cursor]
+            record = records[index]
+            key = f'{index}-{seed}'
+            engine.add_request(key,dict(prompt_token_ids=record['prompt_ids']+record['prefix_ids']),configs[seed],lora_request=req)
+            active[key] = index,seed
+            cursor += 1
+        for output in engine.step():
+            if not output.finished:
+                continue
+            index,seed = active.pop(output.request_id)
+            record = records[index]
+            assert pilot.tokenhash(output.prompt_token_ids)==record['input_hash']
+            sample, = output.outputs
+            assert sample.finish_reason in ('stop','length') and 0<len(sample.token_ids)<=pilot.LIMIT-pilot.CUT
+            pilot.put(cache/f'{index}-{seed}.json',dict(id=record['id'],model=model,seed=seed,
+                      input_hash=record['input_hash'],adapter_sha256=digest,suffix=sample.text,
+                      ids=list(sample.token_ids),finish=sample.finish_reason))
+            completed += 1
+            print(f'{model} lane={lane} saved={completed}/{len(pending)} elapsed={time.monotonic()-started:.1f}s',flush=True)
+            pack(index//10*10,seed)
+    assert not shards
 
 if __name__=='__main__':
     if sys.argv[1]=='select':
