@@ -20,6 +20,9 @@ def loss(tr, model, inputs, return_outputs):
     base = actor.get_base_model()
     head = base.get_output_embeddings()
     assert tr.fixed_teacher and tr.temperature==1.1 and tr.beta==0 and not tr.top_k_loss and not head.weight.requires_grad
+    if tr.state.global_step==0 and os.environ['RANK']=='0' and os.environ['OPSD_ARM']=='R-WeightOnly' and not getattr(tr,'_clip_base_saved',False):
+        actor.save_pretrained(Path(tr.args.output_dir)/'initial_adapter',save_embedding_layers=False)
+        tr._clip_base_saved=True
     st,tt = (inputs[k+'_prompt_length'] for k in ('student','teacher'))
     valid = inputs['labels'][:,st:] != -100
     def kw(k):
