@@ -23,6 +23,8 @@ EFFECTS=dict(W_given_q=(-1,1,0,0),W_given_qU=(0,0,-1,1),T_given_1=(-1,0,1,0),T_g
 
 def describe_cell(job):
     ds,m=job
+    from fast_events import extract
+    measure.events=lambda text,ends,gold: extract(text,ends,gold,measure.org,measure.cap.grade)
     measure.HERE=HERE
     raw,h=measure.org.source(ds,m)
     assert raw['seed']==1001 and raw['enable_thinking']==(ds=='aime24')

@@ -29,7 +29,7 @@ def main():
     job('evaluate.py')
     job('analysis.py')
     files=['PROTOCOL.md','DECISIONS.md','objective.py','test_gradient.py','config.json','runtime.py','train.py','train.sh',
-           'monitoring.py','fixed.py','parameter_audit.py','evaluate.py','analysis.py','finish.py','finish.sh','retire_instance.py',
+           'fast_events.py','monitoring.py','fixed.py','parameter_audit.py','evaluate.py','analysis.py','finish.py','finish.sh','retire_instance.py',
            'first_batch.json','training.json','parameter_gradients.json','fixed_probe.json','per_question.json','final.json','budget_curves.png','REPORT.md']
     files.extend(p.name for p in sorted(HERE.glob('*.gz')))
     milestone(HERE,'Report clip weight and target factorial endpoints and real LoRA gradients',files)
