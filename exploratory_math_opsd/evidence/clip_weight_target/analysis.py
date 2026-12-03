@@ -86,6 +86,7 @@ def main():
     report=['# OPSD position weights and teacher targets','','Single training seed (42). Intervals use paired whole-question bootstrap; all four training rules are on-policy.',
             '','|Task|Model|Accuracy|Mean tokens|Median|P95|Capped|Missing|Tokens per correct|','|---|---|---:|---:|---:|---:|---:|---:|---:|']
     final={};per={}
+    sys.path.append("/mnt/data3/ForkAudit/orth-plot-libs")
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
