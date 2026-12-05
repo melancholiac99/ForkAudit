@@ -35,6 +35,15 @@ def command(smoke):
                  'reward_tensor = batch.batch["rm_scores"].detach()\n                            from selfrl_diagnostics import score_metrics\n                            metrics.update(score_metrics(batch, reward_tensor))\n                            reward_extra_infos_dict = {}')
     replace_once(driver,'batch.batch["true_reward_score"] = reward_tensor',
                  'batch.batch["true_reward_score"] = torch.zeros_like(batch.batch["responses"], dtype=torch.float32)  # unused bookkeeping field')
+    # Both covariance diagnostics require outcome labels and repeated rollouts.
+    # This baseline has neither. Their shadow actor pass never feeds the update.
+    source = driver.read_text()
+    left = '                        # --- C_align diagnostic:'
+    right = '                        # --- Top-K Metrics Analysis (Chunked) ---'
+    assert source.count(left) == source.count(right) == 1
+    start = source.index(left)
+    end = source.index(right, start)
+    driver.write_text(source[:start] + source[end:])
     shutil.copyfile(Path(__file__).with_name('diagnostics.py'),vendor/'selfrl_diagnostics.py')
     actor=vendor/'verl/workers/actor/dp_actor.py'
     replace_once(actor,'            self.actor_optimizer.step()','            from selfrl_diagnostics import optimizer_step\n            optimizer_step(self)')
@@ -44,6 +53,9 @@ def command(smoke):
                  '{"actor/grad_norm": grad_norm.detach().item(), "selfrl/parameter_move_l2": self.selfrl_move, "selfrl/peak_allocated_bytes": torch.cuda.max_memory_allocated()}')
     replace_once(driver,'                logger.log(data=metrics, step=self.global_steps)',
                  '                from selfrl_diagnostics import response_metrics\n                metrics.update(response_metrics(batch,self.tokenizer))\n                logger.log(data=metrics, step=self.global_steps)')
+    from chunked_head import adapt
+    shutil.copyfile(Path(__file__).with_name('chunked_head.py'),vendor/'selfrl_chunked_head.py')
+    adapt(actor, vendor/'verl/workers/fsdp_workers.py')
     checkpoint=vendor/'verl/utils/checkpoint/fsdp_checkpoint_manager.py'
     replace_once(checkpoint,'if self.should_save_optimizer:\n                    optimizer_state_dict',
                  'if self.should_save_optimizer and (global_step % 100 == 0 or global_step == 1):\n                    optimizer_state_dict')
@@ -54,7 +66,7 @@ def command(smoke):
               VAL_DATA=json.dumps([str(ROOT/'probe.parquet')]),RUN_NAME='SelfRL-OPD-JustRL-RKL16')
     base=render_overrides(load_recipe('r1_top16')['overrides'], vals)
     args=merge_overrides(base,['trainer.n_gpus_per_node=4','+ray_kwargs.ray_init.num_gpus=4',
-         'ray_kwargs.ray_init.num_cpus=16','trainer.total_epochs=2','data.seed=42',
+         '+ray_kwargs.ray_init._temp_dir=/run/selfrl/'+out.name+'/ray','ray_kwargs.ray_init.num_cpus=16','trainer.total_epochs=2','data.seed=42',
          '+actor_rollout_ref.rollout.seed=42','trainer.val_before_train=False','trainer.test_freq=-1',
          'custom_reward_function.path=null','reward_model.micro_batch_size_per_gpu=1','actor_rollout_ref.model.lora_rank=0',
          'trainer.logger=[console,file]', 'trainer.save_freq='+('-1' if smoke else '25'),

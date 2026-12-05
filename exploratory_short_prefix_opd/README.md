@@ -1,0 +1,7 @@
+# Short-prefix ordinary OPD
+
+The initial student, frozen teacher, answer-free DAPO parquet and isolated full-parameter veRL runtime are the verified inputs from exploratory_selfrl_opd. This project requires the live four-GPU baseline backend including its streamed vocabulary head. The original long job was cancelled at step 17 before its first checkpoint. Keep the initial student and teacher on the retained volume.
+
+Use the training veRL interpreter to run `run.py` in this directory. It executes two separate three-update measurements and a fresh 50-step run, writes each exact argv, launch log, training_log.jsonl and receipt.json under the adjacent retained short-prefix-opd directory, and saves sharded models at 25 and 50. Every run starts with the original student. Time reported for update_weights measures the synchronized rollout weight transfer including lazy tensor gathering. Weight sync and pure generation are nested inside the outer generation time. Do not add these to the outer time.
+
+Use the math-opsd evaluation interpreter to run `evaluate.py` after training, or while the short-prefix-opd systemd unit is active. It waits for the training receipt, merges and hashes @50, uses the historical benchmark code and grader, and produces per-shard immutable receipts and final.json. B0 and short50 use the same questions, long generation budgets and seeds. Large files remain on the retained volume.
