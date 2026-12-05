@@ -1,0 +1,134 @@
+{
+  "student": {
+    "repo_revision": "ad9f0ae0864d7fbcd1cd905e3c6c5b069cc8b562",
+    "model_sha256": "58858233513d76b8703e72eed6ce16807b523328188e13329257fb9594462945",
+    "config_sha256": "37bd455e9679d2959536270fed49d25cc7c290a64f6e52abb97c71345a9cee41",
+    "tokenizer_sha256": "88145e3c3249adc2546ede277e9819d6e405e19072456e4b521cbc724bd60773",
+    "tokenizer_config_sha256": "8ac8c85fb242563c2260baec0909debd69d718af6a0b3d90e6cab62b4d341cd5",
+    "generation_sha256": "72cbec1015da9ed03ad025483005cbf6481403abf947adfd54e504d1a66a2126",
+    "arch": [
+      "Qwen2ForCausalLM"
+    ],
+    "vocab_size": 151936,
+    "model_max_positions": 131072,
+    "added_tokens": {
+      "<｜end▁of▁sentence｜>": 151643,
+      "<｜User｜>": 151644,
+      "<｜Assistant｜>": 151645,
+      "<｜begin▁of▁sentence｜>": 151646,
+      "<|EOT|>": 151647,
+      "<think>": 151648,
+      "</think>": 151649,
+      "<|quad_start|>": 151650,
+      "<|quad_end|>": 151651,
+      "<|vision_start|>": 151652,
+      "<|vision_end|>": 151653,
+      "<|vision_pad|>": 151654,
+      "<|image_pad|>": 151655,
+      "<|video_pad|>": 151656,
+      "<tool_call>": 151657,
+      "</tool_call>": 151658,
+      "<|fim_prefix|>": 151659,
+      "<|fim_middle|>": 151660,
+      "<|fim_suffix|>": 151661,
+      "<|fim_pad|>": 151662,
+      "<|repo_name|>": 151663,
+      "<|file_sep|>": 151664
+    },
+    "tokenizer_bos_eos_pad": [
+      151646,
+      151643,
+      151643
+    ],
+    "config_bos_eos": [
+      151643,
+      151643
+    ],
+    "generation_bos_eos": [
+      151646,
+      151643
+    ],
+    "demo_ids": [
+      151646,
+      151644,
+      3838,
+      374,
+      220,
+      17,
+      488,
+      220,
+      17,
+      30,
+      151645,
+      151648,
+      198
+    ],
+    "parameter_count": 1777088000
+  },
+  "teacher": {
+    "repo_revision": "0637e4096c789c67f9eecbe8355e0bdeddede1c2",
+    "model_sha256": "1bedcdf243c4e2e633fa04c05617809cf6a1bbc1a07221609035f6347efecffb",
+    "config_sha256": "f62729adb55c028ee1a59a27279b4c35510211aebf5f987e7080c2312ce71755",
+    "tokenizer_sha256": "88145e3c3249adc2546ede277e9819d6e405e19072456e4b521cbc724bd60773",
+    "tokenizer_config_sha256": "8ac8c85fb242563c2260baec0909debd69d718af6a0b3d90e6cab62b4d341cd5",
+    "generation_sha256": "72cbec1015da9ed03ad025483005cbf6481403abf947adfd54e504d1a66a2126",
+    "arch": [
+      "Qwen2ForCausalLM"
+    ],
+    "vocab_size": 151936,
+    "model_max_positions": 131072,
+    "added_tokens": {
+      "<｜end▁of▁sentence｜>": 151643,
+      "<｜User｜>": 151644,
+      "<｜Assistant｜>": 151645,
+      "<｜begin▁of▁sentence｜>": 151646,
+      "<|EOT|>": 151647,
+      "<think>": 151648,
+      "</think>": 151649,
+      "<|quad_start|>": 151650,
+      "<|quad_end|>": 151651,
+      "<|vision_start|>": 151652,
+      "<|vision_end|>": 151653,
+      "<|vision_pad|>": 151654,
+      "<|image_pad|>": 151655,
+      "<|video_pad|>": 151656,
+      "<tool_call>": 151657,
+      "</tool_call>": 151658,
+      "<|fim_prefix|>": 151659,
+      "<|fim_middle|>": 151660,
+      "<|fim_suffix|>": 151661,
+      "<|fim_pad|>": 151662,
+      "<|repo_name|>": 151663,
+      "<|file_sep|>": 151664
+    },
+    "tokenizer_bos_eos_pad": [
+      151646,
+      151643,
+      151643
+    ],
+    "config_bos_eos": [
+      151643,
+      151643
+    ],
+    "generation_bos_eos": [
+      151646,
+      151643
+    ],
+    "demo_ids": [
+      151646,
+      151644,
+      3838,
+      374,
+      220,
+      17,
+      488,
+      220,
+      17,
+      30,
+      151645,
+      151648,
+      198
+    ],
+    "parameter_count": 1777088000
+  }
+}
