@@ -1,0 +1,188 @@
+{
+  "training_python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "packages": {
+    "torch": "2.8.0",
+    "vllm": "0.11.0",
+    "transformers": "4.57.3",
+    "numpy": "2.2.6",
+    "ray": "2.50.0"
+  },
+  "gpus": [
+    "NVIDIA A800-SXM4-40GB, 595.84",
+    "NVIDIA A800-SXM4-40GB, 595.84",
+    "NVIDIA A800-SXM4-40GB, 595.84",
+    "NVIDIA A800-SXM4-40GB, 595.84"
+  ],
+  "data": {
+    "/mnt/data3/ForkAudit/fork-branched-opd/selfrl-opd/train.parquet": "e574f66a0dbdf96acc2c871ccd977731f9cb90ef127c276db5b66f99ff3da9aa",
+    "/mnt/data3/ForkAudit/fork-branched-opd/selfrl-opd/probe.parquet": "3ece74353a45346b0c6552be1fb6b4c73209b0e926b8cf4d8195214b7358ad97"
+  },
+  "student": "/mnt/data3/ForkAudit/fork-branched-opd/selfrl-opd/student",
+  "teacher": "/mnt/data3/ForkAudit/fork-branched-opd/selfrl-opd/teacher",
+  "local_preregistration": "ceea7b719",
+  "checkpoint_shards": {
+    "B": {
+      "25": {
+        "/mnt/data3/ForkAudit/fork-branched-opd/conditional-feedback/B/formal/checkpoints/global_step_25/actor/model_world_size_4_rank_0.pt": "795e12cc96c8ea35b1eeb1b96a6dac027a4f081e33970db339ce9cb38c807c42",
+        "/mnt/data3/ForkAudit/fork-branched-opd/conditional-feedback/B/formal/checkpoints/global_step_25/actor/model_world_size_4_rank_1.pt": "3a70962fe5f15171baab7243550c8eea3d73b0a58256ffd282db6d24459c064a",
+        "/mnt/data3/ForkAudit/fork-branched-opd/conditional-feedback/B/formal/checkpoints/global_step_25/actor/model_world_size_4_rank_2.pt": "99959233d1bfc4eb468f71a2d17332e42b41b1823ae6ec6f3e72d37869f91432",
+        "/mnt/data3/ForkAudit/fork-branched-opd/conditional-feedback/B/formal/checkpoints/global_step_25/actor/model_world_size_4_rank_3.pt": "c6b52050f0ca6f6191784b8ed53512d645e3eba6756bacadba18c372798982e7"
+      },
+      "50": {
+        "/mnt/data3/ForkAudit/fork-branched-opd/conditional-feedback/B/formal/checkpoints/global_step_50/actor/model_world_size_4_rank_0.pt": "e5779d3ee38ae72fd4db2070f1c20deb164cb20b43a29920097d563f8baa6622",
+        "/mnt/data3/ForkAudit/fork-branched-opd/conditional-feedback/B/formal/checkpoints/global_step_50/actor/model_world_size_4_rank_1.pt": "308d43063a2593a80456ad52692dc92739c876378a603afd7b2ffee05baebf93",
+        "/mnt/data3/ForkAudit/fork-branched-opd/conditional-feedback/B/formal/checkpoints/global_step_50/actor/model_world_size_4_rank_2.pt": "2356f0fbbfc6bea277eb73dbe7d0dbbf92bed42517284ea90bab2476207860dc",
+        "/mnt/data3/ForkAudit/fork-branched-opd/conditional-feedback/B/formal/checkpoints/global_step_50/actor/model_world_size_4_rank_3.pt": "5a076f344c51a933c37861be0ae277077a8bce59576fe1389632ee965f9b2b1b"
+      }
+    },
+    "C": {
+      "25": {
+        "/mnt/data3/ForkAudit/fork-branched-opd/conditional-feedback/C/formal/checkpoints/global_step_25/actor/model_world_size_4_rank_0.pt": "97518b144bd397ccc83a2202db94435d84f5a99e91e3d34702ddba0cde819896",
+        "/mnt/data3/ForkAudit/fork-branched-opd/conditional-feedback/C/formal/checkpoints/global_step_25/actor/model_world_size_4_rank_1.pt": "32f703d98aeb000dbe8f446327b5636f859c5d254273903dfbeb54167a4c154c",
+        "/mnt/data3/ForkAudit/fork-branched-opd/conditional-feedback/C/formal/checkpoints/global_step_25/actor/model_world_size_4_rank_2.pt": "d4fdc16a50ba7de8f2f6b39080bb6cf485f4cff0315915c8fff1060f27798761",
+        "/mnt/data3/ForkAudit/fork-branched-opd/conditional-feedback/C/formal/checkpoints/global_step_25/actor/model_world_size_4_rank_3.pt": "49462495ad98c63a33f5c769d999f4edbbaa52505d46774bfede90e2796a871b"
+      },
+      "50": {
+        "/mnt/data3/ForkAudit/fork-branched-opd/conditional-feedback/C/formal/checkpoints/global_step_50/actor/model_world_size_4_rank_0.pt": "e5c446abf203c67a49d588883e93139116ce43812b366ef746ff23e2fb03f576",
+        "/mnt/data3/ForkAudit/fork-branched-opd/conditional-feedback/C/formal/checkpoints/global_step_50/actor/model_world_size_4_rank_1.pt": "27dbf494a7f71cc757ae63ce8f0458e11a41791ad6604db4032565c8e566728f",
+        "/mnt/data3/ForkAudit/fork-branched-opd/conditional-feedback/C/formal/checkpoints/global_step_50/actor/model_world_size_4_rank_2.pt": "05939c699c167cbe5bed7558df9e6054b13d5330afba7a8b8759adc8b5c1833e",
+        "/mnt/data3/ForkAudit/fork-branched-opd/conditional-feedback/C/formal/checkpoints/global_step_50/actor/model_world_size_4_rank_3.pt": "9a064f4e24770ec5ccbcccb9b7606f925ec52e0db9fdaa7fafd9e3d88bd7f412"
+      }
+    }
+  },
+  "model_assets": {
+    "student": {
+      "repo_revision": "ad9f0ae0864d7fbcd1cd905e3c6c5b069cc8b562",
+      "model_sha256": "58858233513d76b8703e72eed6ce16807b523328188e13329257fb9594462945",
+      "config_sha256": "37bd455e9679d2959536270fed49d25cc7c290a64f6e52abb97c71345a9cee41",
+      "tokenizer_sha256": "88145e3c3249adc2546ede277e9819d6e405e19072456e4b521cbc724bd60773",
+      "tokenizer_config_sha256": "8ac8c85fb242563c2260baec0909debd69d718af6a0b3d90e6cab62b4d341cd5",
+      "generation_sha256": "72cbec1015da9ed03ad025483005cbf6481403abf947adfd54e504d1a66a2126",
+      "arch": [
+        "Qwen2ForCausalLM"
+      ],
+      "vocab_size": 151936,
+      "model_max_positions": 131072,
+      "added_tokens": {
+        "<\uff5cend\u2581of\u2581sentence\uff5c>": 151643,
+        "<\uff5cUser\uff5c>": 151644,
+        "<\uff5cAssistant\uff5c>": 151645,
+        "<\uff5cbegin\u2581of\u2581sentence\uff5c>": 151646,
+        "<|EOT|>": 151647,
+        "<think>": 151648,
+        "</think>": 151649,
+        "<|quad_start|>": 151650,
+        "<|quad_end|>": 151651,
+        "<|vision_start|>": 151652,
+        "<|vision_end|>": 151653,
+        "<|vision_pad|>": 151654,
+        "<|image_pad|>": 151655,
+        "<|video_pad|>": 151656,
+        "<tool_call>": 151657,
+        "</tool_call>": 151658,
+        "<|fim_prefix|>": 151659,
+        "<|fim_middle|>": 151660,
+        "<|fim_suffix|>": 151661,
+        "<|fim_pad|>": 151662,
+        "<|repo_name|>": 151663,
+        "<|file_sep|>": 151664
+      },
+      "tokenizer_bos_eos_pad": [
+        151646,
+        151643,
+        151643
+      ],
+      "config_bos_eos": [
+        151643,
+        151643
+      ],
+      "generation_bos_eos": [
+        151646,
+        151643
+      ],
+      "demo_ids": [
+        151646,
+        151644,
+        3838,
+        374,
+        220,
+        17,
+        488,
+        220,
+        17,
+        30,
+        151645,
+        151648,
+        198
+      ],
+      "parameter_count": 1777088000
+    },
+    "teacher": {
+      "repo_revision": "0637e4096c789c67f9eecbe8355e0bdeddede1c2",
+      "model_sha256": "1bedcdf243c4e2e633fa04c05617809cf6a1bbc1a07221609035f6347efecffb",
+      "config_sha256": "f62729adb55c028ee1a59a27279b4c35510211aebf5f987e7080c2312ce71755",
+      "tokenizer_sha256": "88145e3c3249adc2546ede277e9819d6e405e19072456e4b521cbc724bd60773",
+      "tokenizer_config_sha256": "8ac8c85fb242563c2260baec0909debd69d718af6a0b3d90e6cab62b4d341cd5",
+      "generation_sha256": "72cbec1015da9ed03ad025483005cbf6481403abf947adfd54e504d1a66a2126",
+      "arch": [
+        "Qwen2ForCausalLM"
+      ],
+      "vocab_size": 151936,
+      "model_max_positions": 131072,
+      "added_tokens": {
+        "<\uff5cend\u2581of\u2581sentence\uff5c>": 151643,
+        "<\uff5cUser\uff5c>": 151644,
+        "<\uff5cAssistant\uff5c>": 151645,
+        "<\uff5cbegin\u2581of\u2581sentence\uff5c>": 151646,
+        "<|EOT|>": 151647,
+        "<think>": 151648,
+        "</think>": 151649,
+        "<|quad_start|>": 151650,
+        "<|quad_end|>": 151651,
+        "<|vision_start|>": 151652,
+        "<|vision_end|>": 151653,
+        "<|vision_pad|>": 151654,
+        "<|image_pad|>": 151655,
+        "<|video_pad|>": 151656,
+        "<tool_call>": 151657,
+        "</tool_call>": 151658,
+        "<|fim_prefix|>": 151659,
+        "<|fim_middle|>": 151660,
+        "<|fim_suffix|>": 151661,
+        "<|fim_pad|>": 151662,
+        "<|repo_name|>": 151663,
+        "<|file_sep|>": 151664
+      },
+      "tokenizer_bos_eos_pad": [
+        151646,
+        151643,
+        151643
+      ],
+      "config_bos_eos": [
+        151643,
+        151643
+      ],
+      "generation_bos_eos": [
+        151646,
+        151643
+      ],
+      "demo_ids": [
+        151646,
+        151644,
+        3838,
+        374,
+        220,
+        17,
+        488,
+        220,
+        17,
+        30,
+        151645,
+        151648,
+        198
+      ],
+      "parameter_count": 1777088000
+    }
+  }
+}
