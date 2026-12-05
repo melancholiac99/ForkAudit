@@ -7,3 +7,5 @@ Run three disposable optimizer updates from initial weights at each cap, 1,024 t
 Compare base and @50 on the original long thinking protocols (AIME24, AIME25, HMMT25: 12 per question, cap 38,912; MATH-500: 2 per question, cap 32,768; identical grader, prompts and seeds). Report individual scores, equally weighted competition macro, generation lengths and offline budget curves. Primary exploratory positive signal: macro paired difference over the initial student with 95% lower bound above zero, bootstrap 10,000 times with seed 20261124 stratified by benchmark. Report uncertainty separately on MATH-500. A lack of clear gain is inconclusive. Future conditional arms require this same training cap, budget and evaluation conditions. No conditional arms scheduled.
 
 References: [Fast OPD](https://arxiv.org/abs/2602.15260), [ESR](https://arxiv.org/abs/2605.27028), [One-Shot OPD](https://arxiv.org/abs/2609.04172). The prompt set remains unchanged.
+
+2026-12-05 researcher amendment after the AIME24 results. Omit HMMT25, prioritize MATH-500, retain AIME25. Summarize the two AIME benchmarks equally and MATH-500 separately.

@@ -1,0 +1,31 @@
+{
+  "cap": 1024,
+  "steps": 3,
+  "wall_seconds": 130.8875540909994,
+  "first": {
+    "timing_s/step": 23.67798938099986,
+    "timing_s/gen": 9.618937051998728,
+    "timing_s/generate_sequences": 5.989815711975098,
+    "timing_s/weight_sync": 0.7312490940093994,
+    "timing_s/compute_log_prob": 1.0585125420002441,
+    "timing_s/compute_rm_score": 5.172694470000351,
+    "timing_s/update_actor": 6.939820999999938,
+    "selfrl/response_tokens": 65467,
+    "selfrl/length": 1022.921875,
+    "selfrl/natural_eos": 0.015625,
+    "selfrl/peak_allocated_bytes": 24211124224.0
+  },
+  "warm_mean": {
+    "timing_s/step": 19.343858826499854,
+    "timing_s/gen": 10.411346518500068,
+    "timing_s/generate_sequences": 5.869647026062012,
+    "timing_s/weight_sync": 0.7120859324932098,
+    "timing_s/compute_log_prob": 0.81852439100021,
+    "timing_s/compute_rm_score": 1.5175460644995837,
+    "timing_s/update_actor": 6.141330381499756,
+    "selfrl/response_tokens": 65536,
+    "selfrl/length": 1024.0,
+    "selfrl/natural_eos": 0.0,
+    "selfrl/peak_allocated_bytes": 26324551168.0
+  }
+}
