@@ -1,0 +1,275 @@
+{
+  "batch": {
+    "input_ids": "80fc0aa3d158348e4af9939b98d088a2439fa5b6b07a10a14ef0d406ec4604a1",
+    "response_mask": "edeb1409fb3c974c61b3f0cc713b513765f1a2ff6e91cb018c3cc66f6fc988f6",
+    "student_top_k_ids": "a8d3a3bb3e3d333fba0fba4b09dd020e630b69e85c1e281f3eddf9db7e1cd198",
+    "student_top_k_log_probs": "0051a64fbaa792e80f3a1bbe712e014fac9f603c4357d744ef615c6f93064268",
+    "teacher_on_student_log_probs": "98de36660b3971f74ec729507934303f318a561df8952f37884ea3369a73d565",
+    "states": 129979,
+    "trajectories": 64
+  },
+  "adam": {
+    "lr": 1e-06,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0.01
+  },
+  "grad_clip": 1.0,
+  "raw": [
+    {
+      "arm": "A",
+      "gram": {
+        "logit": {
+          "A": 6.57116915272501e-07
+        },
+        "gradient": {
+          "A": 5.44844241717725
+        },
+        "update": {
+          "A": 0.001282008194401081
+        }
+      },
+      "max_head_logp_difference": 0.0,
+      "adam": {
+        "lr": 1e-06,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.01
+      },
+      "grad_clip": 1.0
+    },
+    {
+      "arm": "C",
+      "gram": {
+        "logit": {
+          "A": 7.102660127499924e-07,
+          "C": 1.2703520297219451e-06
+        },
+        "gradient": {
+          "A": 5.483976139204379,
+          "C": 5.679378475019115
+        },
+        "update": {
+          "A": 0.0010901552177799247,
+          "C": 0.00128390262464819
+        }
+      },
+      "max_head_logp_difference": 0.0,
+      "adam": {
+        "lr": 1e-06,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.01
+      },
+      "grad_clip": 1.0
+    },
+    {
+      "arm": "G",
+      "gram": {
+        "logit": {
+          "A": 7.102660153655543e-07,
+          "C": 1.1154115956745262e-06,
+          "G": 1.270352028165264e-06
+        },
+        "gradient": {
+          "A": 5.506378062884357,
+          "C": 5.632591607058394,
+          "G": 5.640800233314764
+        },
+        "update": {
+          "A": 0.0010978530139470189,
+          "C": 0.0011478839093222728,
+          "G": 0.0012871319892809382
+        }
+      },
+      "max_head_logp_difference": 0.0,
+      "adam": {
+        "lr": 1e-06,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.01
+      },
+      "grad_clip": 1.0
+    },
+    {
+      "arm": "E",
+      "gram": {
+        "logit": {
+          "A": 6.251914844041276e-07,
+          "C": 1.2055569897452248e-06,
+          "G": 1.0516289984198863e-06,
+          "E": 1.7233352934823405e-06
+        },
+        "gradient": {
+          "A": 1.119742425822517,
+          "C": 1.5147319627678315,
+          "G": 1.606102838938489,
+          "E": 11.98500822936916
+        },
+        "update": {
+          "A": -6.491464072927761e-05,
+          "C": 5.0441040248946005e-06,
+          "G": 7.362453227246172e-06,
+          "E": 0.0012867607605757466
+        }
+      },
+      "max_head_logp_difference": 0.0,
+      "adam": {
+        "lr": 1e-06,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.01
+      },
+      "grad_clip": 1.0
+    }
+  ],
+  "levels": {
+    "logit": {
+      "norms": {
+        "A": 0.0008106274824310492,
+        "C": 0.0011270989440692175,
+        "G": 0.0011270989433786475,
+        "E": 0.001312758657744195
+      },
+      "pairs": {
+        "C_vs_A": {
+          "cosine": 0.7773877042979168,
+          "relative_error": 0.8783257947069094,
+          "norm_ratio": 1.3904030747749623
+        },
+        "G_vs_A": {
+          "cosine": 0.7773877076369582,
+          "relative_error": 0.8783257888265876,
+          "norm_ratio": 1.3904030739230668
+        },
+        "E_vs_A": {
+          "cosine": 0.5874986045460455,
+          "relative_error": 1.3113879945420557,
+          "norm_ratio": 1.6194351736105326
+        },
+        "G_vs_C": {
+          "cosine": 0.8780334665203604,
+          "relative_error": 0.49389580562080354,
+          "norm_ratio": 0.9999999993873031
+        },
+        "E_vs_C": {
+          "cosine": 0.8147808466285761,
+          "relative_error": 0.6771942496194314,
+          "norm_ratio": 1.1647235272927163
+        },
+        "E_vs_G": {
+          "cosine": 0.7107479559118852,
+          "relative_error": 0.8372163180597731,
+          "norm_ratio": 1.1647235280063388
+        }
+      }
+    },
+    "gradient": {
+      "norms": {
+        "A": 2.334189884558934,
+        "C": 2.3831446609509706,
+        "G": 2.375036890937647,
+        "E": 3.4619370631727495
+      },
+      "pairs": {
+        "C_vs_A": {
+          "cosine": 0.9858457494206577,
+          "relative_error": 0.17129529013476533,
+          "norm_ratio": 1.0209729194337962
+        },
+        "G_vs_A": {
+          "cosine": 0.9932520815077523,
+          "relative_error": 0.11848306536353194,
+          "norm_ratio": 1.0174994359494585
+        },
+        "E_vs_A": {
+          "cosine": 0.13856794697811883,
+          "relative_error": 1.669934317004086,
+          "norm_ratio": 1.4831428608589456
+        },
+        "G_vs_C": {
+          "cosine": 0.995147596281377,
+          "relative_error": 0.09840408988827416,
+          "norm_ratio": 0.9965978691322547
+        },
+        "E_vs_C": {
+          "cosine": 0.18359726858651432,
+          "relative_error": 1.6052578857630586,
+          "norm_ratio": 1.4526760040623372
+        },
+        "E_vs_G": {
+          "cosine": 0.19533668881789076,
+          "relative_error": 1.5985120517012197,
+          "norm_ratio": 1.457635069325598
+        }
+      }
+    },
+    "update": {
+      "norms": {
+        "A": 0.035805142010625804,
+        "C": 0.03583158696803966,
+        "G": 0.03587662176516816,
+        "E": 0.0358714477067172
+      },
+      "pairs": {
+        "C_vs_A": {
+          "cosine": 0.8497220611154129,
+          "relative_error": 0.5484326830094198,
+          "norm_ratio": 1.0007385798778847
+        },
+        "G_vs_A": {
+          "cosine": 0.8546479513030135,
+          "relative_error": 0.5397114333078108,
+          "norm_ratio": 1.0019963544487869
+        },
+        "E_vs_A": {
+          "cosine": -0.05054152628638562,
+          "relative_error": 1.4508540137697805,
+          "norm_ratio": 1.0018518484320413
+        },
+        "G_vs_C": {
+          "cosine": 0.8929361033102629,
+          "relative_error": 0.4630318550215124,
+          "norm_ratio": 1.001256846289523
+        },
+        "E_vs_C": {
+          "cosine": 0.0039243622261516415,
+          "relative_error": 1.4122211850991944,
+          "norm_ratio": 1.0011124469232437
+        },
+        "E_vs_G": {
+          "cosine": 0.00572087030761673,
+          "relative_error": 1.4100608121911686,
+          "norm_ratio": 0.9998557818937126
+        }
+      }
+    }
+  },
+  "sha256": {
+    "argv.json": "c373d4783dfa6337278b084355a5e879657aedca15047b8f16f5dcceb18bcccb",
+    "backend/verl/workers/actor/dp_actor.py": "73ee3653157357f98c3ed1d4e0e93f633150416140b9c96a189b18cac0fabc53",
+    "backend/verl/workers/fsdp_workers.py": "4641737cfc32f885b772a5d4e28f4f2af7b99a6ae78917163cbc2a137f0ee30c",
+    "backend/verl/trainer/ppo/core_algos.py": "d7a2796319d9de5e0672138ae131e458b82ae0e54e9e121e44d415ece9a24bc3",
+    "backend/verl/trainer/ppo/ray_trainer.py": "63fafdb9c434b354052a1120e6ff9425c478288f48c2338628b3afd9df846d4e",
+    "backend/selfrl_chunked_head.py": "7011e877020cb0742bbe469c2990f14d0c189dbec14ffa590c5b4469607b4d43",
+    "backend/directions.py": "74c8dc7b720eaf8f266cc50f8206eab48ac8e8c332c81f74150f42705735612a",
+    "backend/objective.py": "6c2f6dca06201cbbad1ebc229849b99fa0066fc347cfd441cc7e09283dd15dc0",
+    "backend/replay.py": "f1eb0b65dde0737394d219b8eca7d8c3475412c03f75a291907394fea3270cb4",
+    "backend/measure.py": "78fd2df88c3df13ccc82c951ff36836b14c67b7615979ec982a186743d9b4b0b"
+  }
+}
