@@ -1,0 +1,11 @@
+# Decisions frozen before diagnostics
+
+Use the archived seed-11 Gaussian basis without retraining and the 32 diagnostic prompts from conditional-feedback/diagnostic.pt, retaining every saved response position including EOS. Recompute logits at identical prefixes to obtain the complement exactly. Use FP64 in the 17-event diagnostic. An invertible change of coordinates may condition the dual; it must use the basis alone. Start from zero coefficients. Use the original student candidate weights for evaluating both feedback and advantage.
+
+Choose k=8 unless both B and C recover at least 99% of original event KL and have weighted feedback RMSE at most 10% of original feedback RMS. In that case apply the same checks at k=4. If both dimensions give B versus C weighted feedback RMS differences below 5% of original feedback RMS, report before running C. Report significant numerical failure before training. The full-rank and D k=16 checks must recover the reference advantage to numerical precision. Freeze these rules without consulting task outcomes.
+
+## Implementation and execution
+
+Frozen selection resolved to k=8. The archived independent diagnostic has 64 response positions per prompt. Its distribution differs from the full 2048-token training rollouts. Record both. The launcher makes isolated copies of the pinned short-prefix backend, carries one additional log-mass scalar out of each existing chunked head, and verifies the native advantage before replacement. A temporary GPU subprocess uses the 17-event tensors; this avoids moving model weights between processes. The true teacher complement for D is the stable evaluation of the mass left by its k exact head probabilities. No remaining teacher relative probabilities enter the D decoder.
+
+The smoke implementation batched all Newton rows until the last row converged. The formal implementation omits individually converged rows and reuses the linear projection during backtracking. On 2,549 subsampled true first-batch positions the maximum absolute advantage discrepancy was below 1.4e-9. The complete first batch is retained on the data disk for reproduction. Timing the optimized numerical kernel excludes worker launch and transfer; training-step time includes both.
