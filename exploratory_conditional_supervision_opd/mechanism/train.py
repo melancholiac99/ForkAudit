@@ -70,7 +70,12 @@ def launch(arm,smoke,execute):
     for k,v in options.items():
         i,=[i for i,arg in enumerate(cmd) if arg.startswith(k+'=')]
         cmd[i]=k+'='+v
-    env=dict(os.environ,PYTHONPATH=str(vendor)+os.pathsep+str(Path(cmd[1]).parent),
+    # Historical model shards use 6.7 GiB and the evaluation export uses 3.4 GiB.
+    # Reserve space for both on the actual checkpoint filesystem before rollout.
+    storage_gib = 12
+    if execute and not smoke and shutil.disk_usage(run).free < storage_gib * 2**30:
+        raise RuntimeError(f'Checkpoint and export require {storage_gib} GiB free on {run}')
+    env=dict(os.environ,OPD_MIN_FREE_GB=str(storage_gib),PYTHONPATH=str(vendor)+os.pathsep+str(Path(cmd[1]).parent),
         VERL_FILE_LOGGER_PATH=str(run/'training_log.jsonl'),HF_HUB_OFFLINE='1',WANDB_MODE='disabled',
         TMPDIR=str(BASE/'tmp'),XDG_CACHE_HOME=str(BASE/'cache'),HF_HOME=str(BASE/'hf-cache'),
         MPLCONFIGDIR=str(BASE/'cache/mpl'))
