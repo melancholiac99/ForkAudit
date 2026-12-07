@@ -1,0 +1,188 @@
+{
+  "positions": 129979,
+  "central_difference_checks": {
+    "0": {
+      "0.015625": 0.0021869306767436,
+      "0.0078125": 0.0008224668172569989,
+      "0.00390625": 0.0013311491442316748
+    },
+    "1": {
+      "0.015625": 0.025968772104450352,
+      "0.0078125": 0.007558947089076085,
+      "0.00390625": 0.0023957275201434364
+    }
+  },
+  "scores": {
+    "base_endpoint": {
+      "reference_energy": 173080.9125005524,
+      "prediction_energy": 173053.31177997735,
+      "dot": 173023.40214764356,
+      "error_energy": 87.41998524270664,
+      "cosine": 0.9997474422378705,
+      "relative_error": 0.022474020689150016,
+      "norm_ratio": 0.9999202632438895
+    },
+    "teacher_endpoint": {
+      "reference_energy": 319280.1040700455,
+      "prediction_energy": 318839.65161408024,
+      "dot": 319007.11670284375,
+      "error_energy": 105.52227843799284,
+      "cosine": 0.9998348737916705,
+      "relative_error": 0.018179676539245328,
+      "norm_ratio": 0.99931000325706
+    },
+    "precision_delta": {
+      "reference_energy": 90585.72831361857,
+      "prediction_energy": 89952.58094330614,
+      "dot": 90176.23975849354,
+      "error_energy": 185.8297399376229,
+      "cosine": 0.9989768340572234,
+      "relative_error": 0.045292648753457614,
+      "norm_ratio": 0.9964991306654732
+    },
+    "native/teacher/d": {
+      "reference_energy": 90585.72831361857,
+      "prediction_energy": 57428.19251839711,
+      "dot": 32391.443793914023,
+      "error_energy": 83231.03324418767,
+      "cosine": 0.4490946096290207,
+      "relative_error": 0.958545544444053,
+      "norm_ratio": 0.7962192690402881
+    },
+    "native/teacher/mu": {
+      "reference_energy": 32360.747995526475,
+      "prediction_energy": 66.45214689462203,
+      "dot": -181.409496875936,
+      "error_energy": 32790.01913617298,
+      "cosine": -0.12370755826787523,
+      "relative_error": 1.0066107389655257,
+      "norm_ratio": 0.045315338918633694
+    },
+    "native/teacher/beta": {
+      "reference_energy": 6586.343179764677,
+      "prediction_energy": 7178.958765123619,
+      "dot": 3815.8636952335637,
+      "error_energy": 6133.574554421166,
+      "cosine": 0.5549322258707606,
+      "relative_error": 0.9650162941255465,
+      "norm_ratio": 1.0440193584327209
+    },
+    "native/teacher/r": {
+      "reference_energy": 4444.5119229539905,
+      "prediction_energy": 4159.654497197868,
+      "dot": 2663.654500338723,
+      "error_energy": 3276.857419474414,
+      "cosine": 0.6194941716591799,
+      "relative_error": 0.8586511081228244,
+      "norm_ratio": 0.9674234090052923
+    },
+    "native/random/d": {
+      "reference_energy": 90585.72831361857,
+      "prediction_energy": 129.5209319418959,
+      "dot": 165.43073606567017,
+      "error_energy": 90384.38777342917,
+      "cosine": 0.048296574794062366,
+      "relative_error": 0.998888055845396,
+      "norm_ratio": 0.037812909050016295
+    },
+    "native/random/mu": {
+      "reference_energy": 32360.747995526475,
+      "prediction_energy": 0.10974016532394736,
+      "dot": 3.3409351452687344,
+      "error_energy": 32354.175865401266,
+      "cosine": 0.056062952321836834,
+      "relative_error": 0.9998984500629782,
+      "norm_ratio": 0.0018415076584349789
+    },
+    "native/random/beta": {
+      "reference_energy": 6586.343179764677,
+      "prediction_energy": 15.124854770409438,
+      "dot": 18.974612712056217,
+      "error_energy": 6563.518809110974,
+      "cosine": 0.06011808468305172,
+      "relative_error": 0.998265791934167,
+      "norm_ratio": 0.047920730383529286
+    },
+    "native/random/r": {
+      "reference_energy": 4444.5119229539905,
+      "prediction_energy": 12.079132884309779,
+      "dot": 15.129524045556623,
+      "error_energy": 4426.332007747188,
+      "cosine": 0.06529731875688544,
+      "relative_error": 0.9979526948617988,
+      "norm_ratio": 0.052132174672421074
+    },
+    "fp32/teacher/d": {
+      "reference_energy": 89952.58094330614,
+      "prediction_energy": 57428.19251839711,
+      "dot": 32430.553581719047,
+      "error_energy": 82519.66629826516,
+      "cosine": 0.45121650144523645,
+      "relative_error": 0.9577935700130739,
+      "norm_ratio": 0.7990165214781111
+    },
+    "fp32/teacher/mu": {
+      "reference_energy": 32181.759957507442,
+      "prediction_energy": 66.45214689462203,
+      "dot": -179.52750704675498,
+      "error_energy": 32607.26711849558,
+      "cosine": -0.12276415997063242,
+      "relative_error": 1.0065892895568902,
+      "norm_ratio": 0.045441181276130255
+    },
+    "fp32/teacher/beta": {
+      "reference_energy": 6539.278668235238,
+      "prediction_energy": 7178.958765123619,
+      "dot": 3826.181325912545,
+      "error_energy": 6065.874781533761,
+      "cosine": 0.5584314843852527,
+      "relative_error": 0.9631230969557965,
+      "norm_ratio": 1.0477696319299152
+    },
+    "fp32/teacher/r": {
+      "reference_energy": 4410.190625313757,
+      "prediction_energy": 4159.654497197868,
+      "dot": 2664.050984043024,
+      "error_energy": 3241.743154425578,
+      "cosine": 0.6219926051790723,
+      "relative_error": 0.8573548724405762,
+      "norm_ratio": 0.9711804889823994
+    },
+    "fp32/random/d": {
+      "reference_energy": 89952.58094330614,
+      "prediction_energy": 129.5209319418959,
+      "dot": 164.70356980281983,
+      "error_energy": 89752.69473564236,
+      "cosine": 0.04825321087160553,
+      "relative_error": 0.998888317754023,
+      "norm_ratio": 0.037945752170164375
+    },
+    "fp32/random/mu": {
+      "reference_energy": 32181.759957507442,
+      "prediction_energy": 0.10974016532394736,
+      "dot": 3.307977920373835,
+      "error_energy": 32175.253741832028,
+      "cosine": 0.05566406281558808,
+      "relative_error": 0.9998989094356688,
+      "norm_ratio": 0.0018466215927145288
+    },
+    "fp32/random/beta": {
+      "reference_energy": 6539.278668235238,
+      "prediction_energy": 15.124854770409438,
+      "dot": 18.93090409539198,
+      "error_energy": 6516.541714814865,
+      "cosine": 0.06019505647188347,
+      "relative_error": 0.9982599952530671,
+      "norm_ratio": 0.048092868805745266
+    },
+    "fp32/random/r": {
+      "reference_energy": 4410.190625313757,
+      "prediction_energy": 12.079132884309779,
+      "dot": 15.058549960248794,
+      "error_energy": 4392.15265827757,
+      "cosine": 0.0652434012957935,
+      "relative_error": 0.9979528720523776,
+      "norm_ratio": 0.052334634885603415
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "batch": {
+    "input_ids": "80fc0aa3d158348e4af9939b98d088a2439fa5b6b07a10a14ef0d406ec4604a1",
+    "response_mask": "edeb1409fb3c974c61b3f0cc713b513765f1a2ff6e91cb018c3cc66f6fc988f6",
+    "student_top_k_ids": "a8d3a3bb3e3d333fba0fba4b09dd020e630b69e85c1e281f3eddf9db7e1cd198",
+    "student_top_k_log_probs": "0051a64fbaa792e80f3a1bbe712e014fac9f603c4357d744ef615c6f93064268",
+    "teacher_on_student_log_probs": "98de36660b3971f74ec729507934303f318a561df8952f37884ea3369a73d565",
+    "trajectories": 64,
+    "states": 129979
+  },
+  "norms": {
+    "A": 2.3340635986892804,
+    "F": 1.3248811194555103,
+    "R": 1.1861074008787649
+  },
+  "pairs": {
+    "F-A": {
+      "dot": 2.9133893129213577,
+      "distance2": 1.3763842375733253,
+      "cosine": 0.9421258630420811,
+      "distance": 1.1731940323634984,
+      "error_over_A": 0.5026401307240809
+    },
+    "R-A": {
+      "dot": 2.606164990831265,
+      "distance2": 1.642373667483218,
+      "cosine": 0.9413805156914474,
+      "distance": 1.2815512738408938,
+      "error_over_A": 0.5490644190503478
+    },
+    "R-F": {
+      "dot": 1.2172175029237287,
+      "distance2": 0.7277257412616037,
+      "cosine": 0.774581752609429,
+      "distance": 0.8530684270687807,
+      "error_over_A": 0.3654863678726796
+    }
+  }
+}
