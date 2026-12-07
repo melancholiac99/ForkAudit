@@ -1,0 +1,88 @@
+{
+  "base": {
+    "reference_norm": 2.334073220243783,
+    "cheap_norm": 0.982461570119181,
+    "bias_norm": 1.5153788699209674,
+    "entropy_norm": 3.824747342818753,
+    "cos_R_U": 0.23943834051338517,
+    "alpha": 0.09486634523563604,
+    "oracle_removed": 0.05733071890780379,
+    "raw": [
+      {
+        "label": "A",
+        "norm2": 5.447897797459183
+      },
+      {
+        "label": "Cheap",
+        "norm2": 0.9652307367610464,
+        "dot_R": 1.0931469706467314,
+        "R2": 2.296373119402948
+      },
+      {
+        "label": "U",
+        "norm2": 14.62869223639911,
+        "dot_R": 1.3877705680441066,
+        "dot_U": 14.62869223639911
+      }
+    ],
+    "batch": {
+      "input_ids": "80fc0aa3d158348e4af9939b98d088a2439fa5b6b07a10a14ef0d406ec4604a1",
+      "response_mask": "edeb1409fb3c974c61b3f0cc713b513765f1a2ff6e91cb018c3cc66f6fc988f6",
+      "student_top_k_ids": "a8d3a3bb3e3d333fba0fba4b09dd020e630b69e85c1e281f3eddf9db7e1cd198",
+      "student_top_k_log_probs": "0051a64fbaa792e80f3a1bbe712e014fac9f603c4357d744ef615c6f93064268",
+      "teacher_on_student_log_probs": "98de36660b3971f74ec729507934303f318a561df8952f37884ea3369a73d565",
+      "trajectories": 64,
+      "states": 129979
+    },
+    "cost": {
+      "elapsed_s": 191.583729393,
+      "gpus": 4
+    },
+    "backwards": 3,
+    "cheap_error_over_A": 0.649242216044402,
+    "oracle_error_over_A": 0.6303567807384504
+  },
+  "A25": {
+    "reference_norm": 1.8899522271263578,
+    "cheap_norm": 0.7725402383895509,
+    "bias_norm": 1.4027724374016506,
+    "entropy_norm": 5.101819828915098,
+    "cos_R_U": -0.1962259640943882,
+    "alpha": -0.05395337020215938,
+    "oracle_removed": 0.038504628984772124,
+    "raw": [
+      {
+        "label": "A",
+        "norm2": 3.57191942081988
+      },
+      {
+        "label": "Cheap",
+        "norm2": 0.5968184199309842,
+        "dot_R": 0.503665244870173,
+        "R2": 1.9677705111337678
+      },
+      {
+        "label": "U",
+        "norm2": 26.02856556671128,
+        "dot_R": -1.404328833851952,
+        "dot_U": 26.028565566711283
+      }
+    ],
+    "batch": {
+      "input_ids": "5fe7e2628898312d5c5b15d3736a6d4cb94b173df314d1157155889706428248",
+      "response_mask": "ea379b16ee52a9693faed8f82b4656c1d464771bd11d092329ac627efa0879f2",
+      "student_top_k_ids": "b93cf3e64cbf9b33755eb01ae5cb3510ab515c75e1fe0bef96f6d5b59eac8c81",
+      "student_top_k_log_probs": "02b6ed2ea5761c0e256234aeeb92f5390b554e5fcb5ba718a2d1746d92699196",
+      "teacher_on_student_log_probs": "c390994cdb2de3ab27d67cd05e0a97d6c898d848a88a52f737289c3c0236ec11",
+      "trajectories": 64,
+      "states": 131072
+    },
+    "cost": {
+      "elapsed_s": 186.41541808399995,
+      "gpus": 4
+    },
+    "backwards": 3,
+    "cheap_error_over_A": 0.742226399835801,
+    "oracle_error_over_A": 0.7277965563285952
+  }
+}
