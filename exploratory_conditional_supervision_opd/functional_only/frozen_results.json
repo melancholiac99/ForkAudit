@@ -1,0 +1,178 @@
+{
+  "base": {
+    "batch": {
+      "input_ids": "80fc0aa3d158348e4af9939b98d088a2439fa5b6b07a10a14ef0d406ec4604a1",
+      "response_mask": "edeb1409fb3c974c61b3f0cc713b513765f1a2ff6e91cb018c3cc66f6fc988f6",
+      "student_top_k_ids": "a8d3a3bb3e3d333fba0fba4b09dd020e630b69e85c1e281f3eddf9db7e1cd198",
+      "student_top_k_log_probs": "0051a64fbaa792e80f3a1bbe712e014fac9f603c4357d744ef615c6f93064268",
+      "teacher_on_student_log_probs": "98de36660b3971f74ec729507934303f318a561df8952f37884ea3369a73d565",
+      "trajectories": 64,
+      "states": 129979
+    },
+    "local": {
+      "strata": {
+        "all": {
+          "positions": 129979,
+          "mass": 16484.651099412218,
+          "entropy": 6586.343274370421,
+          "residual": 4444.512023583616,
+          "relative": 11030.85529795404,
+          "A_adv": 32009.67208619405,
+          "mass_error": 10504.95516612796,
+          "entropy_error": 4094.54919895122,
+          "residual_error": 4476.265092440615,
+          "removed_fraction": 0.40291635630538697,
+          "mass_relative_error": 0.7982836268431089,
+          "entropy_relative_error": 0.7884621790267243,
+          "residual_relative_error": 1.0035658084356354
+        },
+        "agree": {
+          "positions": 105802,
+          "mass": 3958.915056791053,
+          "entropy": 3186.741979168366,
+          "residual": 1884.620225501112,
+          "relative": 5071.362204669477,
+          "A_adv": 8178.9637115701635,
+          "mass_error": 2983.936090722349,
+          "entropy_error": 2384.2795583703114,
+          "residual_error": 1960.0366946828879,
+          "removed_fraction": 0.3716201189033274,
+          "mass_relative_error": 0.8681737828641797,
+          "entropy_relative_error": 0.8649781499865447,
+          "residual_relative_error": 1.0198121391836534
+        },
+        "conflict": {
+          "positions": 24177,
+          "mass": 12525.736042621165,
+          "entropy": 3399.601295202056,
+          "residual": 2559.891798082504,
+          "relative": 5959.493093284562,
+          "A_adv": 23830.70837462389,
+          "mass_error": 7521.019075405614,
+          "entropy_error": 1710.269640580909,
+          "residual_error": 2516.228397757725,
+          "removed_fraction": 0.42954858039303895,
+          "mass_relative_error": 0.7748840424274188,
+          "entropy_relative_error": 0.7092809575200741,
+          "residual_relative_error": 0.9914349516341054
+        }
+      },
+      "max_moment_residual": 4.312161738795339e-12,
+      "numeric": {
+        "torch.float64/all": {
+          "rows": 129979,
+          "abs_mu": 2.0751629581372555e-15,
+          "abs_entropy": 7.002479271390325e-16
+        },
+        "torch.float64/sharp": {
+          "rows": 49652,
+          "abs_mu": 1.1393999215262782e-15,
+          "abs_entropy": 2.648495877952754e-17
+        },
+        "torch.float32/all": {
+          "rows": 129979,
+          "abs_mu": 4.353064468887169e-07,
+          "abs_entropy": 4.90365548012593e-08
+        },
+        "torch.float32/sharp": {
+          "rows": 49652,
+          "abs_mu": 2.645479817431351e-07,
+          "abs_entropy": 3.971033125274026e-10
+        }
+      }
+    },
+    "gradient": {
+      "reference_norm": 2.3340974610137075,
+      "error_norm": 1.173224305195796,
+      "relative_error": 0.5026458084086429
+    }
+  },
+  "A25": {
+    "batch": {
+      "input_ids": "5fe7e2628898312d5c5b15d3736a6d4cb94b173df314d1157155889706428248",
+      "response_mask": "ea379b16ee52a9693faed8f82b4656c1d464771bd11d092329ac627efa0879f2",
+      "student_top_k_ids": "b93cf3e64cbf9b33755eb01ae5cb3510ab515c75e1fe0bef96f6d5b59eac8c81",
+      "student_top_k_log_probs": "02b6ed2ea5761c0e256234aeeb92f5390b554e5fcb5ba718a2d1746d92699196",
+      "teacher_on_student_log_probs": "c390994cdb2de3ab27d67cd05e0a97d6c898d848a88a52f737289c3c0236ec11",
+      "trajectories": 64,
+      "states": 131072
+    },
+    "local": {
+      "strata": {
+        "all": {
+          "positions": 131072,
+          "mass": 7945.044618781436,
+          "entropy": 5185.104511538497,
+          "residual": 4111.121383611246,
+          "relative": 9296.225895149744,
+          "A_adv": 18568.635548663817,
+          "mass_error": 4761.008596755199,
+          "entropy_error": 3326.8186208511434,
+          "residual_error": 4063.979709662602,
+          "removed_fraction": 0.442235529770872,
+          "mass_relative_error": 0.774107566665174,
+          "entropy_relative_error": 0.8010060652170929,
+          "residual_relative_error": 0.9942500364542404
+        },
+        "agree": {
+          "positions": 108892,
+          "mass": 2464.950265017729,
+          "entropy": 3054.5216371930005,
+          "residual": 1891.9850304523895,
+          "relative": 4946.506667645391,
+          "A_adv": 6136.548516117501,
+          "mass_error": 3054.3355420702105,
+          "entropy_error": 2296.457258080965,
+          "residual_error": 2731.003112346834,
+          "removed_fraction": 0.38248912971808485,
+          "mass_relative_error": 1.1131515425104812,
+          "entropy_relative_error": 0.8670768284713167,
+          "residual_relative_error": 1.2014404498270566
+        },
+        "conflict": {
+          "positions": 22180,
+          "mass": 5480.094353763707,
+          "entropy": 2130.5828743454954,
+          "residual": 2219.1363531588563,
+          "relative": 4349.719227504351,
+          "A_adv": 12432.087032546318,
+          "mass_error": 1706.6730546849888,
+          "entropy_error": 1030.3613627701782,
+          "residual_error": 1332.9765973157678,
+          "removed_fraction": 0.5101792178048432,
+          "mass_relative_error": 0.558060325266317,
+          "entropy_relative_error": 0.695417421711647,
+          "residual_relative_error": 0.7750313469868809
+        }
+      },
+      "max_moment_residual": 3.6415315207705135e-13,
+      "numeric": {
+        "torch.float64/all": {
+          "rows": 131072,
+          "abs_mu": 2.3037127760972e-15,
+          "abs_entropy": 1.121932408088e-15
+        },
+        "torch.float64/sharp": {
+          "rows": 41000,
+          "abs_mu": 7.8727477282550945e-16,
+          "abs_entropy": 1.755125058604815e-17
+        },
+        "torch.float32/all": {
+          "rows": 131072,
+          "abs_mu": 3.9674341678619385e-07,
+          "abs_entropy": 6.656919239152528e-08
+        },
+        "torch.float32/sharp": {
+          "rows": 41000,
+          "abs_mu": 3.2470853739141603e-07,
+          "abs_entropy": 3.2698772237188095e-10
+        }
+      }
+    },
+    "gradient": {
+      "reference_norm": 1.8899719525552954,
+      "error_norm": 1.1464353841362633,
+      "relative_error": 0.6065885700506033
+    }
+  }
+}
