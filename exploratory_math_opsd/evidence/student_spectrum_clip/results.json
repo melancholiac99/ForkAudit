@@ -1,0 +1,3602 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "weights": {
+    "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+    "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+  },
+  "source": "13c53639",
+  "device": "NVIDIA A800-SXM4-40GB",
+  "environment": {
+    "torch": "2.8.0",
+    "transformers": "4.57.1",
+    "peft": "0.17.1",
+    "flash-attn": "2.8.3"
+  },
+  "inputs": {
+    "Base": [
+      {
+        "batch": 1,
+        "adapter_sha256": "ea165d12007bc8087252148d8ace7763b6373dd0c0b92e273644c2502ec2015b",
+        "inputs": {
+          "001-0-0.pt": "6143d2be208204687bb3183b45578156e268debd6e9f17e0f5c6be11ae9a61bf",
+          "001-0-1.pt": "a87cc48b02f3fed2f1843bfdcb53fa68aa4caed83ac460217bdc5a1ad8a0a8b1",
+          "001-0-2.pt": "ab79b4416fcfff7d34e4b3e7eef004c62ce035225116851ac8de1f8d56fc1b30",
+          "001-0-3.pt": "56156cca296cacff2921eecd14424a477d087d84d047dfd86a83759815e84ace",
+          "001-1-0.pt": "4b6942f22fd306ed7566dd017178d9275cb0528d37b9916784f2dc72fb2415dc",
+          "001-1-1.pt": "1d02021320ad9a2499b328b39d3ba713d6371aba1584a53a083f89b5ba6f2e0c",
+          "001-1-2.pt": "47c73731373326923999bfc2ded34a0e88e5edb4fbd3d0316641b5ac6b3f0866",
+          "001-1-3.pt": "febdb8dcbd4b5274ea7d6543e369a854421b22abbba42943aff3057f9a7c4301"
+        },
+        "reference": {
+          "full": 0.9448392059162706,
+          "retained": 0.15013820012224952,
+          "removed": 0.8292095239471498,
+          "removed_to_retained": 5.522974987524619,
+          "retained_removed_cosine": 0.730791248212824,
+          "full_retained_cosine": 0.8006183687508452,
+          "identity_absolute_error": 0.0031600672081575237,
+          "identity_relative_error": 0.0033445555480448187,
+          "bins": {
+            "Q=1": {
+              "norm": 0.04412663619138616,
+              "signed_projection": 0.04130916015326284
+            },
+            "[.75,1)": {
+              "norm": 0.20294770623143515,
+              "signed_projection": 0.19995855062861187
+            },
+            "[.5,.75)": {
+              "norm": 0.23079564288708812,
+              "signed_projection": 0.23399782349785073
+            },
+            "[.25,.5)": {
+              "norm": 0.21956702331421937,
+              "signed_projection": 0.222298501578561
+            },
+            "[0,.25)": {
+              "norm": 0.32025058490182035,
+              "signed_projection": 0.30230846073693024
+            }
+          }
+        }
+      },
+      {
+        "batch": 2,
+        "adapter_sha256": "ea165d12007bc8087252148d8ace7763b6373dd0c0b92e273644c2502ec2015b",
+        "inputs": {
+          "002-0-0.pt": "dcdab5091fd62c26b50893886857e8329ed267a3673c70dce444d11916f846f6",
+          "002-0-1.pt": "096d45cbdc0e8b07e16dfdf0f76672f1a951c7d6c6d0795a7ec5711d7a486e2a",
+          "002-0-2.pt": "858addd1bfbd502aa99a288e1668546edf39e6898408b83ce0b2a4da1fdedd4b",
+          "002-0-3.pt": "03a32a8e649042939d4187e07390cedaa1e948c86e0120eb59f906e6ffd391d0",
+          "002-1-0.pt": "df56ead9d8fd29e3b68b7ed29b92de320c1f525d2e9c988886685e5c8dc79a65",
+          "002-1-1.pt": "4d47cec566d486de9143d3577996a5f1692de7239e21d24ed903bb64694df245",
+          "002-1-2.pt": "d09d0a73ae5f0d220dafce1c482c1fc8a4f9e9450c808b81ccd8bfd7f7517a7c",
+          "002-1-3.pt": "6c3a304c5cc98aa25f2a580691f81364273beb72c375c962be31dda077198366"
+        },
+        "reference": {
+          "full": 1.0150168719042412,
+          "retained": 0.16056957525448406,
+          "removed": 0.8956695044141457,
+          "removed_to_retained": 5.578077310067078,
+          "retained_removed_cosine": 0.703060220771052,
+          "full_retained_cosine": 0.7785936939802599,
+          "identity_absolute_error": 0.003395676085014592,
+          "identity_relative_error": 0.0033454380700530337
+        }
+      },
+      {
+        "batch": 3,
+        "adapter_sha256": "ea165d12007bc8087252148d8ace7763b6373dd0c0b92e273644c2502ec2015b",
+        "inputs": {
+          "003-0-0.pt": "cce5951a1b4f5c16e2b477be6452012e1acf751c434a83500a8c3406af4a4366",
+          "003-0-1.pt": "0bbbe2dc7b85de1e5c3626e79b08bc0e08ce4544ef11907c37f7a020fae8548a",
+          "003-0-2.pt": "f3b731c9a96f72398862fe04af78c632fff67cb962cade858dddafd75dbdcfa0",
+          "003-0-3.pt": "8e915aecb7093764ebc78b551824c1803edc0a2c76ad0bd1b504e1bad5f204e9",
+          "003-1-0.pt": "cfdf14aa2260693e4b016f4e537a06321a44d3e1e14d784cd108e2d09e87fbb7",
+          "003-1-1.pt": "afe6dd22c4d546e730e31eeea15b52f370bb1e54279d9f0021b2a78d5b4d33ca",
+          "003-1-2.pt": "1eb5a14ee6ed5a9e201cea5c0ec0270e8d4bd2dbaffb79f79cc26d30d1e89e5c",
+          "003-1-3.pt": "cff60f574641efacf029ba47bb1e7387aa0b6f9e1e7580914b69a76ab6dc9a1e"
+        },
+        "reference": {
+          "full": 1.0025653688378762,
+          "retained": 0.15182330006409078,
+          "removed": 0.883813171792204,
+          "removed_to_retained": 5.821327631655421,
+          "retained_removed_cosine": 0.748501528989434,
+          "full_retained_cosine": 0.8112661098582514,
+          "identity_absolute_error": 0.00352289098858965,
+          "identity_relative_error": 0.0035138765990622733
+        }
+      },
+      {
+        "batch": 4,
+        "adapter_sha256": "ea165d12007bc8087252148d8ace7763b6373dd0c0b92e273644c2502ec2015b",
+        "inputs": {
+          "004-0-0.pt": "a7110176c8119228b98d2c053ae22d3c7a2bcbeeded7eea95df5cb45a017a7f3",
+          "004-0-1.pt": "181efa7a21cf55a7ac9c5e2d8871c6fdb392dad79cd78367ee663158e182cd0e",
+          "004-0-2.pt": "aae92841a1f28f3a569454f6a270aadace7e963c00041de7379dc0305bb40c75",
+          "004-0-3.pt": "4e3736cb790d86e91cb038f024f1726203e8678ff5f237d8092fc855ab8cd3d9",
+          "004-1-0.pt": "1ce48ac0bf065897d310814355f28e27e3633f802ab3d1806278d0c6c51ec3d8",
+          "004-1-1.pt": "9c52ca962b817f432ba651956117b619f6b544d1414fcde1af9ddb7a3ae4668b",
+          "004-1-2.pt": "a592a07959dddd7c2a3725c63e5cfe7fce10c6e2d9f7a3cb29c68939c592d7ca",
+          "004-1-3.pt": "b09cb0f3ebe45f8b1f10b8098915ca3052628a9e0c573c2620d780ff53a09fd3"
+        },
+        "reference": {
+          "full": 0.9436814102739192,
+          "retained": 0.13702420626691536,
+          "removed": 0.8447949334431251,
+          "removed_to_retained": 6.165297041002468,
+          "retained_removed_cosine": 0.6867817699762592,
+          "full_retained_cosine": 0.759649914186319,
+          "identity_absolute_error": 0.004113833628400859,
+          "identity_relative_error": 0.004359345838132756
+        }
+      },
+      {
+        "batch": 5,
+        "adapter_sha256": "ea165d12007bc8087252148d8ace7763b6373dd0c0b92e273644c2502ec2015b",
+        "inputs": {
+          "005-0-0.pt": "0dfece6ae702c24c72dd7cc5cf7317bbf98b8f1dd1f58c2db7b471b419412ad0",
+          "005-0-1.pt": "d3ae649382d1a279e7d397f124a8765cfb1513029eb5444941a7a0fefb1a1277",
+          "005-0-2.pt": "4ac135c123fd48ad8d7ac752cd1fc8835ba1ac8902294bd3cdb2aaa2a8f72be6",
+          "005-0-3.pt": "dd99744bf559d51f008623e693bc546080ea7c81e1949acefc2f9129316ff1b6",
+          "005-1-0.pt": "53604e505f4510f64ca6ab33c9a1adc600c07ef53d2d77713bd18c8c5f882083",
+          "005-1-1.pt": "9548b6de7cb8c1d268c253150b421376b18c9127a1698a98152c0f307a6cb97c",
+          "005-1-2.pt": "adc2dcd4e76930a105f9182ab6563ee68ac3adaea9cb33eff34971cf6f2519ff",
+          "005-1-3.pt": "1616f76540dff5e2c859b90a18bab4c29362b82ef78fbab56b73747cfc680da0"
+        },
+        "reference": {
+          "full": 0.938427247895651,
+          "retained": 0.1675326635462283,
+          "removed": 0.8103528546428548,
+          "removed_to_retained": 4.836984248264215,
+          "retained_removed_cosine": 0.7213985704349772,
+          "full_retained_cosine": 0.8014850701281772,
+          "identity_absolute_error": 0.003146906113022534,
+          "identity_relative_error": 0.0033533831419315908
+        }
+      }
+    ],
+    "R@100": [
+      {
+        "batch": 1,
+        "adapter_sha256": "605f675f76ac2edd996fab5bdf2eeb110bb3879bc740729230a6e4355d3805f7",
+        "inputs": {
+          "001-0-0.pt": "6143d2be208204687bb3183b45578156e268debd6e9f17e0f5c6be11ae9a61bf",
+          "001-0-1.pt": "a87cc48b02f3fed2f1843bfdcb53fa68aa4caed83ac460217bdc5a1ad8a0a8b1",
+          "001-0-2.pt": "ab79b4416fcfff7d34e4b3e7eef004c62ce035225116851ac8de1f8d56fc1b30",
+          "001-0-3.pt": "56156cca296cacff2921eecd14424a477d087d84d047dfd86a83759815e84ace",
+          "001-1-0.pt": "4b6942f22fd306ed7566dd017178d9275cb0528d37b9916784f2dc72fb2415dc",
+          "001-1-1.pt": "1d02021320ad9a2499b328b39d3ba713d6371aba1584a53a083f89b5ba6f2e0c",
+          "001-1-2.pt": "47c73731373326923999bfc2ded34a0e88e5edb4fbd3d0316641b5ac6b3f0866",
+          "001-1-3.pt": "febdb8dcbd4b5274ea7d6543e369a854421b22abbba42943aff3057f9a7c4301"
+        },
+        "reference": {
+          "full": 1.4468411671387964,
+          "retained": 0.05389690570215898,
+          "removed": 1.4431333196928173,
+          "removed_to_retained": 26.77581024164452,
+          "retained_removed_cosine": 0.04313814777151794,
+          "full_retained_cosine": 0.0804450527178337,
+          "identity_absolute_error": 0.00485073966109599,
+          "identity_relative_error": 0.0033526414448716443,
+          "bins": {
+            "Q=1": {
+              "norm": 0.03272892963228466,
+              "signed_projection": 0.014921504154552128
+            },
+            "[.75,1)": {
+              "norm": 0.06731512172870355,
+              "signed_projection": 0.018789348590071142
+            },
+            "[.5,.75)": {
+              "norm": 0.1544972132308228,
+              "signed_projection": 0.09184802644287109
+            },
+            "[.25,.5)": {
+              "norm": 0.3633982761703113,
+              "signed_projection": 0.24352667301226388
+            },
+            "[0,.25)": {
+              "norm": 0.9279397534802122,
+              "signed_projection": 0.6302412633325514
+            }
+          }
+        }
+      },
+      {
+        "batch": 2,
+        "adapter_sha256": "605f675f76ac2edd996fab5bdf2eeb110bb3879bc740729230a6e4355d3805f7",
+        "inputs": {
+          "002-0-0.pt": "dcdab5091fd62c26b50893886857e8329ed267a3673c70dce444d11916f846f6",
+          "002-0-1.pt": "096d45cbdc0e8b07e16dfdf0f76672f1a951c7d6c6d0795a7ec5711d7a486e2a",
+          "002-0-2.pt": "858addd1bfbd502aa99a288e1668546edf39e6898408b83ce0b2a4da1fdedd4b",
+          "002-0-3.pt": "03a32a8e649042939d4187e07390cedaa1e948c86e0120eb59f906e6ffd391d0",
+          "002-1-0.pt": "df56ead9d8fd29e3b68b7ed29b92de320c1f525d2e9c988886685e5c8dc79a65",
+          "002-1-1.pt": "4d47cec566d486de9143d3577996a5f1692de7239e21d24ed903bb64694df245",
+          "002-1-2.pt": "d09d0a73ae5f0d220dafce1c482c1fc8a4f9e9450c808b81ccd8bfd7f7517a7c",
+          "002-1-3.pt": "6c3a304c5cc98aa25f2a580691f81364273beb72c375c962be31dda077198366"
+        },
+        "reference": {
+          "full": 1.3995659980821478,
+          "retained": 0.053756109238845516,
+          "removed": 1.3964295256423518,
+          "removed_to_retained": 25.977131630524642,
+          "retained_removed_cosine": 0.04073439925199823,
+          "full_retained_cosine": 0.07905582051403443,
+          "identity_absolute_error": 0.004591696478356461,
+          "identity_relative_error": 0.0032808002513983275
+        }
+      },
+      {
+        "batch": 3,
+        "adapter_sha256": "605f675f76ac2edd996fab5bdf2eeb110bb3879bc740729230a6e4355d3805f7",
+        "inputs": {
+          "003-0-0.pt": "cce5951a1b4f5c16e2b477be6452012e1acf751c434a83500a8c3406af4a4366",
+          "003-0-1.pt": "0bbbe2dc7b85de1e5c3626e79b08bc0e08ce4544ef11907c37f7a020fae8548a",
+          "003-0-2.pt": "f3b731c9a96f72398862fe04af78c632fff67cb962cade858dddafd75dbdcfa0",
+          "003-0-3.pt": "8e915aecb7093764ebc78b551824c1803edc0a2c76ad0bd1b504e1bad5f204e9",
+          "003-1-0.pt": "cfdf14aa2260693e4b016f4e537a06321a44d3e1e14d784cd108e2d09e87fbb7",
+          "003-1-1.pt": "afe6dd22c4d546e730e31eeea15b52f370bb1e54279d9f0021b2a78d5b4d33ca",
+          "003-1-2.pt": "1eb5a14ee6ed5a9e201cea5c0ec0270e8d4bd2dbaffb79f79cc26d30d1e89e5c",
+          "003-1-3.pt": "cff60f574641efacf029ba47bb1e7387aa0b6f9e1e7580914b69a76ab6dc9a1e"
+        },
+        "reference": {
+          "full": 1.2834398175471273,
+          "retained": 0.04558477619428681,
+          "removed": 1.2733170276523817,
+          "removed_to_retained": 27.93294459153159,
+          "retained_removed_cosine": 0.1858050887459646,
+          "full_retained_cosine": 0.22063165122932657,
+          "identity_absolute_error": 0.0048101640802515905,
+          "identity_relative_error": 0.003747868824456947
+        }
+      },
+      {
+        "batch": 4,
+        "adapter_sha256": "605f675f76ac2edd996fab5bdf2eeb110bb3879bc740729230a6e4355d3805f7",
+        "inputs": {
+          "004-0-0.pt": "a7110176c8119228b98d2c053ae22d3c7a2bcbeeded7eea95df5cb45a017a7f3",
+          "004-0-1.pt": "181efa7a21cf55a7ac9c5e2d8871c6fdb392dad79cd78367ee663158e182cd0e",
+          "004-0-2.pt": "aae92841a1f28f3a569454f6a270aadace7e963c00041de7379dc0305bb40c75",
+          "004-0-3.pt": "4e3736cb790d86e91cb038f024f1726203e8678ff5f237d8092fc855ab8cd3d9",
+          "004-1-0.pt": "1ce48ac0bf065897d310814355f28e27e3633f802ab3d1806278d0c6c51ec3d8",
+          "004-1-1.pt": "9c52ca962b817f432ba651956117b619f6b544d1414fcde1af9ddb7a3ae4668b",
+          "004-1-2.pt": "a592a07959dddd7c2a3725c63e5cfe7fce10c6e2d9f7a3cb29c68939c592d7ca",
+          "004-1-3.pt": "b09cb0f3ebe45f8b1f10b8098915ca3052628a9e0c573c2620d780ff53a09fd3"
+        },
+        "reference": {
+          "full": 1.211202174397521,
+          "retained": 0.039376395199632735,
+          "removed": 1.211376725880307,
+          "removed_to_retained": 30.764033115240714,
+          "retained_removed_cosine": -0.02040434916247025,
+          "full_retained_cosine": 0.012221731941941243,
+          "identity_absolute_error": 0.004285234066053693,
+          "identity_relative_error": 0.0035380006382380084
+        }
+      },
+      {
+        "batch": 5,
+        "adapter_sha256": "605f675f76ac2edd996fab5bdf2eeb110bb3879bc740729230a6e4355d3805f7",
+        "inputs": {
+          "005-0-0.pt": "0dfece6ae702c24c72dd7cc5cf7317bbf98b8f1dd1f58c2db7b471b419412ad0",
+          "005-0-1.pt": "d3ae649382d1a279e7d397f124a8765cfb1513029eb5444941a7a0fefb1a1277",
+          "005-0-2.pt": "4ac135c123fd48ad8d7ac752cd1fc8835ba1ac8902294bd3cdb2aaa2a8f72be6",
+          "005-0-3.pt": "dd99744bf559d51f008623e693bc546080ea7c81e1949acefc2f9129316ff1b6",
+          "005-1-0.pt": "53604e505f4510f64ca6ab33c9a1adc600c07ef53d2d77713bd18c8c5f882083",
+          "005-1-1.pt": "9548b6de7cb8c1d268c253150b421376b18c9127a1698a98152c0f307a6cb97c",
+          "005-1-2.pt": "adc2dcd4e76930a105f9182ab6563ee68ac3adaea9cb33eff34971cf6f2519ff",
+          "005-1-3.pt": "1616f76540dff5e2c859b90a18bab4c29362b82ef78fbab56b73747cfc680da0"
+        },
+        "reference": {
+          "full": 1.4029602617721437,
+          "retained": 0.051184971743352146,
+          "removed": 1.3988924958194686,
+          "removed_to_retained": 27.330141019393167,
+          "retained_removed_cosine": 0.05709330727399709,
+          "full_retained_cosine": 0.09347496547354399,
+          "identity_absolute_error": 0.004755627979809121,
+          "identity_relative_error": 0.0033897096798750866
+        }
+      }
+    ]
+  },
+  "states": {
+    "Base": {
+      "fit_axis_absolute_cosine": 0.9496552843390911,
+      "per_batch": [
+        {
+          "full": {
+            "energy": 0.8929065615689247,
+            "projected_energy": 0.3583853388918147,
+            "norm": 0.9449373320855329,
+            "projected_norm": 0.598652936927411,
+            "axis_dot": 0.598652936927411,
+            "coverage": 0.4013693641830746
+          },
+          "retained": {
+            "energy": 0.02254205499970042,
+            "projected_energy": 0.010202078396138556,
+            "norm": 0.1501401178889254,
+            "projected_norm": 0.10100533845366073,
+            "axis_dot": 0.10100533845366073,
+            "coverage": 0.45257978459701836
+          },
+          "removed": {
+            "energy": 0.6876867308259857,
+            "projected_energy": 0.24728896997050936,
+            "norm": 0.8292687928687451,
+            "projected_norm": 0.4972815801641052,
+            "axis_dot": 0.4972815801641052,
+            "coverage": 0.35959537807787667
+          },
+          "target": {
+            "energy": 0.3450370345573514,
+            "projected_energy": 0.164846023987954,
+            "norm": 0.5873985312863418,
+            "projected_norm": 0.4060123446250791,
+            "axis_dot": 0.4060123446250791,
+            "coverage": 0.47776327604784585
+          },
+          "weight": {
+            "energy": 0.2118432243910077,
+            "projected_energy": 0.10300179625946108,
+            "norm": 0.4602642984101718,
+            "projected_norm": 0.32093892917416716,
+            "axis_dot": 0.32093892917416716,
+            "coverage": 0.48621709075455943
+          },
+          "target-retained": {
+            "energy": 0.1995711504216106,
+            "projected_energy": 0.09302927381365167,
+            "norm": 0.44673386979454627,
+            "projected_norm": 0.3050070061714184,
+            "axis_dot": 0.3050070061714184,
+            "coverage": 0.46614590143474954
+          },
+          "weight-retained": {
+            "energy": 0.11344112579414886,
+            "projected_energy": 0.04837078432721524,
+            "norm": 0.3368102222233596,
+            "projected_norm": 0.21993359072050644,
+            "axis_dot": 0.21993359072050644,
+            "coverage": 0.42639548918960163
+          }
+        },
+        {
+          "full": {
+            "energy": 1.0303111974858652,
+            "projected_energy": 0.47001065496210853,
+            "norm": 1.0150424609275541,
+            "projected_norm": 0.6855732309258498,
+            "axis_dot": 0.6855732309258498,
+            "coverage": 0.4561831960178775
+          },
+          "retained": {
+            "energy": 0.025782936651689597,
+            "projected_energy": 0.014657484696948707,
+            "norm": 0.1605706593736527,
+            "projected_norm": 0.12106809941908193,
+            "axis_dot": 0.12106809941908193,
+            "coverage": 0.5684955478486264
+          },
+          "removed": {
+            "energy": 0.8023082586432344,
+            "projected_energy": 0.3187564964077207,
+            "norm": 0.8957166173758497,
+            "projected_norm": 0.5645852428178766,
+            "axis_dot": 0.5645852428178766,
+            "coverage": 0.3972992836279196
+          },
+          "target": {
+            "energy": 0.3947761725063008,
+            "projected_energy": 0.23186964662266457,
+            "norm": 0.6283121616730818,
+            "projected_norm": 0.4815284484043124,
+            "axis_dot": 0.4815284484043124,
+            "coverage": 0.5873445835157739
+          },
+          "weight": {
+            "energy": 0.2486993333022916,
+            "projected_energy": 0.14227660458866578,
+            "norm": 0.49869763715330717,
+            "projected_norm": 0.3771957112543378,
+            "axis_dot": 0.3771957112543378,
+            "coverage": 0.5720827744066767
+          },
+          "target-retained": {
+            "energy": 0.2276819575961294,
+            "projected_energy": 0.12993166319055416,
+            "norm": 0.4771603059728768,
+            "projected_norm": 0.3604603489852305,
+            "axis_dot": 0.3604603489852305,
+            "coverage": 0.5706717588094166
+          },
+          "weight-retained": {
+            "energy": 0.13553496726078113,
+            "projected_energy": 0.06560135354443151,
+            "norm": 0.3681507398617869,
+            "projected_norm": 0.2561276118352559,
+            "axis_dot": 0.2561276118352559,
+            "coverage": 0.4840179244534643
+          }
+        },
+        {
+          "full": {
+            "energy": 1.0048670435807623,
+            "projected_energy": 0.41341396570478445,
+            "norm": 1.002430567960077,
+            "projected_norm": 0.6429727565805448,
+            "axis_dot": 0.6429727565805448,
+            "coverage": 0.4114116074815403
+          },
+          "retained": {
+            "energy": 0.023054034081497723,
+            "projected_energy": 0.010656526118176638,
+            "norm": 0.15183554946552444,
+            "projected_norm": 0.10323045150621321,
+            "axis_dot": 0.10323045150621321,
+            "coverage": 0.46224127545335564
+          },
+          "removed": {
+            "energy": 0.7813349551052339,
+            "projected_energy": 0.2914692841154196,
+            "norm": 0.8839315330415778,
+            "projected_norm": 0.539878953206568,
+            "axis_dot": 0.539878953206568,
+            "coverage": 0.3730401183397243
+          },
+          "target": {
+            "energy": 0.3731378987126737,
+            "projected_energy": 0.18800063782992119,
+            "norm": 0.6108501442356167,
+            "projected_norm": 0.4335904032954618,
+            "axis_dot": 0.4335904032954618,
+            "coverage": 0.5038368883957477
+          },
+          "weight": {
+            "energy": 0.23212941460385508,
+            "projected_energy": 0.1148715393441217,
+            "norm": 0.48179810564577263,
+            "projected_norm": 0.33892704132913576,
+            "axis_dot": 0.33892704132913576,
+            "coverage": 0.4948599019222012
+          },
+          "target-retained": {
+            "energy": 0.21897974710096518,
+            "projected_energy": 0.10913769774619465,
+            "norm": 0.467952718873355,
+            "projected_norm": 0.3303599517892486,
+            "axis_dot": 0.3303599517892486,
+            "coverage": 0.4983917425745973
+          },
+          "weight-retained": {
+            "energy": 0.1259507320192027,
+            "projected_energy": 0.055552882454154996,
+            "norm": 0.35489538179469554,
+            "projected_norm": 0.23569658982292255,
+            "axis_dot": 0.23569658982292255,
+            "coverage": 0.4410683571548063
+          }
+        },
+        {
+          "full": {
+            "energy": 0.8906475583214928,
+            "projected_energy": 0.39921991769831516,
+            "norm": 0.9437412560238599,
+            "projected_norm": 0.6318385218537369,
+            "axis_dot": 0.6318385218537369,
+            "coverage": 0.4482355719367623
+          },
+          "retained": {
+            "energy": 0.018780752697149555,
+            "projected_energy": 0.010666015545798121,
+            "norm": 0.13704288634274148,
+            "projected_norm": 0.10327640362540769,
+            "axis_dot": 0.10327640362540769,
+            "coverage": 0.5679226875404708
+          },
+          "removed": {
+            "energy": 0.713619939934285,
+            "projected_energy": 0.2797939487340456,
+            "norm": 0.8447602854859388,
+            "projected_norm": 0.5289555262345272,
+            "axis_dot": 0.5289555262345272,
+            "coverage": 0.39207697694071014
+          },
+          "target": {
+            "energy": 0.3661644725687516,
+            "projected_energy": 0.211354098241462,
+            "norm": 0.6051152556073526,
+            "projected_norm": 0.45973263778141965,
+            "axis_dot": 0.45973263778141965,
+            "coverage": 0.5772108275790678
+          },
+          "weight": {
+            "energy": 0.18660917803592023,
+            "projected_energy": 0.10737730680217485,
+            "norm": 0.4319828446083481,
+            "projected_norm": 0.32768476742469255,
+            "axis_dot": 0.32768476742469255,
+            "coverage": 0.5754127847961792
+          },
+          "target-retained": {
+            "energy": 0.22878981753761135,
+            "projected_energy": 0.12706104686868563,
+            "norm": 0.4783197858521131,
+            "projected_norm": 0.35645623415601196,
+            "axis_dot": 0.35645623415601196,
+            "coverage": 0.5553614589853753
+          },
+          "weight-retained": {
+            "energy": 0.10427543178114651,
+            "projected_energy": 0.050359113743072184,
+            "norm": 0.3229170664135708,
+            "projected_norm": 0.22440836379928486,
+            "axis_dot": 0.22440836379928486,
+            "coverage": 0.4829432291277009
+          }
+        },
+        {
+          "full": {
+            "energy": 0.8805879406155762,
+            "projected_energy": 0.34627446477180157,
+            "norm": 0.938396473040887,
+            "projected_norm": 0.5884509026008895,
+            "axis_dot": 0.5884509026008895,
+            "coverage": 0.3932309867084234
+          },
+          "retained": {
+            "energy": 0.028072727373175406,
+            "projected_energy": 0.012585706824198382,
+            "norm": 0.1675491789689684,
+            "projected_norm": 0.11218603667212057,
+            "axis_dot": 0.11218603667212057,
+            "coverage": 0.4483250471852806
+          },
+          "removed": {
+            "energy": 0.6565673814695144,
+            "projected_energy": 0.22678721721273298,
+            "norm": 0.810288455717786,
+            "projected_norm": 0.47622181513737166,
+            "axis_dot": 0.47622181513737166,
+            "coverage": 0.3454134695286612
+          },
+          "target": {
+            "energy": 0.33423924376450265,
+            "projected_energy": 0.16293159538935853,
+            "norm": 0.5781342783164675,
+            "projected_norm": 0.4036478606277488,
+            "axis_dot": 0.4036478606277488,
+            "coverage": 0.487469973765727
+          },
+          "weight": {
+            "energy": 0.212797852271488,
+            "projected_energy": 0.10111601722361181,
+            "norm": 0.46130017588495237,
+            "projected_norm": 0.31798744821708264,
+            "axis_dot": 0.31798744821708264,
+            "coverage": 0.475174049663846
+          },
+          "target-retained": {
+            "energy": 0.17690435095098184,
+            "projected_energy": 0.08494999482354164,
+            "norm": 0.42059998924272674,
+            "projected_norm": 0.29146182395562825,
+            "axis_dot": 0.29146182395562825,
+            "coverage": 0.48020297051416394
+          },
+          "weight-retained": {
+            "energy": 0.10517119256168744,
+            "projected_energy": 0.04235422099389884,
+            "norm": 0.3243010831953656,
+            "projected_norm": 0.20580141154496207,
+            "axis_dot": 0.20580141154496207,
+            "coverage": 0.40271694141964076
+          }
+        }
+      ],
+      "by_test_fold": [
+        {
+          "full": {
+            "energy": 2.778361545765263,
+            "projected_energy": 1.1180737693684009,
+            "coverage": 0.4024219853865139,
+            "rms_norm": 0.9623515549190367,
+            "rms_projected_norm": 0.6104844440738303
+          },
+          "retained": {
+            "energy": 0.07366881645437354,
+            "projected_energy": 0.033444311338513576,
+            "coverage": 0.4539819281503886,
+            "rms_norm": 0.15670441012127848,
+            "rms_projected_norm": 0.10558458116365535
+          },
+          "removed": {
+            "energy": 2.125589067400734,
+            "projected_energy": 0.765545471298662,
+            "coverage": 0.36015685394675345,
+            "rms_norm": 0.8417420561749176,
+            "rms_projected_norm": 0.5051552471926039
+          },
+          "target": {
+            "energy": 1.0524141770345277,
+            "projected_energy": 0.5157782572072337,
+            "coverage": 0.49009056364157283,
+            "rms_norm": 0.5922877051553374,
+            "rms_projected_norm": 0.4146397059324451
+          },
+          "weight": {
+            "energy": 0.6567704912663508,
+            "projected_energy": 0.3189893528271946,
+            "coverage": 0.485693795730889,
+            "rms_norm": 0.4678926127743241,
+            "rms_projected_norm": 0.3260824807862752
+          },
+          "target-retained": {
+            "energy": 0.5954552484735576,
+            "projected_energy": 0.28711696638338796,
+            "coverage": 0.4821805956357071,
+            "rms_norm": 0.44551664707900557,
+            "rms_projected_norm": 0.30936330658487815
+          },
+          "weight-retained": {
+            "energy": 0.344563050375039,
+            "projected_energy": 0.1462778877752691,
+            "coverage": 0.42453155559208455,
+            "rms_norm": 0.33890168209233335,
+            "rms_projected_norm": 0.22081507177973542
+          }
+        },
+        {
+          "full": {
+            "energy": 1.920958755807358,
+            "projected_energy": 0.8692305726604237,
+            "coverage": 0.45249830067022734,
+            "rms_norm": 0.980040498093665,
+            "rms_projected_norm": 0.6592535827208009
+          },
+          "retained": {
+            "energy": 0.044563689348839156,
+            "projected_energy": 0.02532350024274683,
+            "coverage": 0.5682541237669426,
+            "rms_norm": 0.1492710443268204,
+            "rms_projected_norm": 0.11252444232864882
+          },
+          "removed": {
+            "energy": 1.5159281985775195,
+            "projected_energy": 0.5985504451417663,
+            "coverage": 0.39484089398391015,
+            "rms_norm": 0.8706113365266729,
+            "rms_projected_norm": 0.5470605291655423
+          },
+          "target": {
+            "energy": 0.7609406450750524,
+            "projected_energy": 0.4432237448641266,
+            "coverage": 0.5824682223676079,
+            "rms_norm": 0.6168227642828418,
+            "rms_projected_norm": 0.4707567019512981
+          },
+          "weight": {
+            "energy": 0.4353085113382118,
+            "projected_energy": 0.24965391139084064,
+            "coverage": 0.5735102918694661,
+            "rms_norm": 0.46653430277859087,
+            "rms_projected_norm": 0.3533085842368118
+          },
+          "target-retained": {
+            "energy": 0.4564717751337407,
+            "projected_energy": 0.2569927100592398,
+            "coverage": 0.5629980297992007,
+            "rms_norm": 0.47774039767102633,
+            "rms_projected_norm": 0.35846388246184563
+          },
+          "weight-retained": {
+            "energy": 0.23981039904192764,
+            "projected_energy": 0.1159604672875037,
+            "coverage": 0.48355062061853943,
+            "rms_norm": 0.3462733017732725,
+            "rms_projected_norm": 0.2407908504153591
+          }
+        }
+      ],
+      "all": {
+        "full": {
+          "energy": 4.69932030157262,
+          "projected_energy": 1.9873043420288243,
+          "coverage": 0.4228918682907773,
+          "rms_norm": 0.96946586340857,
+          "rms_projected_norm": 0.6304449765092628
+        },
+        "retained": {
+          "energy": 0.1182325058032127,
+          "projected_energy": 0.058767811581260404,
+          "coverage": 0.49705291435736043,
+          "rms_norm": 0.15377418886354935,
+          "rms_projected_norm": 0.10841384743773316
+        },
+        "removed": {
+          "energy": 3.6415172659782535,
+          "projected_energy": 1.3640959164404283,
+          "coverage": 0.3745954822691137,
+          "rms_norm": 0.8534069680964942,
+          "rms_projected_norm": 0.5223209581168322
+        },
+        "target": {
+          "energy": 1.8133548221095803,
+          "projected_energy": 0.9590020020713603,
+          "coverage": 0.5288551310414241,
+          "rms_norm": 0.6022216904279653,
+          "rms_projected_norm": 0.43795022595527
+        },
+        "weight": {
+          "energy": 1.0920790026045626,
+          "projected_energy": 0.5686432642180352,
+          "coverage": 0.5206979191632152,
+          "rms_norm": 0.4673497625129519,
+          "rms_projected_norm": 0.3372367904657009
+        },
+        "target-retained": {
+          "energy": 1.0519270236072982,
+          "projected_energy": 0.5441096764426278,
+          "coverage": 0.5172504025771211,
+          "rms_norm": 0.4586778877616182,
+          "rms_projected_norm": 0.32988169892936703
+        },
+        "weight-retained": {
+          "energy": 0.5843734494169666,
+          "projected_energy": 0.26223835506277277,
+          "coverage": 0.4487513170292213,
+          "rms_norm": 0.34186940471968724,
+          "rms_projected_norm": 0.2290145650664048
+        }
+      },
+      "fits": [
+        {
+          "state": "Base",
+          "fit_fold": 0,
+          "positions": 256,
+          "questions": [
+            {
+              "prompt_hash": "277fc8a0bb7d6797b62e6cec6859367b5a015b2aa1b678ff666a560e95379531",
+              "file": "003-0-1.pt",
+              "row": 1,
+              "response_offsets": [
+                0,
+                52,
+                105,
+                157,
+                209,
+                261,
+                314,
+                366,
+                418,
+                470,
+                523,
+                575,
+                627,
+                679,
+                732,
+                784
+              ]
+            },
+            {
+              "prompt_hash": "e070f77ae3e0be9b242ce17e6f56cb374cbb5f69a0aba265f8b2f01f0d25178c",
+              "file": "001-0-1.pt",
+              "row": 2,
+              "response_offsets": [
+                1,
+                51,
+                101,
+                151,
+                201,
+                251,
+                301,
+                351,
+                401,
+                451,
+                501,
+                551,
+                601,
+                651,
+                701,
+                751
+              ]
+            },
+            {
+              "prompt_hash": "affa4bddd3f3790aa027ded5bd6bdd24b45279adfea956cfb5255952ba9bdb93",
+              "file": "005-0-0.pt",
+              "row": 1,
+              "response_offsets": [
+                1,
+                54,
+                107,
+                160,
+                213,
+                266,
+                319,
+                372,
+                425,
+                478,
+                531,
+                584,
+                637,
+                690,
+                743,
+                796
+              ]
+            },
+            {
+              "prompt_hash": "258c37e3f64a2cf624e2f687ef06b5ac32165f8a3273054a1131a8bdab15bbaa",
+              "file": "005-0-0.pt",
+              "row": 2,
+              "response_offsets": [
+                0,
+                68,
+                136,
+                205,
+                273,
+                341,
+                409,
+                477,
+                546,
+                614,
+                682,
+                750,
+                818,
+                887,
+                955,
+                1023
+              ]
+            },
+            {
+              "prompt_hash": "9fc2a2a71748c6401f59e56ddbc9da37b08693614ce505e8e22a291c3cb3b114",
+              "file": "003-0-1.pt",
+              "row": 3,
+              "response_offsets": [
+                1,
+                47,
+                94,
+                140,
+                187,
+                233,
+                280,
+                326,
+                373,
+                419,
+                466,
+                512,
+                559,
+                605,
+                652,
+                698
+              ]
+            },
+            {
+              "prompt_hash": "adf08d04d99190aeb21e3eae918d9cec4c62014dd07bc54ecc1bbbfc1b89dbbf",
+              "file": "005-1-0.pt",
+              "row": 0,
+              "response_offsets": [
+                0,
+                68,
+                136,
+                205,
+                273,
+                341,
+                409,
+                477,
+                546,
+                614,
+                682,
+                750,
+                818,
+                887,
+                955,
+                1023
+              ]
+            },
+            {
+              "prompt_hash": "2526d117265cd8a37d40504b9c67c6af6104eb99b41085d42fab59b4d8dfc3c9",
+              "file": "001-1-2.pt",
+              "row": 2,
+              "response_offsets": [
+                1,
+                69,
+                137,
+                205,
+                274,
+                342,
+                410,
+                478,
+                546,
+                614,
+                682,
+                750,
+                819,
+                887,
+                955,
+                1023
+              ]
+            },
+            {
+              "prompt_hash": "093aac08efcd1bd2260efa833c9c231fe5129c14dad2ee6fc7f3e4f69010443b",
+              "file": "005-0-1.pt",
+              "row": 1,
+              "response_offsets": [
+                1,
+                69,
+                137,
+                205,
+                274,
+                342,
+                410,
+                478,
+                546,
+                614,
+                682,
+                750,
+                819,
+                887,
+                955,
+                1023
+              ]
+            },
+            {
+              "prompt_hash": "dbae317d8837de69b9cd37f7e34af5e28bbe77047da20a1b956c0edab42280e8",
+              "file": "003-1-1.pt",
+              "row": 2,
+              "response_offsets": [
+                0,
+                68,
+                136,
+                205,
+                273,
+                341,
+                409,
+                477,
+                546,
+                614,
+                682,
+                750,
+                818,
+                887,
+                955,
+                1023
+              ]
+            },
+            {
+              "prompt_hash": "d70d262010362ec6a46f9661026ebece986cfe32bcd370350d4d422a7638f61b",
+              "file": "003-0-1.pt",
+              "row": 2,
+              "response_offsets": [
+                1,
+                69,
+                137,
+                205,
+                274,
+                342,
+                410,
+                478,
+                546,
+                614,
+                682,
+                750,
+                819,
+                887,
+                955,
+                1023
+              ]
+            },
+            {
+              "prompt_hash": "aee809bb979766ebf511cac5bf1f1b4e612a2e1df941fa932bea20545aab8790",
+              "file": "003-1-0.pt",
+              "row": 3,
+              "response_offsets": [
+                1,
+                69,
+                137,
+                205,
+                274,
+                342,
+                410,
+                478,
+                546,
+                614,
+                682,
+                750,
+                819,
+                887,
+                955,
+                1023
+              ]
+            },
+            {
+              "prompt_hash": "7d6d42a2f478ac9c7daab09a921d7b19811368b9ff5964a7486882100289aaf7",
+              "file": "005-1-2.pt",
+              "row": 2,
+              "response_offsets": [
+                1,
+                62,
+                124,
+                185,
+                247,
+                308,
+                370,
+                431,
+                493,
+                554,
+                616,
+                677,
+                739,
+                800,
+                862,
+                923
+              ]
+            },
+            {
+              "prompt_hash": "42d1e09b6aa27f4326a22c96aacff33de69d140107bc114ff2908dcd27aebc12",
+              "file": "001-0-2.pt",
+              "row": 1,
+              "response_offsets": [
+                0,
+                37,
+                73,
+                110,
+                146,
+                183,
+                219,
+                256,
+                292,
+                329,
+                365,
+                402,
+                438,
+                475,
+                511,
+                548
+              ]
+            },
+            {
+              "prompt_hash": "1d1c3c1fbae0553a0fc83b887c25109c7d809c3720fd90434ebb6967c8a61a78",
+              "file": "001-1-1.pt",
+              "row": 3,
+              "response_offsets": [
+                1,
+                69,
+                137,
+                205,
+                274,
+                342,
+                410,
+                478,
+                546,
+                614,
+                682,
+                750,
+                819,
+                887,
+                955,
+                1023
+              ]
+            },
+            {
+              "prompt_hash": "b058e6528319faac65bb42c8f2ada1d58705595959f83bec01fb1405d32d4872",
+              "file": "001-1-0.pt",
+              "row": 0,
+              "response_offsets": [
+                1,
+                66,
+                130,
+                195,
+                259,
+                324,
+                388,
+                453,
+                517,
+                582,
+                646,
+                711,
+                775,
+                840,
+                904,
+                969
+              ]
+            },
+            {
+              "prompt_hash": "4f00da5b305cf23438778c669795897d4cd62ce34c2b901a6f516cdcbf7ef92d",
+              "file": "003-0-3.pt",
+              "row": 0,
+              "response_offsets": [
+                1,
+                20,
+                39,
+                58,
+                78,
+                97,
+                116,
+                135,
+                154,
+                173,
+                192,
+                211,
+                231,
+                250,
+                269,
+                288
+              ]
+            }
+          ],
+          "history": [
+            {
+              "iteration": 1,
+              "relative_residual": 6.39171175099105,
+              "adjoint_error": 8.58655121844798e-05,
+              "leading": 16583.893596269787
+            },
+            {
+              "iteration": 2,
+              "relative_residual": 0.6420086034956787,
+              "adjoint_error": 3.7883258130144704e-05,
+              "leading": 6792823.113152954
+            },
+            {
+              "iteration": 3,
+              "relative_residual": 0.04403172582337993,
+              "adjoint_error": 4.321403649965028e-05,
+              "leading": 10000307.315460032
+            },
+            {
+              "iteration": 4,
+              "relative_residual": 0.0019833483718236116,
+              "adjoint_error": 2.4635074087342446e-06,
+              "leading": 10021735.679087834
+            }
+          ],
+          "verified_relative_residual": 0.0019929102019424433,
+          "axis_norm": 0.9999999630067699,
+          "seconds": 67.04553931800001,
+          "peak_bytes": 9102623232
+        },
+        {
+          "state": "Base",
+          "fit_fold": 1,
+          "positions": 256,
+          "questions": [
+            {
+              "prompt_hash": "e31b5f7105b2d082d0d1bf03d103af1adb44e83d13fd36ce636fc318e62a6c58",
+              "file": "004-1-3.pt",
+              "row": 3,
+              "response_offsets": [
+                1,
+                69,
+                137,
+                205,
+                274,
+                342,
+                410,
+                478,
+                546,
+                614,
+                682,
+                750,
+                819,
+                887,
+                955,
+                1023
+              ]
+            },
+            {
+              "prompt_hash": "6b1ed2dfb5d2e93c6f671867dc7ed7e1c41cf7bf1de2d27b8a97275a643fecb6",
+              "file": "002-0-2.pt",
+              "row": 2,
+              "response_offsets": [
+                0,
+                37,
+                75,
+                112,
+                149,
+                186,
+                224,
+                261,
+                298,
+                335,
+                373,
+                410,
+                447,
+                484,
+                522,
+                559
+              ]
+            },
+            {
+              "prompt_hash": "0d40aab1f69c3b5640a3baf78489d7a25826fc24f6efae4a12011625c49a0afc",
+              "file": "002-1-3.pt",
+              "row": 1,
+              "response_offsets": [
+                1,
+                69,
+                137,
+                205,
+                274,
+                342,
+                410,
+                478,
+                546,
+                614,
+                682,
+                750,
+                819,
+                887,
+                955,
+                1023
+              ]
+            },
+            {
+              "prompt_hash": "db0f34cabb378fb281b8a9ce3d9fb9c3f796b66aae1e27d7c83538fd234f3fdd",
+              "file": "004-0-3.pt",
+              "row": 3,
+              "response_offsets": [
+                0,
+                68,
+                136,
+                205,
+                273,
+                341,
+                409,
+                477,
+                546,
+                614,
+                682,
+                750,
+                818,
+                887,
+                955,
+                1023
+              ]
+            },
+            {
+              "prompt_hash": "1922253cb0a3a126a0ef8721bc83243bd837bf5d996fb45c2d459d134e34002f",
+              "file": "004-1-0.pt",
+              "row": 3,
+              "response_offsets": [
+                1,
+                52,
+                102,
+                153,
+                204,
+                255,
+                305,
+                356,
+                407,
+                458,
+                508,
+                559,
+                610,
+                661,
+                711,
+                762
+              ]
+            },
+            {
+              "prompt_hash": "d5574a65232f2e58927de83ca5d8388157e74b79688851f69cbc883fd5629325",
+              "file": "004-0-0.pt",
+              "row": 2,
+              "response_offsets": [
+                1,
+                69,
+                137,
+                205,
+                274,
+                342,
+                410,
+                478,
+                546,
+                614,
+                682,
+                750,
+                819,
+                887,
+                955,
+                1023
+              ]
+            },
+            {
+              "prompt_hash": "54a119e27bfbc7dc285b62e5c7017e23aac0e6643348a6071a2f747d74a72719",
+              "file": "004-1-1.pt",
+              "row": 0,
+              "response_offsets": [
+                1,
+                69,
+                137,
+                205,
+                274,
+                342,
+                410,
+                478,
+                546,
+                614,
+                682,
+                750,
+                819,
+                887,
+                955,
+                1023
+              ]
+            },
+            {
+              "prompt_hash": "b707acdc4a4ecd81471d4cd40b8f19bdcc0e20e6aa39647c589de264f2c36a63",
+              "file": "002-1-0.pt",
+              "row": 0,
+              "response_offsets": [
+                1,
+                69,
+                137,
+                205,
+                274,
+                342,
+                410,
+                478,
+                546,
+                614,
+                682,
+                750,
+                819,
+                887,
+                955,
+                1023
+              ]
+            },
+            {
+              "prompt_hash": "2a09adc1b8841c5fd9850fbb614494af193cddd11297984cab9264adfd14368f",
+              "file": "004-0-3.pt",
+              "row": 1,
+              "response_offsets": [
+                1,
+                51,
+                101,
+                151,
+                201,
+                251,
+                301,
+                351,
+                402,
+                452,
+                502,
+                552,
+                602,
+                652,
+                702,
+                752
+              ]
+            },
+            {
+              "prompt_hash": "e6dccd30f10b0ad63a728362cb30098a2eeb9a7c41d2f1affdcbfdd689465da2",
+              "file": "004-1-1.pt",
+              "row": 3,
+              "response_offsets": [
+                0,
+                38,
+                75,
+                113,
+                151,
+                188,
+                226,
+                264,
+                301,
+                339,
+                377,
+                414,
+                452,
+                490,
+                527,
+                565
+              ]
+            },
+            {
+              "prompt_hash": "9d91b18fb78c30fd24afa20a9b410001770f6632f36f5724a7af2855d5235ba5",
+              "file": "002-0-2.pt",
+              "row": 1,
+              "response_offsets": [
+                1,
+                35,
+                68,
+                102,
+                136,
+                170,
+                203,
+                237,
+                271,
+                305,
+                338,
+                372,
+                406,
+                440,
+                473,
+                507
+              ]
+            },
+            {
+              "prompt_hash": "7951326cd25d23c22ab4d82d60273bc0c4d0d1d2052771a9858990eed64d6ea6",
+              "file": "004-1-0.pt",
+              "row": 2,
+              "response_offsets": [
+                0,
+                56,
+                113,
+                169,
+                226,
+                282,
+                338,
+                395,
+                451,
+                508,
+                564,
+                620,
+                677,
+                733,
+                790,
+                846
+              ]
+            },
+            {
+              "prompt_hash": "3637c39c1d97ec9912ea4a118b7f836390fa2822ae408a3d19a0200fdc40fc8a",
+              "file": "004-0-3.pt",
+              "row": 0,
+              "response_offsets": [
+                1,
+                69,
+                137,
+                205,
+                274,
+                342,
+                410,
+                478,
+                546,
+                614,
+                682,
+                750,
+                819,
+                887,
+                955,
+                1023
+              ]
+            },
+            {
+              "prompt_hash": "264a91969eb690c8aff53accd952d48c44dbc957d2971699813b7140280a3d51",
+              "file": "002-1-0.pt",
+              "row": 2,
+              "response_offsets": [
+                0,
+                68,
+                136,
+                205,
+                273,
+                341,
+                409,
+                477,
+                546,
+                614,
+                682,
+                750,
+                818,
+                887,
+                955,
+                1023
+              ]
+            },
+            {
+              "prompt_hash": "fd47e3daf3c1a243587e2995edef36d6e5ef285a6bcf8ffe90e546d3f9e27b19",
+              "file": "002-0-2.pt",
+              "row": 0,
+              "response_offsets": [
+                1,
+                35,
+                69,
+                102,
+                136,
+                170,
+                204,
+                238,
+                271,
+                305,
+                339,
+                373,
+                407,
+                440,
+                474,
+                508
+              ]
+            },
+            {
+              "prompt_hash": "1e88da613fa58f7d7b8427a517041811da3756e0ff44338f6934dfcbce37b70e",
+              "file": "004-1-1.pt",
+              "row": 2,
+              "response_offsets": [
+                1,
+                40,
+                78,
+                117,
+                156,
+                195,
+                233,
+                272,
+                311,
+                350,
+                388,
+                427,
+                466,
+                505,
+                543,
+                582
+              ]
+            }
+          ],
+          "history": [
+            {
+              "iteration": 1,
+              "relative_residual": 6.691369063590988,
+              "adjoint_error": 8.758814022669092e-05,
+              "leading": 22804.367813293633
+            },
+            {
+              "iteration": 2,
+              "relative_residual": 0.6069446689785551,
+              "adjoint_error": 0.000627643260701416,
+              "leading": 4778982.898133291
+            },
+            {
+              "iteration": 3,
+              "relative_residual": 0.22936031964177656,
+              "adjoint_error": 0.0005766380525542569,
+              "leading": 7332497.86695502
+            },
+            {
+              "iteration": 4,
+              "relative_residual": 0.38590817842989455,
+              "adjoint_error": 6.292515443051538e-05,
+              "leading": 11733667.176947325
+            },
+            {
+              "iteration": 5,
+              "relative_residual": 0.02699255619570208,
+              "adjoint_error": 6.892504427713497e-05,
+              "leading": 13980903.863106223
+            },
+            {
+              "iteration": 6,
+              "relative_residual": 0.0014214870347698432,
+              "adjoint_error": 6.244902169605382e-06,
+              "leading": 13992313.187435172
+            }
+          ],
+          "verified_relative_residual": 0.0014293405782419767,
+          "axis_norm": 1.0000000141874692,
+          "seconds": 88.38461998499952,
+          "peak_bytes": 9098751488
+        }
+      ],
+      "replays": [
+        {
+          "state": "Base",
+          "batch": 1,
+          "positions": 25737,
+          "arms": [
+            "full",
+            "retained",
+            "removed",
+            "target",
+            "weight"
+          ],
+          "gram": [
+            [
+              0.8929065615689247,
+              0.11358691214398674,
+              0.7789655954283503,
+              0.4036255707100981,
+              0.42385513452874035
+            ],
+            [
+              0.11358691214398674,
+              0.02254205499970042,
+              0.09098971246566398,
+              0.0840039695677206,
+              0.060472076798279636
+            ],
+            [
+              0.7789655954283503,
+              0.09098971246566398,
+              0.6876867308259857,
+              0.3194248708527094,
+              0.3632097451441763
+            ],
+            [
+              0.4036255707100981,
+              0.0840039695677206,
+              0.3194248708527094,
+              0.3450370345573514,
+              0.2207811422353935
+            ],
+            [
+              0.42385513452874035,
+              0.060472076798279636,
+              0.3632097451441763,
+              0.2207811422353935,
+              0.2118432243910077
+            ]
+          ],
+          "observed": {
+            "removed_to_retained": 5.523299198967217,
+            "retained_removed_cosine": 0.7308028255427098
+          },
+          "reference": {
+            "full": 0.9448392059162706,
+            "retained": 0.15013820012224952,
+            "removed": 0.8292095239471498,
+            "removed_to_retained": 5.522974987524619,
+            "retained_removed_cosine": 0.730791248212824,
+            "full_retained_cosine": 0.8006183687508452,
+            "identity_absolute_error": 0.0031600672081575237,
+            "identity_relative_error": 0.0033445555480448187,
+            "bins": {
+              "Q=1": {
+                "norm": 0.04412663619138616,
+                "signed_projection": 0.04130916015326284
+              },
+              "[.75,1)": {
+                "norm": 0.20294770623143515,
+                "signed_projection": 0.19995855062861187
+              },
+              "[.5,.75)": {
+                "norm": 0.23079564288708812,
+                "signed_projection": 0.23399782349785073
+              },
+              "[.25,.5)": {
+                "norm": 0.21956702331421937,
+                "signed_projection": 0.222298501578561
+              },
+              "[0,.25)": {
+                "norm": 0.32025058490182035,
+                "signed_projection": 0.30230846073693024
+              }
+            }
+          },
+          "norm_relative_errors": {
+            "full": 0.00010385488731623482,
+            "retained": 1.277334265581409e-05,
+            "removed": 7.147641203308908e-05
+          },
+          "seconds": 37.70555145199978,
+          "peak_bytes": 7312801280,
+          "additivity_relative_error": 0.003305667586764081
+        },
+        {
+          "state": "Base",
+          "batch": 2,
+          "positions": 24253,
+          "arms": [
+            "full",
+            "retained",
+            "removed",
+            "target",
+            "weight"
+          ],
+          "gram": [
+            [
+              1.0303111974858652,
+              0.12690410495222204,
+              0.903417929152239,
+              0.45320981896031315,
+              0.4908406413326178
+            ],
+            [
+              0.12690410495222204,
+              0.025782936651689597,
+              0.10112644085801689,
+              0.09643857578093051,
+              0.06947365134660004
+            ],
+            [
+              0.903417929152239,
+              0.10112644085801689,
+              0.8023082586432344,
+              0.3567978895760473,
+              0.4213793541982384
+            ],
+            [
+              0.45320981896031315,
+              0.09643857578093051,
+              0.3567978895760473,
+              0.3947761725063008,
+              0.2551309283825151
+            ],
+            [
+              0.4908406413326178,
+              0.06947365134660004,
+              0.4213793541982384,
+              0.2551309283825151,
+              0.2486993333022916
+            ]
+          ],
+          "observed": {
+            "removed_to_retained": 5.578333058292365,
+            "retained_removed_cosine": 0.7031174888560776
+          },
+          "reference": {
+            "full": 1.0150168719042412,
+            "retained": 0.16056957525448406,
+            "removed": 0.8956695044141457,
+            "removed_to_retained": 5.578077310067078,
+            "retained_removed_cosine": 0.703060220771052,
+            "full_retained_cosine": 0.7785936939802599,
+            "identity_absolute_error": 0.003395676085014592,
+            "identity_relative_error": 0.0033454380700530337
+          },
+          "norm_relative_errors": {
+            "full": 2.5210441344736267e-05,
+            "retained": 6.751709761498859e-06,
+            "removed": 5.26008326418026e-05
+          },
+          "seconds": 38.15296235200003,
+          "peak_bytes": 7451295744,
+          "additivity_relative_error": 0.0032979698269560375
+        },
+        {
+          "state": "Base",
+          "batch": 3,
+          "positions": 25106,
+          "arms": [
+            "full",
+            "retained",
+            "removed",
+            "target",
+            "weight"
+          ],
+          "gram": [
+            [
+              1.0048670435807623,
+              0.12347573344768897,
+              0.8815971848290864,
+              0.4659264173737882,
+              0.47077735969466183
+            ],
+            [
+              0.12347573344768897,
+              0.023054034081497723,
+              0.10045113337134168,
+              0.08860609284660313,
+              0.06461635833307505
+            ],
+            [
+              0.8815971848290864,
+              0.10045113337134168,
+              0.7813349551052339,
+              0.3774415289697625,
+              0.4062660676487356
+            ],
+            [
+              0.4659264173737882,
+              0.08860609284660313,
+              0.3774415289697625,
+              0.3731378987126737,
+              0.24710945264182987
+            ],
+            [
+              0.47077735969466183,
+              0.06461635833307505,
+              0.4062660676487356,
+              0.24710945264182987,
+              0.23212941460385508
+            ]
+          ],
+          "observed": {
+            "removed_to_retained": 5.821637529242004,
+            "retained_removed_cosine": 0.7484499241567073
+          },
+          "reference": {
+            "full": 1.0025653688378762,
+            "retained": 0.15182330006409078,
+            "removed": 0.883813171792204,
+            "removed_to_retained": 5.821327631655421,
+            "retained_removed_cosine": 0.748501528989434,
+            "full_retained_cosine": 0.8112661098582514,
+            "identity_absolute_error": 0.00352289098858965,
+            "identity_relative_error": 0.0035138765990622733
+          },
+          "norm_relative_errors": {
+            "full": -0.00013445594869843092,
+            "retained": 8.068196007116057e-05,
+            "removed": 0.00013392111947574392
+          },
+          "seconds": 34.68372822499987,
+          "peak_bytes": 8772072960,
+          "additivity_relative_error": 0.0035217314871173284
+        },
+        {
+          "state": "Base",
+          "batch": 4,
+          "positions": 25502,
+          "arms": [
+            "full",
+            "retained",
+            "removed",
+            "target",
+            "weight"
+          ],
+          "gram": [
+            [
+              0.8906475583214928,
+              0.09824613705550446,
+              0.7927792404906651,
+              0.41633960042036544,
+              0.3918645632664813
+            ],
+            [
+              0.09824613705550446,
+              0.018780752697149555,
+              0.0795087433534134,
+              0.0780777038641449,
+              0.05055724947596164
+            ],
+            [
+              0.7927792404906651,
+              0.0795087433534134,
+              0.713619939934285,
+              0.33858915717795535,
+              0.34142925785727385
+            ],
+            [
+              0.41633960042036544,
+              0.0780777038641449,
+              0.33858915717795535,
+              0.3661644725687516,
+              0.21080686119902198
+            ],
+            [
+              0.3918645632664813,
+              0.05055724947596164,
+              0.34142925785727385,
+              0.21080686119902198,
+              0.18660917803592023
+            ]
+          ],
+          "observed": {
+            "removed_to_retained": 6.164203834507765,
+            "retained_removed_cosine": 0.6867914883392093
+          },
+          "reference": {
+            "full": 0.9436814102739192,
+            "retained": 0.13702420626691536,
+            "removed": 0.8447949334431251,
+            "removed_to_retained": 6.165297041002468,
+            "retained_removed_cosine": 0.6867817699762592,
+            "full_retained_cosine": 0.759649914186319,
+            "identity_absolute_error": 0.004113833628400859,
+            "identity_relative_error": 0.004359345838132756
+          },
+          "norm_relative_errors": {
+            "full": 6.341732420422908e-05,
+            "retained": 0.00013632683111275412,
+            "removed": -4.101345286833258e-05
+          },
+          "seconds": 34.72247505300038,
+          "peak_bytes": 8917892608,
+          "additivity_relative_error": 0.004101476045692728
+        },
+        {
+          "state": "Base",
+          "batch": 5,
+          "positions": 25677,
+          "arms": [
+            "full",
+            "retained",
+            "removed",
+            "target",
+            "weight"
+          ],
+          "gram": [
+            [
+              0.8805879406155762,
+              0.1260020558724069,
+              0.7545385616791402,
+              0.4004451381635379,
+              0.421884431657375
+            ],
+            [
+              0.1260020558724069,
+              0.028072727373175406,
+              0.0979315973495768,
+              0.09270381009334812,
+              0.06784969354148798
+            ],
+            [
+              0.7545385616791402,
+              0.0979315973495768,
+              0.6565673814695144,
+              0.3077721120709771,
+              0.35402724253258455
+            ],
+            [
+              0.4004451381635379,
+              0.09270381009334812,
+              0.3077721120709771,
+              0.33423924376450265,
+              0.21975987475272432
+            ],
+            [
+              0.421884431657375,
+              0.06784969354148798,
+              0.35402724253258455,
+              0.21975987475272432,
+              0.212797852271488
+            ]
+          ],
+          "observed": {
+            "removed_to_retained": 4.836123105490469,
+            "retained_removed_cosine": 0.721341440447218
+          },
+          "reference": {
+            "full": 0.938427247895651,
+            "retained": 0.1675326635462283,
+            "removed": 0.8103528546428548,
+            "removed_to_retained": 4.836984248264215,
+            "retained_removed_cosine": 0.7213985704349772,
+            "full_retained_cosine": 0.8014850701281772,
+            "identity_absolute_error": 0.003146906113022534,
+            "identity_relative_error": 0.0033533831419315908
+          },
+          "norm_relative_errors": {
+            "full": -3.279407629419584e-05,
+            "retained": 9.858031496956521e-05,
+            "removed": -7.947022670418136e-05
+          },
+          "seconds": 32.75372232300106,
+          "peak_bytes": 8793823232,
+          "additivity_relative_error": 0.0033713990213003002
+        }
+      ]
+    },
+    "R@100": {
+      "fit_axis_absolute_cosine": 0.028098566168982875,
+      "per_batch": [
+        {
+          "full": {
+            "energy": 2.093349272818602,
+            "projected_energy": 6.474286124423399e-06,
+            "norm": 1.446841135998905,
+            "projected_norm": 0.0025444618535995778,
+            "axis_dot": -0.0025444618535995778,
+            "coverage": 3.0927882931385166e-06
+          },
+          "retained": {
+            "energy": 0.0029073464696112404,
+            "projected_energy": 5.3244058446105885e-08,
+            "norm": 0.05391981518524744,
+            "projected_norm": 0.00023074674092195946,
+            "axis_dot": -0.00023074674092195946,
+            "coverage": 1.8313626876821973e-05
+          },
+          "removed": {
+            "energy": 2.0829887353045664,
+            "projected_energy": 5.660716788462132e-06,
+            "norm": 1.4432562957786002,
+            "projected_norm": 0.002379226090236515,
+            "axis_dot": -0.002379226090236515,
+            "coverage": 2.7175935676072893e-06
+          },
+          "target": {
+            "energy": 1.5627649872653377,
+            "projected_energy": 0.0005662662141600222,
+            "norm": 1.250105990412548,
+            "projected_norm": 0.023796348756900128,
+            "axis_dot": 0.023796348756900128,
+            "coverage": 0.0003623489256378364
+          },
+          "weight": {
+            "energy": 0.11987592014789214,
+            "projected_energy": 1.8040425493894963e-06,
+            "norm": 0.34623102135408396,
+            "projected_norm": 0.0013431465107684628,
+            "axis_dot": 0.0013431465107684628,
+            "coverage": 1.5049248816307985e-05
+          },
+          "target-retained": {
+            "energy": 1.6097795109541482,
+            "projected_energy": 0.0005773013180614624,
+            "norm": 1.2687708662142854,
+            "projected_norm": 0.024027095497822087,
+            "axis_dot": 0.024027095497822087,
+            "coverage": 0.00035862136033728274
+          },
+          "weight-retained": {
+            "energy": 0.12378031944832102,
+            "projected_energy": 2.4771399677166506e-06,
+            "norm": 0.3518242735348444,
+            "projected_norm": 0.0015738932516904222,
+            "axis_dot": 0.0015738932516904222,
+            "coverage": 2.001238952005509e-05
+          }
+        },
+        {
+          "full": {
+            "energy": 1.961067391984808,
+            "projected_energy": 0.0630985716455606,
+            "norm": 1.4003811595365057,
+            "projected_norm": 0.2511942906308991,
+            "axis_dot": -0.2511942906308991,
+            "coverage": 0.03217562634688355
+          },
+          "retained": {
+            "energy": 0.0028880194641136524,
+            "projected_energy": 0.0004504385998916478,
+            "norm": 0.05374029646469819,
+            "projected_norm": 0.021223538816409666,
+            "axis_dot": -0.021223538816409666,
+            "coverage": 0.15596799311388632
+          },
+          "removed": {
+            "energy": 1.950063322134346,
+            "projected_energy": 0.05257511782773327,
+            "norm": 1.3964466771539634,
+            "projected_norm": 0.22929264669355026,
+            "axis_dot": -0.22929264669355026,
+            "coverage": 0.026960723393427942
+          },
+          "target": {
+            "energy": 1.8208793136757264,
+            "projected_energy": 0.8062696213250812,
+            "norm": 1.3493996123001246,
+            "projected_norm": 0.8979251757942202,
+            "axis_dot": 0.8979251757942202,
+            "coverage": 0.44279135649989965
+          },
+          "weight": {
+            "energy": 0.10991841420556898,
+            "projected_energy": 4.561156084759247e-08,
+            "norm": 0.3315394610081415,
+            "projected_norm": 0.00021356863263970313,
+            "axis_dot": 0.00021356863263970313,
+            "coverage": 4.149583232004231e-07
+          },
+          "target-retained": {
+            "energy": 1.8696606881148716,
+            "projected_energy": 0.8448343595703731,
+            "norm": 1.3673553627769452,
+            "projected_norm": 0.9191487146106299,
+            "axis_dot": 0.9191487146106299,
+            "coverage": 0.45186507099435075
+          },
+          "weight-retained": {
+            "energy": 0.1133860243292444,
+            "projected_energy": 0.0004595495757820879,
+            "norm": 0.33672841330847686,
+            "projected_norm": 0.021437107449049368,
+            "axis_dot": 0.021437107449049368,
+            "coverage": 0.004052964891402064
+          }
+        },
+        {
+          "full": {
+            "energy": 1.6452361135416038,
+            "projected_energy": 6.55583028700522e-05,
+            "norm": 1.2826675771771905,
+            "projected_norm": 0.008096808190271781,
+            "axis_dot": -0.008096808190271781,
+            "coverage": 3.984735220097294e-05
+          },
+          "retained": {
+            "energy": 0.002077948986153301,
+            "projected_energy": 1.5413304958071925e-06,
+            "norm": 0.04558452573136306,
+            "projected_norm": 0.0012415033209005897,
+            "axis_dot": -0.0012415033209005897,
+            "coverage": 0.0007417556956778344
+          },
+          "removed": {
+            "energy": 1.621016526840601,
+            "projected_energy": 4.7875543911969824e-05,
+            "norm": 1.2731914729688543,
+            "projected_norm": 0.006919215556113989,
+            "axis_dot": -0.006919215556113989,
+            "coverage": 2.953427255012654e-05
+          },
+          "target": {
+            "energy": 1.5498466058936213,
+            "projected_energy": 0.00031144392024940663,
+            "norm": 1.244928353719049,
+            "projected_norm": 0.017647773804347296,
+            "axis_dot": 0.017647773804347296,
+            "coverage": 0.00020095144839823173
+          },
+          "weight": {
+            "energy": 0.0959867270752857,
+            "projected_energy": 6.071728762114392e-07,
+            "norm": 0.3098172478660375,
+            "projected_norm": 0.0007792129851404167,
+            "axis_dot": -0.0007792129851404167,
+            "coverage": 6.325592034565493e-06
+          },
+          "target-retained": {
+            "energy": 1.591416637982685,
+            "projected_energy": 0.000356804790314413,
+            "norm": 1.2615136297252936,
+            "projected_norm": 0.018889277125247884,
+            "axis_dot": 0.018889277125247884,
+            "coverage": 0.00022420576849485917
+          },
+          "weight-retained": {
+            "energy": 0.0946495552621348,
+            "projected_energy": 2.1371235453725348e-07,
+            "norm": 0.3076516784646799,
+            "projected_norm": 0.000462290335760173,
+            "axis_dot": 0.000462290335760173,
+            "coverage": 2.2579330029113254e-06
+          }
+        },
+        {
+          "full": {
+            "energy": 1.4675596948858864,
+            "projected_energy": 0.018314970148353153,
+            "norm": 1.211428782424244,
+            "projected_norm": 0.1353328125339644,
+            "axis_dot": -0.1353328125339644,
+            "coverage": 0.01247988086084449
+          },
+          "retained": {
+            "energy": 0.0015501790622123005,
+            "projected_energy": 0.0002018693394574556,
+            "norm": 0.03937231339675509,
+            "projected_norm": 0.014208073038151782,
+            "axis_dot": -0.014208073038151782,
+            "coverage": 0.13022323961037294
+          },
+          "removed": {
+            "energy": 1.4665105150129585,
+            "projected_energy": 0.014592870400562999,
+            "norm": 1.2109956709307257,
+            "projected_norm": 0.1208009536409502,
+            "axis_dot": -0.1208009536409502,
+            "coverage": 0.009950743790223728
+          },
+          "target": {
+            "energy": 1.4748883501676713,
+            "projected_energy": 0.7052940720825516,
+            "norm": 1.2144498137706932,
+            "projected_norm": 0.839817880306529,
+            "axis_dot": 0.839817880306529,
+            "coverage": 0.47820166997886376
+          },
+          "weight": {
+            "energy": 0.08376339369750017,
+            "projected_energy": 0.0006723953611808403,
+            "norm": 0.289419062429378,
+            "projected_norm": 0.02593058736667645,
+            "axis_dot": 0.02593058736667645,
+            "coverage": 0.008027317560808276
+          },
+          "target-retained": {
+            "energy": 1.5020936674385987,
+            "projected_energy": 0.7293603289862909,
+            "norm": 1.2255993094966229,
+            "projected_norm": 0.8540259533446808,
+            "axis_dot": 0.8540259533446808,
+            "coverage": 0.4855624817525602
+          },
+          "weight-retained": {
+            "energy": 0.08741361313660179,
+            "projected_energy": 0.0016111120590941257,
+            "norm": 0.29565793264616086,
+            "projected_norm": 0.04013866040482823,
+            "axis_dot": 0.04013866040482823,
+            "coverage": 0.01843090568257865
+          }
+        },
+        {
+          "full": {
+            "energy": 1.9676049155575714,
+            "projected_energy": 1.7472977574253932e-05,
+            "norm": 1.4027134117693363,
+            "projected_norm": 0.004180069087258479,
+            "axis_dot": -0.004180069087258479,
+            "coverage": 8.88032827937031e-06
+          },
+          "retained": {
+            "energy": 0.0026233666154472663,
+            "projected_energy": 1.657849009892269e-07,
+            "norm": 0.05121881114831997,
+            "projected_norm": 0.00040716692030324234,
+            "axis_dot": -0.00040716692030324234,
+            "coverage": 6.319547562015525e-05
+          },
+          "removed": {
+            "energy": 1.9571650682880148,
+            "projected_energy": 1.428365803285137e-05,
+            "norm": 1.3989871580139737,
+            "projected_norm": 0.003779372703617807,
+            "axis_dot": -0.003779372703617807,
+            "coverage": 7.298136608040768e-06
+          },
+          "target": {
+            "energy": 1.5726675698315844,
+            "projected_energy": 0.00036756648507186744,
+            "norm": 1.2540604330858958,
+            "projected_norm": 0.019172023499669184,
+            "axis_dot": 0.019172023499669184,
+            "coverage": 0.00023372166637303381
+          },
+          "weight": {
+            "energy": 0.1124972399021224,
+            "projected_energy": 3.2622999814521265e-07,
+            "norm": 0.33540608208874567,
+            "projected_norm": 0.0005711654735234026,
+            "axis_dot": 0.0005711654735234026,
+            "coverage": 2.899893352308441e-06
+          },
+          "target-retained": {
+            "energy": 1.5982968976905698,
+            "projected_energy": 0.0003833446975015401,
+            "norm": 1.264237674525866,
+            "projected_norm": 0.019579190419972428,
+            "axis_dot": 0.019579190419972428,
+            "coverage": 0.00023984573708141904
+          },
+          "weight-retained": {
+            "energy": 0.11418754072287743,
+            "projected_energy": 9.571342728105734e-07,
+            "norm": 0.33791647003790365,
+            "projected_norm": 0.0009783323938266448,
+            "axis_dot": 0.0009783323938266448,
+            "coverage": 8.382125289250685e-06
+          }
+        }
+      ],
+      "by_test_fold": [
+        {
+          "full": {
+            "energy": 5.706190301917777,
+            "projected_energy": 8.950556656872952e-05,
+            "coverage": 1.5685696030615705e-05,
+            "rms_norm": 1.379153158272348,
+            "rms_projected_norm": 0.005462159724526844
+          },
+          "retained": {
+            "energy": 0.007608662071211808,
+            "projected_energy": 1.7603594552425253e-06,
+            "coverage": 0.0002313625495214244,
+            "rms_norm": 0.05036090438429334,
+            "rms_projected_norm": 0.0007660198986193777
+          },
+          "removed": {
+            "energy": 5.661170330433182,
+            "projected_energy": 6.781991873328332e-05,
+            "coverage": 1.1979840699845868e-05,
+            "rms_norm": 1.373701851498738,
+            "rms_projected_norm": 0.004754644001159404
+          },
+          "target": {
+            "energy": 4.685279162990543,
+            "projected_energy": 0.0012452766194812964,
+            "coverage": 0.00026578493536049086,
+            "rms_norm": 1.2497038533175961,
+            "rms_projected_norm": 0.020373811781150955
+          },
+          "weight": {
+            "energy": 0.32835988712530023,
+            "projected_energy": 2.737445423746148e-06,
+            "coverage": 8.336723001435174e-06,
+            "rms_norm": 0.3308372646913183,
+            "rms_projected_norm": 0.0009552391365073892
+          },
+          "target-retained": {
+            "energy": 4.799493046627402,
+            "projected_energy": 0.0013174508058774155,
+            "coverage": 0.0002744979090662891,
+            "rms_norm": 1.264844265331692,
+            "rms_projected_norm": 0.020955912498047066
+          },
+          "weight-retained": {
+            "energy": 0.33261741543333323,
+            "projected_energy": 3.6479865950644772e-06,
+            "coverage": 1.0967515306773364e-05,
+            "rms_norm": 0.3329751819747398,
+            "rms_projected_norm": 0.0011027218741315324
+          }
+        },
+        {
+          "full": {
+            "energy": 3.4286270868706943,
+            "projected_energy": 0.08141354179391375,
+            "coverage": 0.023745230884301225,
+            "rms_norm": 1.309317968804884,
+            "rms_projected_norm": 0.2017591903655367
+          },
+          "retained": {
+            "energy": 0.004438198526325952,
+            "projected_energy": 0.0006523079393491035,
+            "coverage": 0.14697583613707782,
+            "rms_norm": 0.04710731645045148,
+            "rms_projected_norm": 0.018059733377726032
+          },
+          "removed": {
+            "energy": 3.4165738371473044,
+            "projected_energy": 0.06716798822829627,
+            "coverage": 0.01965945752379194,
+            "rms_norm": 1.3070145058772884,
+            "rms_projected_norm": 0.18325936296448303
+          },
+          "target": {
+            "energy": 3.2957676638433977,
+            "projected_energy": 1.5115636934076329,
+            "coverage": 0.45863781903998213,
+            "rms_norm": 1.2836992762799622,
+            "rms_projected_norm": 0.8693571456563847
+          },
+          "weight": {
+            "energy": 0.19368180790306916,
+            "projected_energy": 0.0006724409727416879,
+            "coverage": 0.003471885047036636,
+            "rms_norm": 0.3111927119190528,
+            "rms_projected_norm": 0.018336316052327523
+          },
+          "target-retained": {
+            "energy": 3.3717543555534704,
+            "projected_energy": 1.574194688556664,
+            "coverage": 0.4668770386442524,
+            "rms_norm": 1.2984133308683854,
+            "rms_projected_norm": 0.8871850676596919
+          },
+          "weight-retained": {
+            "energy": 0.20079963746584617,
+            "projected_energy": 0.0020706616348762138,
+            "coverage": 0.010312078552574135,
+            "rms_norm": 0.31685930431805703,
+            "rms_projected_norm": 0.03217655695437451
+          }
+        }
+      ],
+      "all": {
+        "full": {
+          "energy": 9.134817388788472,
+          "projected_energy": 0.08150304736048247,
+          "coverage": 0.008922241561228629,
+          "rms_norm": 1.3516521289731669,
+          "rms_projected_norm": 0.12767384020266836
+        },
+        "retained": {
+          "energy": 0.01204686059753776,
+          "projected_energy": 0.000654068298804346,
+          "coverage": 0.05429367207403646,
+          "rms_norm": 0.04908535544852,
+          "rms_projected_norm": 0.011437379934271187
+        },
+        "removed": {
+          "energy": 9.077744167580486,
+          "projected_energy": 0.06723580814702955,
+          "coverage": 0.007406664795329882,
+          "rms_norm": 1.347423034357101,
+          "rms_projected_norm": 0.11596189731720463
+        },
+        "target": {
+          "energy": 7.981046826833942,
+          "projected_energy": 1.5128089700271141,
+          "coverage": 0.18955019345842394,
+          "rms_norm": 1.2634117956417805,
+          "rms_projected_norm": 0.5500561734999643
+        },
+        "weight": {
+          "energy": 0.5220416950283695,
+          "projected_energy": 0.0006751784181654342,
+          "coverage": 0.0012933419391505552,
+          "rms_norm": 0.32312279245771863,
+          "rms_projected_norm": 0.011620485516237556
+        },
+        "target-retained": {
+          "energy": 8.171247402180875,
+          "projected_energy": 1.5755121393625413,
+          "coverage": 0.19281170448248125,
+          "rms_norm": 1.2783776751946878,
+          "rms_projected_norm": 0.561339850600782
+        },
+        "weight-retained": {
+          "energy": 0.5334170528991794,
+          "projected_energy": 0.002074309621471278,
+          "coverage": 0.0038887201115846985,
+          "rms_norm": 0.3266242651424353,
+          "rms_projected_norm": 0.020368159570620405
+        }
+      },
+      "fits": [
+        {
+          "state": "R@100",
+          "fit_fold": 0,
+          "positions": 256,
+          "questions": [
+            {
+              "prompt_hash": "277fc8a0bb7d6797b62e6cec6859367b5a015b2aa1b678ff666a560e95379531",
+              "file": "003-0-1.pt",
+              "row": 1,
+              "response_offsets": [
+                0,
+                52,
+                105,
+                157,
+                209,
+                261,
+                314,
+                366,
+                418,
+                470,
+                523,
+                575,
+                627,
+                679,
+                732,
+                784
+              ]
+            },
+            {
+              "prompt_hash": "e070f77ae3e0be9b242ce17e6f56cb374cbb5f69a0aba265f8b2f01f0d25178c",
+              "file": "001-0-1.pt",
+              "row": 2,
+              "response_offsets": [
+                1,
+                51,
+                101,
+                151,
+                201,
+                251,
+                301,
+                351,
+                401,
+                451,
+                501,
+                551,
+                601,
+                651,
+                701,
+                751
+              ]
+            },
+            {
+              "prompt_hash": "affa4bddd3f3790aa027ded5bd6bdd24b45279adfea956cfb5255952ba9bdb93",
+              "file": "005-0-0.pt",
+              "row": 1,
+              "response_offsets": [
+                1,
+                54,
+                107,
+                160,
+                213,
+                266,
+                319,
+                372,
+                425,
+                478,
+                531,
+                584,
+                637,
+                690,
+                743,
+                796
+              ]
+            },
+            {
+              "prompt_hash": "258c37e3f64a2cf624e2f687ef06b5ac32165f8a3273054a1131a8bdab15bbaa",
+              "file": "005-0-0.pt",
+              "row": 2,
+              "response_offsets": [
+                0,
+                68,
+                136,
+                205,
+                273,
+                341,
+                409,
+                477,
+                546,
+                614,
+                682,
+                750,
+                818,
+                887,
+                955,
+                1023
+              ]
+            },
+            {
+              "prompt_hash": "9fc2a2a71748c6401f59e56ddbc9da37b08693614ce505e8e22a291c3cb3b114",
+              "file": "003-0-1.pt",
+              "row": 3,
+              "response_offsets": [
+                1,
+                47,
+                94,
+                140,
+                187,
+                233,
+                280,
+                326,
+                373,
+                419,
+                466,
+                512,
+                559,
+                605,
+                652,
+                698
+              ]
+            },
+            {
+              "prompt_hash": "adf08d04d99190aeb21e3eae918d9cec4c62014dd07bc54ecc1bbbfc1b89dbbf",
+              "file": "005-1-0.pt",
+              "row": 0,
+              "response_offsets": [
+                0,
+                68,
+                136,
+                205,
+                273,
+                341,
+                409,
+                477,
+                546,
+                614,
+                682,
+                750,
+                818,
+                887,
+                955,
+                1023
+              ]
+            },
+            {
+              "prompt_hash": "2526d117265cd8a37d40504b9c67c6af6104eb99b41085d42fab59b4d8dfc3c9",
+              "file": "001-1-2.pt",
+              "row": 2,
+              "response_offsets": [
+                1,
+                69,
+                137,
+                205,
+                274,
+                342,
+                410,
+                478,
+                546,
+                614,
+                682,
+                750,
+                819,
+                887,
+                955,
+                1023
+              ]
+            },
+            {
+              "prompt_hash": "093aac08efcd1bd2260efa833c9c231fe5129c14dad2ee6fc7f3e4f69010443b",
+              "file": "005-0-1.pt",
+              "row": 1,
+              "response_offsets": [
+                1,
+                69,
+                137,
+                205,
+                274,
+                342,
+                410,
+                478,
+                546,
+                614,
+                682,
+                750,
+                819,
+                887,
+                955,
+                1023
+              ]
+            },
+            {
+              "prompt_hash": "dbae317d8837de69b9cd37f7e34af5e28bbe77047da20a1b956c0edab42280e8",
+              "file": "003-1-1.pt",
+              "row": 2,
+              "response_offsets": [
+                0,
+                68,
+                136,
+                205,
+                273,
+                341,
+                409,
+                477,
+                546,
+                614,
+                682,
+                750,
+                818,
+                887,
+                955,
+                1023
+              ]
+            },
+            {
+              "prompt_hash": "d70d262010362ec6a46f9661026ebece986cfe32bcd370350d4d422a7638f61b",
+              "file": "003-0-1.pt",
+              "row": 2,
+              "response_offsets": [
+                1,
+                69,
+                137,
+                205,
+                274,
+                342,
+                410,
+                478,
+                546,
+                614,
+                682,
+                750,
+                819,
+                887,
+                955,
+                1023
+              ]
+            },
+            {
+              "prompt_hash": "aee809bb979766ebf511cac5bf1f1b4e612a2e1df941fa932bea20545aab8790",
+              "file": "003-1-0.pt",
+              "row": 3,
+              "response_offsets": [
+                1,
+                69,
+                137,
+                205,
+                274,
+                342,
+                410,
+                478,
+                546,
+                614,
+                682,
+                750,
+                819,
+                887,
+                955,
+                1023
+              ]
+            },
+            {
+              "prompt_hash": "7d6d42a2f478ac9c7daab09a921d7b19811368b9ff5964a7486882100289aaf7",
+              "file": "005-1-2.pt",
+              "row": 2,
+              "response_offsets": [
+                1,
+                62,
+                124,
+                185,
+                247,
+                308,
+                370,
+                431,
+                493,
+                554,
+                616,
+                677,
+                739,
+                800,
+                862,
+                923
+              ]
+            },
+            {
+              "prompt_hash": "42d1e09b6aa27f4326a22c96aacff33de69d140107bc114ff2908dcd27aebc12",
+              "file": "001-0-2.pt",
+              "row": 1,
+              "response_offsets": [
+                0,
+                37,
+                73,
+                110,
+                146,
+                183,
+                219,
+                256,
+                292,
+                329,
+                365,
+                402,
+                438,
+                475,
+                511,
+                548
+              ]
+            },
+            {
+              "prompt_hash": "1d1c3c1fbae0553a0fc83b887c25109c7d809c3720fd90434ebb6967c8a61a78",
+              "file": "001-1-1.pt",
+              "row": 3,
+              "response_offsets": [
+                1,
+                69,
+                137,
+                205,
+                274,
+                342,
+                410,
+                478,
+                546,
+                614,
+                682,
+                750,
+                819,
+                887,
+                955,
+                1023
+              ]
+            },
+            {
+              "prompt_hash": "b058e6528319faac65bb42c8f2ada1d58705595959f83bec01fb1405d32d4872",
+              "file": "001-1-0.pt",
+              "row": 0,
+              "response_offsets": [
+                1,
+                66,
+                130,
+                195,
+                259,
+                324,
+                388,
+                453,
+                517,
+                582,
+                646,
+                711,
+                775,
+                840,
+                904,
+                969
+              ]
+            },
+            {
+              "prompt_hash": "4f00da5b305cf23438778c669795897d4cd62ce34c2b901a6f516cdcbf7ef92d",
+              "file": "003-0-3.pt",
+              "row": 0,
+              "response_offsets": [
+                1,
+                20,
+                39,
+                58,
+                78,
+                97,
+                116,
+                135,
+                154,
+                173,
+                192,
+                211,
+                231,
+                250,
+                269,
+                288
+              ]
+            }
+          ],
+          "history": [
+            {
+              "iteration": 1,
+              "relative_residual": 7.75124909939274,
+              "adjoint_error": 0.0001797298683636761,
+              "leading": 26717.287790925682
+            },
+            {
+              "iteration": 2,
+              "relative_residual": 0.6713188217575101,
+              "adjoint_error": 3.308006250857254e-05,
+              "leading": 7498773.942391495
+            },
+            {
+              "iteration": 3,
+              "relative_residual": 0.07895550204712881,
+              "adjoint_error": 5.0675317650461515e-05,
+              "leading": 11931584.676499987
+            },
+            {
+              "iteration": 4,
+              "relative_residual": 0.005266497659461455,
+              "adjoint_error": 7.071907037414782e-06,
+              "leading": 12020293.81540333
+            }
+          ],
+          "verified_relative_residual": 0.005276230730260355,
+          "axis_norm": 1.0000000543155751,
+          "seconds": 68.25702438199914,
+          "peak_bytes": 9102623232
+        },
+        {
+          "state": "R@100",
+          "fit_fold": 1,
+          "positions": 256,
+          "questions": [
+            {
+              "prompt_hash": "e31b5f7105b2d082d0d1bf03d103af1adb44e83d13fd36ce636fc318e62a6c58",
+              "file": "004-1-3.pt",
+              "row": 3,
+              "response_offsets": [
+                1,
+                69,
+                137,
+                205,
+                274,
+                342,
+                410,
+                478,
+                546,
+                614,
+                682,
+                750,
+                819,
+                887,
+                955,
+                1023
+              ]
+            },
+            {
+              "prompt_hash": "6b1ed2dfb5d2e93c6f671867dc7ed7e1c41cf7bf1de2d27b8a97275a643fecb6",
+              "file": "002-0-2.pt",
+              "row": 2,
+              "response_offsets": [
+                0,
+                37,
+                75,
+                112,
+                149,
+                186,
+                224,
+                261,
+                298,
+                335,
+                373,
+                410,
+                447,
+                484,
+                522,
+                559
+              ]
+            },
+            {
+              "prompt_hash": "0d40aab1f69c3b5640a3baf78489d7a25826fc24f6efae4a12011625c49a0afc",
+              "file": "002-1-3.pt",
+              "row": 1,
+              "response_offsets": [
+                1,
+                69,
+                137,
+                205,
+                274,
+                342,
+                410,
+                478,
+                546,
+                614,
+                682,
+                750,
+                819,
+                887,
+                955,
+                1023
+              ]
+            },
+            {
+              "prompt_hash": "db0f34cabb378fb281b8a9ce3d9fb9c3f796b66aae1e27d7c83538fd234f3fdd",
+              "file": "004-0-3.pt",
+              "row": 3,
+              "response_offsets": [
+                0,
+                68,
+                136,
+                205,
+                273,
+                341,
+                409,
+                477,
+                546,
+                614,
+                682,
+                750,
+                818,
+                887,
+                955,
+                1023
+              ]
+            },
+            {
+              "prompt_hash": "1922253cb0a3a126a0ef8721bc83243bd837bf5d996fb45c2d459d134e34002f",
+              "file": "004-1-0.pt",
+              "row": 3,
+              "response_offsets": [
+                1,
+                52,
+                102,
+                153,
+                204,
+                255,
+                305,
+                356,
+                407,
+                458,
+                508,
+                559,
+                610,
+                661,
+                711,
+                762
+              ]
+            },
+            {
+              "prompt_hash": "d5574a65232f2e58927de83ca5d8388157e74b79688851f69cbc883fd5629325",
+              "file": "004-0-0.pt",
+              "row": 2,
+              "response_offsets": [
+                1,
+                69,
+                137,
+                205,
+                274,
+                342,
+                410,
+                478,
+                546,
+                614,
+                682,
+                750,
+                819,
+                887,
+                955,
+                1023
+              ]
+            },
+            {
+              "prompt_hash": "54a119e27bfbc7dc285b62e5c7017e23aac0e6643348a6071a2f747d74a72719",
+              "file": "004-1-1.pt",
+              "row": 0,
+              "response_offsets": [
+                1,
+                69,
+                137,
+                205,
+                274,
+                342,
+                410,
+                478,
+                546,
+                614,
+                682,
+                750,
+                819,
+                887,
+                955,
+                1023
+              ]
+            },
+            {
+              "prompt_hash": "b707acdc4a4ecd81471d4cd40b8f19bdcc0e20e6aa39647c589de264f2c36a63",
+              "file": "002-1-0.pt",
+              "row": 0,
+              "response_offsets": [
+                1,
+                69,
+                137,
+                205,
+                274,
+                342,
+                410,
+                478,
+                546,
+                614,
+                682,
+                750,
+                819,
+                887,
+                955,
+                1023
+              ]
+            },
+            {
+              "prompt_hash": "2a09adc1b8841c5fd9850fbb614494af193cddd11297984cab9264adfd14368f",
+              "file": "004-0-3.pt",
+              "row": 1,
+              "response_offsets": [
+                1,
+                51,
+                101,
+                151,
+                201,
+                251,
+                301,
+                351,
+                402,
+                452,
+                502,
+                552,
+                602,
+                652,
+                702,
+                752
+              ]
+            },
+            {
+              "prompt_hash": "e6dccd30f10b0ad63a728362cb30098a2eeb9a7c41d2f1affdcbfdd689465da2",
+              "file": "004-1-1.pt",
+              "row": 3,
+              "response_offsets": [
+                0,
+                38,
+                75,
+                113,
+                151,
+                188,
+                226,
+                264,
+                301,
+                339,
+                377,
+                414,
+                452,
+                490,
+                527,
+                565
+              ]
+            },
+            {
+              "prompt_hash": "9d91b18fb78c30fd24afa20a9b410001770f6632f36f5724a7af2855d5235ba5",
+              "file": "002-0-2.pt",
+              "row": 1,
+              "response_offsets": [
+                1,
+                35,
+                68,
+                102,
+                136,
+                170,
+                203,
+                237,
+                271,
+                305,
+                338,
+                372,
+                406,
+                440,
+                473,
+                507
+              ]
+            },
+            {
+              "prompt_hash": "7951326cd25d23c22ab4d82d60273bc0c4d0d1d2052771a9858990eed64d6ea6",
+              "file": "004-1-0.pt",
+              "row": 2,
+              "response_offsets": [
+                0,
+                56,
+                113,
+                169,
+                226,
+                282,
+                338,
+                395,
+                451,
+                508,
+                564,
+                620,
+                677,
+                733,
+                790,
+                846
+              ]
+            },
+            {
+              "prompt_hash": "3637c39c1d97ec9912ea4a118b7f836390fa2822ae408a3d19a0200fdc40fc8a",
+              "file": "004-0-3.pt",
+              "row": 0,
+              "response_offsets": [
+                1,
+                69,
+                137,
+                205,
+                274,
+                342,
+                410,
+                478,
+                546,
+                614,
+                682,
+                750,
+                819,
+                887,
+                955,
+                1023
+              ]
+            },
+            {
+              "prompt_hash": "264a91969eb690c8aff53accd952d48c44dbc957d2971699813b7140280a3d51",
+              "file": "002-1-0.pt",
+              "row": 2,
+              "response_offsets": [
+                0,
+                68,
+                136,
+                205,
+                273,
+                341,
+                409,
+                477,
+                546,
+                614,
+                682,
+                750,
+                818,
+                887,
+                955,
+                1023
+              ]
+            },
+            {
+              "prompt_hash": "fd47e3daf3c1a243587e2995edef36d6e5ef285a6bcf8ffe90e546d3f9e27b19",
+              "file": "002-0-2.pt",
+              "row": 0,
+              "response_offsets": [
+                1,
+                35,
+                69,
+                102,
+                136,
+                170,
+                204,
+                238,
+                271,
+                305,
+                339,
+                373,
+                407,
+                440,
+                474,
+                508
+              ]
+            },
+            {
+              "prompt_hash": "1e88da613fa58f7d7b8427a517041811da3756e0ff44338f6934dfcbce37b70e",
+              "file": "004-1-1.pt",
+              "row": 2,
+              "response_offsets": [
+                1,
+                40,
+                78,
+                117,
+                156,
+                195,
+                233,
+                272,
+                311,
+                350,
+                388,
+                427,
+                466,
+                505,
+                543,
+                582
+              ]
+            }
+          ],
+          "history": [
+            {
+              "iteration": 1,
+              "relative_residual": 22.002258258997408,
+              "adjoint_error": 0.00033536594848004864,
+              "leading": 44647.35610817803
+            },
+            {
+              "iteration": 2,
+              "relative_residual": 0.2985622258620688,
+              "adjoint_error": 0.00041999089551580937,
+              "leading": 61045678.450767815
+            },
+            {
+              "iteration": 3,
+              "relative_residual": 0.025884219044531597,
+              "adjoint_error": 0.0005932831955071105,
+              "leading": 67631235.67667039
+            },
+            {
+              "iteration": 4,
+              "relative_residual": 0.001880692442944676,
+              "adjoint_error": 0.00013746053703234118,
+              "leading": 67681314.40673791
+            }
+          ],
+          "verified_relative_residual": 0.0019907625462326304,
+          "axis_norm": 0.9999999457191721,
+          "seconds": 65.72094658899914,
+          "peak_bytes": 9098554880
+        }
+      ],
+      "replays": [
+        {
+          "state": "R@100",
+          "batch": 1,
+          "positions": 25737,
+          "arms": [
+            "full",
+            "retained",
+            "removed",
+            "target",
+            "weight"
+          ],
+          "gram": [
+            [
+              2.093349272818602,
+              0.006309159445382108,
+              2.086710736332896,
+              -1.1708822419148643,
+              0.48356048888965014
+            ],
+            [
+              0.006309159445382108,
+              0.0029073464696112404,
+              0.0034070930218415454,
+              -0.022053588609599516,
+              -0.0004985264154088216
+            ],
+            [
+              2.086710736332896,
+              0.0034070930218415454,
+              2.0829887353045664,
+              -1.1487187589388295,
+              0.48397688723124194
+            ],
+            [
+              -1.1708822419148643,
+              -0.022053588609599516,
+              -1.1487187589388295,
+              1.5627649872653377,
+              -0.19620275827296563
+            ],
+            [
+              0.48356048888965014,
+              -0.0004985264154088216,
+              0.48397688723124194,
+              -0.19620275827296563,
+              0.11987592014789214
+            ]
+          ],
+          "observed": {
+            "removed_to_retained": 26.766714441066515,
+            "retained_removed_cosine": 0.043781651069010045
+          },
+          "reference": {
+            "full": 1.4468411671387964,
+            "retained": 0.05389690570215898,
+            "removed": 1.4431333196928173,
+            "removed_to_retained": 26.77581024164452,
+            "retained_removed_cosine": 0.04313814777151794,
+            "full_retained_cosine": 0.0804450527178337,
+            "identity_absolute_error": 0.00485073966109599,
+            "identity_relative_error": 0.0033526414448716443,
+            "bins": {
+              "Q=1": {
+                "norm": 0.03272892963228466,
+                "signed_projection": 0.014921504154552128
+              },
+              "[.75,1)": {
+                "norm": 0.06731512172870355,
+                "signed_projection": 0.018789348590071142
+              },
+              "[.5,.75)": {
+                "norm": 0.1544972132308228,
+                "signed_projection": 0.09184802644287109
+              },
+              "[.25,.5)": {
+                "norm": 0.3633982761703113,
+                "signed_projection": 0.24352667301226388
+              },
+              "[0,.25)": {
+                "norm": 0.9279397534802122,
+                "signed_projection": 0.6302412633325514
+              }
+            }
+          },
+          "norm_relative_errors": {
+            "full": -2.1522674420459964e-08,
+            "retained": 0.0004250611939591309,
+            "removed": 8.521463963506726e-05
+          },
+          "seconds": 37.75231494000036,
+          "peak_bytes": 7312801280,
+          "additivity_relative_error": 0.003071514610857429
+        },
+        {
+          "state": "R@100",
+          "batch": 2,
+          "positions": 24253,
+          "arms": [
+            "full",
+            "retained",
+            "removed",
+            "target",
+            "weight"
+          ],
+          "gram": [
+            [
+              1.961067391984808,
+              0.005929349566155338,
+              1.954062612242306,
+              -1.294054853616945,
+              0.44932170153433526
+            ],
+            [
+              0.005929349566155338,
+              0.0028880194641136524,
+              0.0029947291383120578,
+              -0.022946677487515846,
+              -0.0002897953297808835
+            ],
+            [
+              1.954062612242306,
+              0.0029947291383120578,
+              1.950063322134346,
+              -1.2699553782094108,
+              0.4493938693489987
+            ],
+            [
+              -1.294054853616945,
+              -0.022946677487515846,
+              -1.2699553782094108,
+              1.8208793136757264,
+              -0.22706045851904263
+            ],
+            [
+              0.44932170153433526,
+              -0.0002897953297808835,
+              0.4493938693489987,
+              -0.22706045851904263,
+              0.10991841420556898
+            ]
+          ],
+          "observed": {
+            "removed_to_retained": 25.985094408090664,
+            "retained_removed_cosine": 0.03990553460619249
+          },
+          "reference": {
+            "full": 1.3995659980821478,
+            "retained": 0.053756109238845516,
+            "removed": 1.3964295256423518,
+            "removed_to_retained": 25.977131630524642,
+            "retained_removed_cosine": 0.04073439925199823,
+            "full_retained_cosine": 0.07905582051403443,
+            "identity_absolute_error": 0.004591696478356461,
+            "identity_relative_error": 0.0032808002513983275
+          },
+          "norm_relative_errors": {
+            "full": 0.0005824387384909535,
+            "retained": -0.0002941577128855455,
+            "removed": 1.2282404014518633e-05
+          },
+          "seconds": 37.93980260100034,
+          "peak_bytes": 7451295744,
+          "additivity_relative_error": 0.0035178142836338527
+        },
+        {
+          "state": "R@100",
+          "batch": 3,
+          "positions": 25106,
+          "arms": [
+            "full",
+            "retained",
+            "removed",
+            "target",
+            "weight"
+          ],
+          "gram": [
+            [
+              1.6452361135416038,
+              0.01287882268479705,
+              1.6320532948319353,
+              -0.9582727345643925,
+              0.3792451036884431
+            ],
+            [
+              0.01287882268479705,
+              0.002077948986153301,
+              0.010777653855466304,
+              -0.019746041551455137,
+              0.0017075603996521028
+            ],
+            [
+              1.6320532948319353,
+              0.010777653855466304,
+              1.621016526840601,
+              -0.9377103230498689,
+              0.377506012355216
+            ],
+            [
+              -0.9582727345643925,
+              -0.019746041551455137,
+              -0.9377103230498689,
+              1.5498466058936213,
+              -0.14442483276840118
+            ],
+            [
+              0.3792451036884431,
+              0.0017075603996521028,
+              0.377506012355216,
+              -0.14442483276840118,
+              0.0959867270752857
+            ]
+          ],
+          "observed": {
+            "removed_to_retained": 27.930343741469997,
+            "retained_removed_cosine": 0.18570049837582794
+          },
+          "reference": {
+            "full": 1.2834398175471273,
+            "retained": 0.04558477619428681,
+            "removed": 1.2733170276523817,
+            "removed_to_retained": 27.93294459153159,
+            "retained_removed_cosine": 0.1858050887459646,
+            "full_retained_cosine": 0.22063165122932657,
+            "identity_absolute_error": 0.0048101640802515905,
+            "identity_relative_error": 0.003747868824456947
+          },
+          "norm_relative_errors": {
+            "full": -0.0006016958172707643,
+            "retained": -5.494442326114957e-06,
+            "removed": -9.860441728248848e-05
+          },
+          "seconds": 34.52871799500099,
+          "peak_bytes": 8772072960,
+          "additivity_relative_error": 0.003628570940498524
+        },
+        {
+          "state": "R@100",
+          "batch": 4,
+          "positions": 25502,
+          "arms": [
+            "full",
+            "retained",
+            "removed",
+            "target",
+            "weight"
+          ],
+          "gram": [
+            [
+              1.4675596948858864,
+              0.0005915715288551922,
+              1.4662416079675384,
+              -0.8720731277683347,
+              0.33632449171830925
+            ],
+            [
+              0.0005915715288551922,
+              0.0015501790622123005,
+              -0.000967444831095035,
+              -0.012827569104357504,
+              -0.0010500201884446562
+            ],
+            [
+              1.4662416079675384,
+              -0.000967444831095035,
+              1.4665105150129585,
+              -0.858550797999748,
+              0.3372312963156721
+            ],
+            [
+              -0.8720731277683347,
+              -0.012827569104357504,
+              -0.858550797999748,
+              1.4748883501676713,
+              -0.13336766551141097
+            ],
+            [
+              0.33632449171830925,
+              -0.0010500201884446562,
+              0.3372312963156721,
+              -0.13336766551141097,
+              0.08376339369750017
+            ]
+          ],
+          "observed": {
+            "removed_to_retained": 30.757544234892002,
+            "retained_removed_cosine": -0.020290496987647053
+          },
+          "reference": {
+            "full": 1.211202174397521,
+            "retained": 0.039376395199632735,
+            "removed": 1.211376725880307,
+            "removed_to_retained": 30.764033115240714,
+            "retained_removed_cosine": -0.02040434916247025,
+            "full_retained_cosine": 0.012221731941941243,
+            "identity_absolute_error": 0.004285234066053693,
+            "identity_relative_error": 0.0035380006382380084
+          },
+          "norm_relative_errors": {
+            "full": 0.00018709347746659333,
+            "retained": -0.00010366116189530761,
+            "removed": -0.00031456353869141473
+          },
+          "seconds": 34.84189010699993,
+          "peak_bytes": 8919479808,
+          "additivity_relative_error": 0.0036114079633223074
+        },
+        {
+          "state": "R@100",
+          "batch": 5,
+          "positions": 25677,
+          "arms": [
+            "full",
+            "retained",
+            "removed",
+            "target",
+            "weight"
+          ],
+          "gram": [
+            [
+              1.9676049155575714,
+              0.006777788698719626,
+              1.9610716183710468,
+              -1.1516636868725556,
+              0.45622513216554017
+            ],
+            [
+              0.006777788698719626,
+              0.0026233666154472663,
+              0.004164226126320935,
+              -0.011502980621769085,
+              0.0004665328973461239
+            ],
+            [
+              1.9610716183710468,
+              0.004164226126320935,
+              1.9571650682880148,
+              -1.140270511588323,
+              0.45582587380348805
+            ],
+            [
+              -1.1516636868725556,
+              -0.011502980621769085,
+              -1.140270511588323,
+              1.5726675698315844,
+              -0.20244160797166486
+            ],
+            [
+              0.45622513216554017,
+              0.0004665328973461239,
+              0.45582587380348805,
+              -0.20244160797166486,
+              0.1124972399021224
+            ]
+          ],
+          "observed": {
+            "removed_to_retained": 27.313932647963497,
+            "retained_removed_cosine": 0.05811538014252043
+          },
+          "reference": {
+            "full": 1.4029602617721437,
+            "retained": 0.051184971743352146,
+            "removed": 1.3988924958194686,
+            "removed_to_retained": 27.330141019393167,
+            "retained_removed_cosine": 0.05709330727399709,
+            "full_retained_cosine": 0.09347496547354399,
+            "identity_absolute_error": 0.004755627979809121,
+            "identity_relative_error": 0.0033897096798750866
+          },
+          "norm_relative_errors": {
+            "full": -0.0001759493903951137,
+            "retained": 0.0006611199306214566,
+            "removed": 6.76693847367904e-05
+          },
+          "seconds": 32.67074475000118,
+          "peak_bytes": 8793823232,
+          "additivity_relative_error": 0.0034181181323978374
+        }
+      ]
+    }
+  }
+}
