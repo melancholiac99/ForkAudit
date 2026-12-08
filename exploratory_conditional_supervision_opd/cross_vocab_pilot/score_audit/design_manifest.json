@@ -1,0 +1,38 @@
+{
+  "raw_sha256": "7d6bc4c445db2b713663708e3f912bf5057558294d7cfa226a06203bcced74f6",
+  "sources": {
+    "/mnt/data2/ForkAudit/math-opsd/math500/test.jsonl": "35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132",
+    "/mnt/data4/ForkAudit/sparse-preference-v1/evaluation/Direct-1/math500/0.jsonl.gz": "1cf5ac62c1dc759968032e438ff31c45661ff8e94d8c4aff509f5d25b706b171",
+    "/mnt/data4/ForkAudit/sparse-preference-v1/evaluation/Direct-1/math500/1.jsonl.gz": "eecf879fc23366c14336b619bb8f2621a931dc1247c47f78c6c178017c33bb82",
+    "/mnt/data4/ForkAudit/sparse-preference-v1/evaluation/Direct-1/math500/2.jsonl.gz": "1c080e13ad04b75419373066e260d8d245db6d36d28227e9b609d708e676cee6",
+    "/mnt/data4/ForkAudit/sparse-preference-v1/evaluation/Direct-1/math500/3.jsonl.gz": "075fcbc1df986f913766d32576d2d00fc2dfe0573fc5fd45fbbe63690158f53a",
+    "/mnt/data4/ForkAudit/sparse-preference-v1/evaluation/Functional-1/math500/0.jsonl.gz": "7c23e009aa3c3c66c1f9d8da2266462fe11704948adb5d843a8f9943757f5f23",
+    "/mnt/data4/ForkAudit/sparse-preference-v1/evaluation/Functional-1/math500/1.jsonl.gz": "d3416af6e30b04cfa34b55ece97d09051e35b0d4eccf99756f0fab1a23610b34",
+    "/mnt/data4/ForkAudit/sparse-preference-v1/evaluation/Functional-1/math500/2.jsonl.gz": "76cbe36bdd6657ab833ce0b5c103a920790b750da0baf559fd3642ff7f13be06",
+    "/mnt/data4/ForkAudit/sparse-preference-v1/evaluation/Functional-1/math500/3.jsonl.gz": "4f78583d654f06009e38d0c6faf920daec98a5883be2bae8967606bb2f77ec57"
+  },
+  "found": {
+    "arith_counterfactual_found": 81,
+    "historical_arith_counterfactual_found": 371,
+    "historical_arith_observed_error_found": 7
+  },
+  "explicit_wrong_integer_questions": 50,
+  "panels": {
+    "arith_counterfactual": {
+      "aligned": 67,
+      "mismatch": 7
+    },
+    "format": {
+      "aligned": 311,
+      "mismatch": 311
+    },
+    "historical_arith_counterfactual": {
+      "mismatch": 90,
+      "aligned": 273
+    },
+    "observed_answer": {
+      "aligned": 25,
+      "mismatch": 8
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "pilot": "02158a7ff150c3378123d03dc0a674cb8f8c8b3b",
+  "seed": 42,
+  "python": "3.12.3",
+  "versions": {
+    "torch": "2.8.0",
+    "transformers": "4.57.3",
+    "numpy": "2.2.6",
+    "scipy": "1.18.1",
+    "pyarrow": "26.0.1"
+  },
+  "code": {
+    "boundary_inventory.py": "be4a99352edb323c67d39dbbc3c521d537c2a90e1ec08cb2b15199b416db5a29",
+    "build.py": "e4f0ac0ac77bed390c767431720aa8ba36ba57141b418322ad1ac84d939e5331",
+    "check_archive.py": "a7a30476144ecf35ccf8db797f02203c221397f67c716e49beafd2effaa7ebe8",
+    "extra.py": "3e7dd70752a7a5ed638a7c5e624fdd2fc0b5504983183aad51a4acd80f795a79",
+    "matched_neutral.py": "96e7478275d0f5b463b9825c0aa409fd09e530dcf2a8a352d3fa7bcae4dde65e",
+    "precision.py": "22087397b41d533c9bfcdc1fde39735791aa56b9ba0f01151430e34f4258398b",
+    "provenance.py": "15d6facb65c721840256021706b4f37e81262d72f342a6a260caffd915cd1152",
+    "replay.py": "7c32c6c727c61b0bb12cff951d0e8e948ac808b8c46594455ff787de84b15bfd",
+    "report.py": "45eebb5ec8e72d659550f64b07e27e6665716f8dd44a9b3f856d484033b0c1b8",
+    "score.py": "86846a54eae8e857c8244aab10e157d33e8f1a4c9ac0064dd0011509e263ec05",
+    "shared.py": "974a917c865ca1b2bf39b3085f39a36a993a607df65cfdf7828227458c126142",
+    "summarize.py": "a4c5a78633c15d26214bf079055aef220d440a6383c4202dd4d0463e364d3d47",
+    "test_audit.py": "b6874fb4a23159e16700956a7c03e991ca5483665d62e08a753404b83cbc5585",
+    "verify_labels.py": "6bc9d74c31616b36c115c504df240afb7fc3a8fcf0c413fd083abf3f63d300ea"
+  },
+  "evidence": {
+    "design.json": "7d6bc4c445db2b713663708e3f912bf5057558294d7cfa226a06203bcced74f6",
+    "neutral_reference.json": "0b46d9c5f10696ded13b6be9eaaae9bb49cbce0b292d2091fc8bdca8082fad4c",
+    "pairs.jsonl": "1550749317333173e15e4068b1e1845a6c35f2989512dc46eb8e1a11275383ed",
+    "replay_rows.json": "689a60f22bd07549a9e123aa5c225c63102f5acc5118be4ae6f5eadbdb02d54d",
+    "scores.json": "f20d5569bd5ba49481a5ce3e71d36f292681e63f8e9d1b67e0e352724aeea8a4",
+    "supplement_design.json": "e069c080b7fff2fc800be9809d651f9b176954f0fb73fcb11ebd4a412615c177",
+    "supplement_scores.json": "18a92d7a0016bec31a0057142775b26b3427f80ca32eaa64beda096f325ae9a7"
+  },
+  "public_evidence": {
+    "pairs.jsonl.gz": "4f5f5614b1c92dbf781e7264bfcee794d9efe5bfca2541a048398491dd920627",
+    "replay.jsonl.gz": "84b9405b1fddbec477acd2ceaf0a7fef57424405ad18c6c8fb268a2259089473"
+  }
+}
