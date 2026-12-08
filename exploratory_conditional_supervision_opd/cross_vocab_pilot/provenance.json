@@ -1,0 +1,32 @@
+{
+  "protocol_commit": "f7b4d1837aa5bf0ceef5778b85012aa5878cb365",
+  "seed": 42,
+  "environment": {
+    "torch": "2.8.0",
+    "transformers": "4.57.3",
+    "numpy": "2.2.6",
+    "scipy": "1.18.1",
+    "accelerate": "1.15.0",
+    "pyarrow": "26.0.1"
+  },
+  "python": "3.12.3",
+  "code_sha256": {
+    "assets.py": "152b33048aea62e8b918a9fcbb0e840f75b5984ae3f0797735f688e94c1d1575",
+    "train.py": "5a975998ad895b606c85980e7d138a81b1fa0bea1a17ee2de54f51f7df215cbd",
+    "common.py": "15e65e8ca471e20158339cd0fe32d6309683fe31c3ac342770b6737d17f46c6b",
+    "segments.py": "441f018e0adb6ef39f3d144682020e11b3b27d0fe1e5f492950616a593b10f24",
+    "alignment.py": "a24555208588504a0729a0fe59f40c3cda5b8c85b6b7689ada5f0eadd5149e59",
+    "compute.py": "8a780796eef35a0d39cbf98564f3904d227ca307862e7f3f60dc0f29f72d14ea",
+    "gold.py": "397c1f61c6486d1eb9e7e9df8f1c8c61583c6688f2509a3032383a0f5ab07673",
+    "evaluate.py": "1aef3cf7e24500edbed54d20f08a8bd59ffc3a801f3e4f9adcacb4ec6c6230b1",
+    "grade.py": "3fd5188a90a1b1e1b1f8c651ccd73e3d8b9d0e1bbb971d4fb94c1925af32a90c",
+    "report.py": "c170b37ab99e65160c7876d008aa1d2d9bbee939b5ee900c82b00470c6d742b4",
+    "run.py": "28f05ac208d9884c1529e243d21b24f53d9ab4bf203b977f4bfebe4bef0836e1",
+    "DECISIONS.md": "bab83013c5de640dce74377b93dd3d964d6b049d5861095a7fc1fa9da102a5bd",
+    "teacher_manifest.json": "daba5c843a4e01cdd627ac7d62532de21db5b65a6908f71f146a549121b9c19b",
+    "gold_manifest.json": "761ec2cb60aae3355486323ac07dd6dcddab7ee6bb6fa4a7a4133e21e70b7a13"
+  },
+  "supervision_sha256": "ae5a7f2292067936f44985f2311c39365175076d1456e13567a1a1e15b12485a",
+  "hardware": "NVIDIA A800-SXM4-40GB, one released GPU per model process",
+  "protocol_note": "Common-span protocol locked before training; scheduling updated after verified context-margin Mean step 50."
+}

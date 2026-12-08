@@ -46,6 +46,24 @@ class PilotTests(unittest.TestCase):
                 expected.append(total)
         torch.testing.assert_close(torch.tensor(actual),torch.tensor(expected))
 
+    def test_span_credit_conservation(self):
+        from train import segment_loss
+        logits=torch.linspace(-2,2,5*16).view(5,16).requires_grad_()
+        lp=logits.log_softmax(-1)
+        rank=torch.tensor([[0],[1],[3],[2],[4]])
+        target=torch.tensor([[-8.],[-7.]])
+        details=[]
+        for arm in ('Direct-1','Functional-1'):
+            loss,p,d=segment_loss(lp,rank,target,[2,3],arm)
+            credited=-2*torch.autograd.grad(loss,lp,retain_graph=True)[0].sum(1)
+            torch.testing.assert_close(credited[:2].sum(),d[0])
+            torch.testing.assert_close(credited[2:].sum(),d[1])
+            details.append((p,d))
+        for left,right in zip(*details):
+            torch.testing.assert_close(left,right)
+        with self.assertRaises(ValueError):
+            segment_loss(lp,rank,torch.zeros(5,1),[2,3],'Direct-1')
+
     def test_master_adam(self):
         net=torch.nn.Linear(5,3,bias=False).to(torch.bfloat16)
         ref=torch.nn.Parameter(net.weight.float().detach().clone())

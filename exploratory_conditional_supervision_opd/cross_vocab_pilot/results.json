@@ -1,0 +1,554 @@
+{
+  "verdict": "两种方法未按预设标准分出胜负，本轮结束",
+  "stats": {
+    "aligned": {
+      "lp": {
+        "Direct_gain": {
+          "n": 127,
+          "mean": 0.0013497315667649141,
+          "ci": [
+            -0.00420099720257601,
+            0.007121693972835717
+          ]
+        },
+        "Functional_gain": {
+          "n": 127,
+          "mean": 0.0016966449108674181,
+          "ci": [
+            -0.003946300977995675,
+            0.0075842401210278205
+          ]
+        },
+        "F_minus_D": {
+          "n": 127,
+          "mean": 0.000346913344102504,
+          "ci": [
+            -0.005198371296996315,
+            0.005816612414058363
+          ]
+        }
+      },
+      "per_token": {
+        "Direct_gain": {
+          "n": 127,
+          "mean": 0.0006748657833824571,
+          "ci": [
+            -0.002100498601288005,
+            0.0035608469864178583
+          ]
+        },
+        "Functional_gain": {
+          "n": 127,
+          "mean": 0.0008483224554337091,
+          "ci": [
+            -0.0019731504889978374,
+            0.0037921200605139102
+          ]
+        },
+        "F_minus_D": {
+          "n": 127,
+          "mean": 0.000173456672051252,
+          "ci": [
+            -0.0025991856484981575,
+            0.0029083062070291814
+          ]
+        }
+      }
+    },
+    "mismatch": {
+      "lp": {
+        "Direct_gain": {
+          "n": 127,
+          "mean": -0.0004638868669066222,
+          "ci": [
+            -0.005047978706669022,
+            0.004005955334515375
+          ]
+        },
+        "Functional_gain": {
+          "n": 127,
+          "mean": -0.00015384967899828266,
+          "ci": [
+            -0.005045470808926422,
+            0.004621367403612103
+          ]
+        },
+        "F_minus_D": {
+          "n": 127,
+          "mean": 0.0003100371879083397,
+          "ci": [
+            -0.004392386204588063,
+            0.0050513150119199665
+          ]
+        }
+      },
+      "per_token": {
+        "Direct_gain": {
+          "n": 127,
+          "mean": -0.0002319434334533111,
+          "ci": [
+            -0.002523989353334511,
+            0.0020029776672576874
+          ]
+        },
+        "Functional_gain": {
+          "n": 127,
+          "mean": -7.692483949914133e-05,
+          "ci": [
+            -0.002522735404463211,
+            0.0023106837018060516
+          ]
+        },
+        "F_minus_D": {
+          "n": 127,
+          "mean": 0.00015501859395416985,
+          "ci": [
+            -0.0021961931022940317,
+            0.0025256575059599833
+          ]
+        }
+      }
+    },
+    "all_aligned": {
+      "lp": {
+        "Direct_gain": {
+          "n": 128,
+          "mean": 0.00020165238203766265,
+          "ci": [
+            -0.0012132285566458741,
+            0.0016133097946777807
+          ]
+        },
+        "Functional_gain": {
+          "n": 128,
+          "mean": -0.0013033918643447385,
+          "ci": [
+            -0.002720815202127979,
+            5.7273953375245644e-05
+          ]
+        },
+        "F_minus_D": {
+          "n": 128,
+          "mean": -0.0015050442463824011,
+          "ci": [
+            -0.0030193006616300337,
+            -3.615688727450841e-05
+          ]
+        }
+      },
+      "per_token": {
+        "Direct_gain": {
+          "n": 128,
+          "mean": 0.00010082619101883133,
+          "ci": [
+            -0.0006066142783229371,
+            0.0008066548973388903
+          ]
+        },
+        "Functional_gain": {
+          "n": 128,
+          "mean": -0.0006516959321723692,
+          "ci": [
+            -0.0013604076010639895,
+            2.8636976687622822e-05
+          ]
+        },
+        "F_minus_D": {
+          "n": 128,
+          "mean": -0.0007525221231912006,
+          "ci": [
+            -0.0015096503308150168,
+            -1.8078443637254207e-05
+          ]
+        }
+      }
+    },
+    "all_mismatch": {
+      "lp": {
+        "Direct_gain": {
+          "n": 128,
+          "mean": -0.0019574398672463095,
+          "ci": [
+            -0.006005222491312272,
+            0.0019963653619853323
+          ]
+        },
+        "Functional_gain": {
+          "n": 128,
+          "mean": -0.0011739528198860556,
+          "ci": [
+            -0.005311553782041559,
+            0.003088851936567521
+          ]
+        },
+        "F_minus_D": {
+          "n": 128,
+          "mean": 0.0007834870473602537,
+          "ci": [
+            -0.0033206379498474203,
+            0.005002439341875742
+          ]
+        }
+      },
+      "per_token": {
+        "Direct_gain": {
+          "n": 128,
+          "mean": -0.0008458178014935959,
+          "ci": [
+            -0.0027579442115407953,
+            0.0010059611000129357
+          ]
+        },
+        "Functional_gain": {
+          "n": 128,
+          "mean": -0.0004885279969009851,
+          "ci": [
+            -0.0024269006837258768,
+            0.0014883543100769664
+          ]
+        },
+        "F_minus_D": {
+          "n": 128,
+          "mean": 0.0003572898045926108,
+          "ci": [
+            -0.001546562679493797,
+            0.0022986141367226163
+          ]
+        }
+      }
+    },
+    "mild": {
+      "lp": {
+        "Direct_gain": {
+          "n": 123,
+          "mean": -0.004559424375051419,
+          "ci": [
+            -0.012321726502809601,
+            0.0026815448367348265
+          ]
+        },
+        "Functional_gain": {
+          "n": 123,
+          "mean": -0.003936707950484455,
+          "ci": [
+            -0.01226585783588265,
+            0.003654481317972583
+          ]
+        },
+        "F_minus_D": {
+          "n": 123,
+          "mean": 0.0006227164245669643,
+          "ci": [
+            -0.006969229033267953,
+            0.008875130853499202
+          ]
+        }
+      },
+      "per_token": {
+        "Direct_gain": {
+          "n": 123,
+          "mean": -0.0022797121875257095,
+          "ci": [
+            -0.0061608632514048006,
+            0.0013407724183674133
+          ]
+        },
+        "Functional_gain": {
+          "n": 123,
+          "mean": -0.0019683539752422276,
+          "ci": [
+            -0.006132928917941325,
+            0.0018272406589862915
+          ]
+        },
+        "F_minus_D": {
+          "n": 123,
+          "mean": 0.00031135821228348216,
+          "ci": [
+            -0.0034846145166339765,
+            0.004437565426749601
+          ]
+        }
+      }
+    },
+    "strong": {
+      "lp": {
+        "Direct_gain": {
+          "n": 108,
+          "mean": 0.0018216742330052825,
+          "ci": [
+            -0.005197853169521719,
+            0.008714468792375423
+          ]
+        },
+        "Functional_gain": {
+          "n": 108,
+          "mean": 0.0020559003738132974,
+          "ci": [
+            -0.0050200716162687445,
+            0.009247288434373231
+          ]
+        },
+        "F_minus_D": {
+          "n": 108,
+          "mean": 0.00023422614080801513,
+          "ci": [
+            -0.0071957051118652976,
+            0.007827183468174393
+          ]
+        }
+      },
+      "per_token": {
+        "Direct_gain": {
+          "n": 108,
+          "mean": 0.0009108371165026413,
+          "ci": [
+            -0.0025989265847608596,
+            0.004357234396187712
+          ]
+        },
+        "Functional_gain": {
+          "n": 108,
+          "mean": 0.0010279501869066487,
+          "ci": [
+            -0.0025100358081343722,
+            0.004623644217186616
+          ]
+        },
+        "F_minus_D": {
+          "n": 108,
+          "mean": 0.00011711307040400756,
+          "ci": [
+            -0.0035978525559326488,
+            0.0039135917340871965
+          ]
+        }
+      }
+    },
+    "interaction": {
+      "n": 127,
+      "mean": -3.687615619416477e-05,
+      "ci": [
+        -0.006914598296400233,
+        0.006775919662066078
+      ]
+    }
+  },
+  "lengths": {
+    "aligned": {
+      "n": 732,
+      "student_tokens": 2.0,
+      "bytes": 5.9890710382513666
+    },
+    "mismatch": {
+      "n": 732,
+      "student_tokens": 2.0,
+      "bytes": 6.1243169398907105
+    }
+  },
+  "tasks": {
+    "Base": {
+      "correct": 17,
+      "missing": 15,
+      "cap": 17,
+      "mean_length": 1732.9375,
+      "per_question": [
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    "Direct-1": {
+      "correct": 18,
+      "missing": 14,
+      "cap": 17,
+      "mean_length": 1719.34375,
+      "per_question": [
+        true,
+        true,
+        true,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    "Functional-1": {
+      "correct": 17,
+      "missing": 15,
+      "cap": 20,
+      "mean_length": 1809.125,
+      "per_question": [
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    "Phi": {
+      "correct": 21,
+      "missing": 1,
+      "cap": 1,
+      "mean_length": 394.1875,
+      "per_question": [
+        true,
+        true,
+        true,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true
+      ]
+    }
+  },
+  "task_difference": {
+    "n": 32,
+    "mean": -0.03125,
+    "ci": [
+      -0.1875,
+      0.125
+    ]
+  },
+  "training": {
+    "Direct-1": {
+      "groups": {
+        "mismatch": 69,
+        "aligned": 443
+      },
+      "credited_tokens": 1024,
+      "eligible_spans": 2040,
+      "rollout_tokens": 4096
+    },
+    "Functional-1": {
+      "groups": {
+        "mismatch": 77,
+        "aligned": 435
+      },
+      "credited_tokens": 1026,
+      "eligible_spans": 2039,
+      "rollout_tokens": 4096
+    }
+  },
+  "first_step_identical": true,
+  "grader_sha256": "3e41466b7cf971bcefa8cf53275e78639b79e94b816d6665d044b25f65076450",
+  "files": {
+    "Base/gold_scores.json": "77c32b29c012d6e1aad8e7d96027ea60e9e4fa42289e56bb2034e9f97bd4f097",
+    "Base/generation.json": "4153b0e376a984bad63c71ee18bb7cba8fd65589f9242e9620192ef443a202d7",
+    "Base/graded.json": "f27ed96bbf6e433836fbbec2b09c7846940d4cb5bafbd79c4c8153d30b25dff4",
+    "Direct-1/gold_scores.json": "8e2367f910a8b55459f337d68d3477d9b47f8085de5b636e3977f12962d6c594",
+    "Direct-1/generation.json": "1456c3c25dceb532c9755ce6838ff739a546988949557bf2d4e248ea8826639a",
+    "Direct-1/graded.json": "47ca92f4ebbb6ca18071a4f9505621af5b1b29e98e5696559cf5542fd1c8b580",
+    "Functional-1/gold_scores.json": "060ccadd23a79fcb7b07a5717293428510ceee6b63c561ab5aded4cecb506b60",
+    "Functional-1/generation.json": "ac310f33dec958b6bd510d2087c0aa2c4dac219899aa86c85caf154fb720b95f",
+    "Functional-1/graded.json": "ff6031c9abbc017489e693976a6ddce5d7724805a0a34f20691128b677ec96a1",
+    "Phi/generation.json": "d3180bdc3fc75eb3c056b4613f2c4d8058380aa88627a7fd44ef4d56537224f4",
+    "Phi/graded.json": "a3c81a62d8963a9a72a83e1605060691e7697e88b04c61f6057c17c778fc5b28"
+  }
+}

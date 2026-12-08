@@ -1,4 +1,5 @@
 """Run on one GPU retired by the existing context-margin evaluation lane."""
+from concurrent.futures import ThreadPoolExecutor
 import fcntl
 import json
 import os
@@ -13,6 +14,9 @@ PRIOR = Path('/mnt/data4/ForkAudit/context-margin-50')
 
 
 def retired(gpu, status):
+    if status.startswith('paused after verified Mean 50') and (PRIOR/'STOP_AFTER_MEAN').exists():
+        receipt=PRIOR/'cm-Mean-formal/verified.json'
+        return receipt.exists() and json.loads(receipt.read_text())=={'arm':'Mean','steps':50}
     if status.startswith('complete:'):
         return True
     if status != 'long benchmark shards':
@@ -55,23 +59,30 @@ def main():
         while True:
             current=idle()
             if current & previous:
-                card=min(current & previous)
+                cards=sorted(current & previous)[:2]
                 break
             previous=current
-            time.sleep(30)
-        env=dict(os.environ,CUDA_VISIBLE_DEVICES=str(card),OMP_NUM_THREADS='2',OPENBLAS_NUM_THREADS='2',
-                 TOKENIZERS_PARALLELISM='false',HF_HUB_OFFLINE='1')
-        def run(name,*args):
-            announce(f'GPU {card}: {name} '+ ' '.join(args))
+            time.sleep(5)
+        def run(card,name,*args):
+            env=dict(os.environ,CUDA_VISIBLE_DEVICES=str(card),OMP_NUM_THREADS='2',OPENBLAS_NUM_THREADS='2',
+                     TOKENIZERS_PARALLELISM='false',HF_HUB_OFFLINE='1')
+            print(f'GPU {card}: {name} '+ ' '.join(args),flush=True)
             with (STORE/('-'.join([name,*args])+'.log')).open('a') as log:
                 subprocess.run([sys.executable,'-u',HERE/name,*args],env=env,stdout=log,stderr=subprocess.STDOUT,check=True)
-        for arm in ('Direct-1','Functional-1'):
-            if not (HERE/(arm+'.json')).is_file():
-                run('train.py',arm)
-        for arm in ('Base','Direct-1','Functional-1','Phi'):
-            if not (STORE/arm/'graded.json').exists():
-                run('evaluate.py',arm)
-        run('report.py')
+        def lane(index):
+            card=cards[index]
+            for arm in ('Direct-1','Functional-1')[index::len(cards)]:
+                if not (HERE/(arm+'.json')).is_file():
+                    run(card,'train.py',arm)
+                if not (STORE/arm/'graded.json').exists():
+                    run(card,'evaluate.py',arm)
+                control='Base' if arm=='Direct-1' else 'Phi'
+                if not (STORE/control/'graded.json').exists():
+                    run(card,'evaluate.py',control)
+        announce('active on released GPUs '+','.join(map(str,cards)))
+        with ThreadPoolExecutor(len(cards)) as pool:
+            list(pool.map(lane,range(len(cards))))
+        run(cards[0],'report.py')
         announce('complete: both training arms, matched evaluation and four-model generation verified')
 
 

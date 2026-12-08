@@ -70,6 +70,17 @@ def rollout(net,tok,msgs,step):
     return prompts,replies,torch.stack(capture.ranks)
 
 
+def segment_loss(lp,rank,log_q,lengths,arm):
+    if sum(lengths)!=lp.size(0) or log_q.shape!=(len(lengths),1) or min(lengths)<1:
+        raise ValueError('Expected one scalar teacher score per nonempty student span')
+    log_p = torch.stack([z.sum() for z in lp.detach().gather(1,rank).flatten().split(lengths)])
+    feedback = log_q.flatten().to(lp.device)-log_p
+    n = torch.tensor(lengths,device=lp.device)
+    credit = (feedback/n).repeat_interleave(n)[:,None]
+    a = signal(lp.detach(),rank,credit,arm)
+    return -(a*lp).sum()/len(lengths),log_p,feedback
+
+
 def update(net,tok,teacher,opt,step,arm,msgs):
     prompts,replies,support = rollout(net,tok,msgs,step)
     items, texts, teacher_ids = [],[],[]
@@ -110,12 +121,7 @@ def update(net,tok,teacher,opt,step,arm,msgs):
     candidates = torch.stack([support[j,i] for i,j in positions]).to(logits.device)
     lp = logits.log_softmax(-1).gather(1,candidates)
     rank = torch.tensor(ranks, device=lp.device)[:,None]
-    log_p = torch.stack([z.sum() for z in lp.detach().gather(1,rank).flatten().split(lengths)])
-    feedback = q.flatten().to(lp.device)-log_p
-    n = torch.tensor(lengths,device=lp.device)
-    credit = (feedback/n).repeat_interleave(n)[:,None]
-    a = signal(lp.detach(),rank,credit,arm)
-    loss = -(a*lp).sum()/len(chosen)
+    loss,log_p,feedback = segment_loss(lp,rank,q,lengths,arm)
     loss.backward()
     norm = opt.step(step)
     net.gradient_checkpointing_disable()

@@ -1,0 +1,110 @@
+{
+  "arm": "Functional-1",
+  "seed": 42,
+  "queries": 512,
+  "steps": [
+    {
+      "step": 1,
+      "queries": 64,
+      "eligible_spans": 256,
+      "credited_tokens": 128,
+      "rollout_tokens": 512,
+      "groups": {
+        "mismatch": 9,
+        "aligned": 55
+      },
+      "grad_norm": 14.905342504490157
+    },
+    {
+      "step": 2,
+      "queries": 64,
+      "eligible_spans": 256,
+      "credited_tokens": 128,
+      "rollout_tokens": 512,
+      "groups": {
+        "aligned": 56,
+        "mismatch": 8
+      },
+      "grad_norm": 15.92284615005837
+    },
+    {
+      "step": 3,
+      "queries": 64,
+      "eligible_spans": 252,
+      "credited_tokens": 129,
+      "rollout_tokens": 512,
+      "groups": {
+        "aligned": 55,
+        "mismatch": 9
+      },
+      "grad_norm": 17.455837063219764
+    },
+    {
+      "step": 4,
+      "queries": 64,
+      "eligible_spans": 256,
+      "credited_tokens": 128,
+      "rollout_tokens": 512,
+      "groups": {
+        "mismatch": 14,
+        "aligned": 50
+      },
+      "grad_norm": 42.642478809581675
+    },
+    {
+      "step": 5,
+      "queries": 64,
+      "eligible_spans": 255,
+      "credited_tokens": 128,
+      "rollout_tokens": 512,
+      "groups": {
+        "aligned": 57,
+        "mismatch": 7
+      },
+      "grad_norm": 29.126517260580393
+    },
+    {
+      "step": 6,
+      "queries": 64,
+      "eligible_spans": 256,
+      "credited_tokens": 128,
+      "rollout_tokens": 512,
+      "groups": {
+        "aligned": 56,
+        "mismatch": 8
+      },
+      "grad_norm": 27.51841627005718
+    },
+    {
+      "step": 7,
+      "queries": 64,
+      "eligible_spans": 253,
+      "credited_tokens": 128,
+      "rollout_tokens": 512,
+      "groups": {
+        "aligned": 51,
+        "mismatch": 13
+      },
+      "grad_norm": 35.449961964807464
+    },
+    {
+      "step": 8,
+      "queries": 64,
+      "eligible_spans": 255,
+      "credited_tokens": 129,
+      "rollout_tokens": 512,
+      "groups": {
+        "aligned": 55,
+        "mismatch": 9
+      },
+      "grad_norm": 19.316316931365083
+    }
+  ],
+  "raw_sha256": "72d2ba5db2e8cdb2d3fe21177e33f5ec2b415517a765272c190553e096750e9c",
+  "weight_sha256": "79fea7526722de8fc208c8f7983fe0e3b1f8429e3154b0be06972bf637f1a072",
+  "inputs": {
+    "/mnt/data3/ForkAudit/fork-branched-opd/selfrl-opd/student/model.safetensors": "58858233513d76b8703e72eed6ce16807b523328188e13329257fb9594462945",
+    "/mnt/data3/ForkAudit/fork-branched-opd/selfrl-opd/student/tokenizer.json": "88145e3c3249adc2546ede277e9819d6e405e19072456e4b521cbc724bd60773",
+    "/mnt/data3/ForkAudit/fork-branched-opd/selfrl-opd/train.parquet": "e574f66a0dbdf96acc2c871ccd977731f9cb90ef127c276db5b66f99ff3da9aa"
+  }
+}

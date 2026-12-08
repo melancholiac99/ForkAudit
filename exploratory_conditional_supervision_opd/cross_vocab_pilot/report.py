@@ -21,7 +21,13 @@ def estimate(x):
 def collect():
     gold=read(STORE/'gold_segments.json')
     assert digest(STORE/'gold_segments.json')==read(HERE/'gold_manifest.json')['gold_sha256']
-    data={a:read(STORE/a/'gold_scores.json') for a in LABELS}
+    data={}
+    for a in LABELS:
+        folder=STORE/a
+        receipt=read(folder/'gold_verified.json')
+        assert receipt['gold_sha256']==digest(STORE/'gold_segments.json')
+        assert receipt['scores_sha256']==digest(folder/'gold_scores.json')
+        data[a]=read(folder/'gold_scores.json')
     ids=[r['id'] for r in gold]
     assert all([r['id'] for r in data[a]]==ids for a in LABELS)
     questions={}
@@ -74,6 +80,9 @@ def main():
     for arm in (*LABELS,'Phi'):
         folder=STORE/arm
         result=read(folder/'graded.json');rows=result['rows']
+        outputs=read(folder/'generation.json')
+        assert [r['id'] for r in outputs]==ids[:32]
+        assert all(a['length']==b['length']==len(b['ids']) and 0<a['length']<=2048 for a,b in zip(rows,outputs))
         if grader is None:grader=result['grader_sha256']
         assert result['grader_sha256']==grader and [r['id'] for r in rows]==ids[:32]
         tasks[arm]=dict(correct=sum(r['correct'] for r in rows),missing=sum(not r['answer'] for r in rows),
@@ -120,7 +129,8 @@ def main():
     for key in ('aligned','mismatch','mild','strong','all_aligned','all_mismatch'):
         if key not in stats:continue
         a=stats[key]['lp']
-        lines.append(f"|{key}|{a['F_minus_D']['n']}|{fmt(a['Direct_gain'])}|{fmt(a['Functional_gain'])}|{fmt(a['F_minus_D'])}|")
+        label={'aligned':'长度匹配·一致','mismatch':'长度匹配·错位','mild':'匹配错位·轻','strong':'匹配错位·重','all_aligned':'全部一致','all_mismatch':'全部错位'}[key]
+        lines.append(f"|{label}|{a['F_minus_D']['n']}|{fmt(a['Direct_gain'])}|{fmt(a['Functional_gain'])}|{fmt(a['F_minus_D'])}|")
     lines+=['',f"同题同学生 token 数的匹配共 {dims['aligned']['n']} 对，两层平均字节数分别为 "
             f"{dims['aligned']['bytes']:.2f}、{dims['mismatch']['bytes']:.2f}。错位减一致的 Functional 相对优势为 "
             f"{fmt(intx)} nats/片段。错位层长度归一化的差为 {fmt(z)} nats/学生 token。",'',
@@ -133,6 +143,12 @@ def main():
     lines+=['',f'首步的提示、回复、片段和反馈逐项相同：{same}。训练使用各自的 on-policy 回复。'
             '本轮覆盖一个种子和一对模型。统计区间只反映题目抽样。直接测量的是指定接口下的学习效果，'
             '片段真实边缘概率及其评分误差未知。固定分块、匹配和判定规则见 DECISIONS.md。']
+    if not direct and not fun and intx['ci'][0]<=0<=intx['ci'][1]:
+        lines[4:4]=[f"Functional 相对 Direct 的平均优势在边界一致时为 "
+            f"{stats['aligned']['lp']['F_minus_D']['mean']:+.5f}，错位时为 "
+            f"{stats['mismatch']['lp']['F_minus_D']['mean']:+.5f} nats/片段。"
+            "两层的差中之差接近零，题级区间跨零，本轮未观察到错位越大、Functional 相对优势越大的证据。"
+            "Direct 也未达到预设的明确占优阈值。本轮止于这两个训练组。",'']
     (HERE/'REPORT.md').write_text('\n'.join(lines)+'\n');print(verdict,flush=True)
 
 

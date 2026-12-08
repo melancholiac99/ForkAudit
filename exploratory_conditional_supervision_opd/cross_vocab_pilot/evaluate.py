@@ -1,5 +1,6 @@
 """Paired gold-solution likelihood and short-budget held-out math generation."""
 import argparse
+import fcntl
 import subprocess
 import sys
 
@@ -54,14 +55,21 @@ def main(arm,part):
     path = {'Base':STUDENT,'Phi':TEACHER}.get(arm,STORE/arm)
     gold = STORE/'gold_segments.json'
     assert digest(gold)==json.loads((HERE/'gold_manifest.json').read_text())['gold_sha256']
-    net,tok = student_model(path),tokenizer(TEACHER if arm=='Phi' else STUDENT)
     dest = STORE/arm
     dest.mkdir(exist_ok=True)
-    if arm!='Phi' and part in ('all','gold'):
-        save(dest/'gold_scores.json',gold_scores(net,json.loads(gold.read_text()),tok.eos_token_id))
-    if part in ('all','task'):
-        save(dest/'generation.json',generate(net,tok,math_rows()[:32]))
-        subprocess.run(['/mnt/data/ForkAudit/math-opsd/conda-env/bin/python',HERE/'grade.py',arm],check=True)
+    with (dest/'evaluation.lock').open('w') as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        need_gold = arm!='Phi' and part in ('all','gold') and not (dest/'gold_verified.json').exists()
+        need_task = part in ('all','task') and not (dest/'graded.json').exists()
+        if not (need_gold or need_task):
+            return
+        net,tok = student_model(path),tokenizer(TEACHER if arm=='Phi' else STUDENT)
+        if need_gold:
+            save(dest/'gold_scores.json',gold_scores(net,json.loads(gold.read_text()),tok.eos_token_id))
+            save(dest/'gold_verified.json',dict(gold_sha256=digest(gold),scores_sha256=digest(dest/'gold_scores.json')))
+        if need_task:
+            save(dest/'generation.json',generate(net,tok,math_rows()[:32]))
+            subprocess.run(['/mnt/data/ForkAudit/math-opsd/conda-env/bin/python',HERE/'grade.py',arm],check=True)
 
 
 if __name__ == '__main__':
