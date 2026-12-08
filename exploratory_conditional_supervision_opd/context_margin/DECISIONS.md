@@ -1,0 +1,1 @@
+Use one high-probability pair per state and no state reuse to avoid weighting a prefix by its number of possible matches. Include all teacher signs. Ideal unit corrections measure available information before parameter sharing. Keep the original reversal-selected test separate from this exploratory probe.
