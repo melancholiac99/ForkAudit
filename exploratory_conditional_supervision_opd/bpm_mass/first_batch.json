@@ -1,0 +1,50 @@
+{
+  "first_step": {
+    "arm": "BPM",
+    "step": 1,
+    "loss": 0.08535960467900779,
+    "grad_norm": 0.4868373956500013,
+    "trained_rows": 40139,
+    "strict_rows": 33152,
+    "skipped_responses": 0,
+    "rollout_key": "first",
+    "generated_tokens": 42104,
+    "routing": [
+      739.1998901367188,
+      1715.0,
+      55.0,
+      23.811935424804688,
+      0.0,
+      33152.0
+    ],
+    "seconds": 1088.2978700169988
+  },
+  "matched": {
+    "rows": 40139,
+    "local_logit_relative": 0.2806438370952792,
+    "local_head_relative": 0.2845546248570554,
+    "per_response_param_relative": 0.19391860202884836,
+    "batch_param_relative": 0.16583339643768766,
+    "adamw_relative": 0.3881742356996443,
+    "dense_norm": 0.4868373961885686,
+    "mass_norm": 0.4658814561944696,
+    "paired_stats": {
+      "full_logit2": 113.15704793447055,
+      "delta_logit2": 8.912358099453566,
+      "full_head2": 768125.6261324089,
+      "delta_head2": 62196.157032743045,
+      "full_response2": 28264787.48934276,
+      "delta_response2": 1062881.0590345338
+    }
+  },
+  "base_eval": {
+    "n": 468,
+    "correct": 208,
+    "missing": 18,
+    "length": 450.4230769230769
+  },
+  "replay_matching": 64,
+  "prompt_hash": "741f112f048d0a6be890dc8261edb46fa47d7d9e29a89115a6d03b3f7123bd6f",
+  "rollout_sha256": "ea1a1fddea37b39f26ee694476178692797ab5be052764c22b0c03da9ee928eb",
+  "base_eval_sha256": "c43ea2990c42505e5ac43674d2eb70b8a2a143dd59b24cec86469682b4afc000"
+}
