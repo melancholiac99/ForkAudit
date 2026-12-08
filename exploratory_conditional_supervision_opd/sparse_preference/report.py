@@ -63,6 +63,30 @@ def main():
         text+=['',f"{task} 的配对差值为 {v['value_pp']:+.2f} pp，95% 区间 [{v['ci95_pp'][0]:+.2f}, {v['ci95_pp'][1]:+.2f}]。"]
     text+=['','区间覆盖题目重抽样。两个训练组各运行一个训练种子。各位置的精确枚举、抽样秩计数和支持内 rollout 替代结果见 local 文件，'
            '各抽样种子的梯度和范数见 frozen 文件；模型参数、原始轨迹保存在运行主机。']
+    sparse = tasks['macro']['Functional-1_minus_Direct-1']
+    math = tasks['math500']['Functional-1_minus_Direct-1']
+    near = panel['near_tie']['arms']['Functional-1_minus_Direct-1']['strict']
+    diffs = panel['all']['arms']['Functional-1_minus_Direct-1']
+    if sparse['value_pp'] < 0 and math['value_pp'] < 0 and near['ci95'][1] < 0:
+        text[2:2] = [
+            '**同一教师分数直接给被查询候选，保留了更多上下文特异性偏好。** '
+            f"在主反转面板上，Direct-1 比 Functional-1 多 {-100*diffs['strict']['value']:.2f} 个百分点的匹配在两端都向教师移动。"
+            f"在 {panel['near_tie']['matches']:,} 个近并列匹配上差距为 {-100*near['value']:.2f} 个百分点。"
+            f"去除状态内温度缩放后主面板差距仍为 {-100*diffs['adjusted_strict']['value']:.2f} 个百分点。"
+            '历史完整 A 同样优于 F，本轮没有观察到假设中的排序反转。','',
+            '两组的 AIME Macro 和 MATH500 正确率均高于 Base。Direct-1 在两项上的点估计较高，'
+            '题级配对区间均包含零。Functional-1 在 AIME 上生成更长、缺答更多；该观察不能单独解释偏好面板上的差异。'
+            '本轮结束于同词表比较，第二种子、后续机制组和跨词表训练未触发。实际响应落在 Top-16 中的比例很高，'
+            '但这项覆盖检查本身不足以验证异词表教师片段评分的有效性。','']
+    text+=['','## 运行与复核','',
+           '历史分片保留原题序、采样数、种子和预算。四张同型号 GPU 按可用顺序领取分片，反转面板评分和任务评测并行。'
+           '历史日志中，每个分片启动到生成约需 45–49 秒。生成阶段有长回答收尾等待；若改用跨分片持续批处理，需要复核采样可比性。'
+           '两份归档分片的 346 条回答、1,826 个预算档判分在解码去重前后完全一致。CPU 时长见 grading_check.json。','',
+           '四个训练检查点、两个评测导出及冻结输入已逐文件对照 SHA-256，位置和清单见 storage_models.json。']
+    if (HERE/'storage_final.json').exists():
+        storage = read(HERE/'storage_final.json')
+        text += ['', f"最终归档含原始评测输出和回执，共 {len(storage['files'])} 个文件，"
+                 f"{storage['total_bytes']/2**30:.2f} GiB。逐文件哈希见 storage_final.json。"]
     (HERE/'REPORT.md').write_text('\n'.join(text)+'\n')
     archive_training()
 

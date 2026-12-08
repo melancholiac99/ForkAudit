@@ -26,13 +26,14 @@ def main():
         git('fetch','origin','refs/heads/credit-grok')
         parent=git('rev-parse','FETCH_HEAD')
         git('read-tree',parent,env=env)
-        git('add','--',str(PREFIX),env=env)
+        shared = 'exploratory_selfrl_opd/benchmark.py'
+        git('add','--',str(PREFIX),shared,env=env)
         tree=git('write-tree',env=env)
         if tree==git('rev-parse',parent+'^{tree}'):
             commit=parent
         else:
             files=git('diff','--cached','--name-only',parent,env=env).splitlines()
-            assert files and all(Path(f).is_relative_to(PREFIX) and Path(f).suffix in
+            assert files and all((f == shared or Path(f).is_relative_to(PREFIX)) and Path(f).suffix in
                 {'.md','.py','.json','.npz'} for f in files)
             commit=git('-c','user.name=Codex','-c','user.email=codex@users.noreply.github.com','commit-tree',tree,'-p',parent,'-m','Measure candidate preference transfer with one teacher score per position',env=env)
             git('push','origin',commit+':refs/heads/credit-grok')

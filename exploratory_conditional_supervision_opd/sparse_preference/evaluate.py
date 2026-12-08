@@ -41,11 +41,26 @@ def export(arm):
 
 
 def shard(arm, task, lane):
+    local_runtime = Path(os.environ.get('SPARSE_EVAL_RUNTIME','/mnt/data4/ForkAudit/sparse-preference-v1/runtime'))
+    if (local_runtime/'cache/vllm').is_dir() and (local_runtime/'tmp').is_dir():
+        os.environ.update(VLLM_CACHE_ROOT=str(local_runtime/'cache/vllm'), TMPDIR=str(local_runtime/'tmp'))
     sys.path.insert(0, str(HERE.parents[1]/'exploratory_selfrl_opd'))
     import benchmark
     benchmark.ROOT = ROOT
     benchmark.model_path = lambda _: EXPORT/arm
-    benchmark.shard(arm,task,lane)
+    benchmark.shard(arm,task,lane,compression_level=1)
+
+
+def historical_seconds(log):
+    try:
+        finish = datetime.fromtimestamp(log.stat().st_mtime)
+        match = re.search(r'\b(\d\d:\d\d:\d\d)\b', log.read_text())
+        if match:
+            start = datetime.combine(finish.date(), datetime.strptime(match[1], '%H:%M:%S').time())
+            return (finish - start).seconds
+    except (OSError, ValueError):
+        pass
+    return 0
 
 
 def evaluation_jobs():
@@ -56,10 +71,7 @@ def evaluation_jobs():
                 if hist.verified(ROOT,arm,task,shard_id):
                     continue
                 log = VOL/'functional-only'/f'eval-{task}-{shard_id}.log'
-                finish = datetime.fromtimestamp(log.stat().st_mtime)
-                timestamp = re.search(r'\b(\d\d:\d\d:\d\d)\b',log.read_text()).group(1)
-                start = datetime.combine(finish.date(), datetime.strptime(timestamp,'%H:%M:%S').time())
-                jobs.append(((finish-start).seconds,arm,task,shard_id))
+                jobs.append((historical_seconds(log), arm, task, shard_id))
     return sorted(jobs,reverse=True)
 
 
@@ -126,14 +138,19 @@ def summarize():
     for task,v in samples.items():
         def pp(x):
             return dict(value_pp=100*x[0],ci95_pp=(100*np.quantile(x[1:],[.025,.975])).tolist())
-        metrics[task]['Functional-1_minus_Direct-1'] = pp(v[ARMS[1]]-v[ARMS[0]])
+        sparse_diff = v['Functional-1']-v['Direct-1']
+        dense_diff = v['F']-v['A']
+        metrics[task]['Functional-1_minus_Direct-1'] = pp(sparse_diff)
+        metrics[task]['F_minus_A'] = pp(dense_diff)
+        metrics[task]['sparse_minus_dense_difference'] = pp(sparse_diff-dense_diff)
         for arm in ARMS:
             gain = v[arm]-v['Base']
             metrics[task][arm]['gain'] = pp(gain)
             for ref in ('A','F'):
                 denom = (v[ref]-v['Base'])[0]
                 metrics[task][arm]['retention_vs_'+ref] = dict(reference_gain_pp=100*denom,
-                                                         ratio=gain[0]/denom if denom else None)
+                                                         ratio=gain[0]/denom if denom else None,
+                                                         sparse_minus_reference=pp(v[arm]-v[ref]))
     save(HERE/'task_results.json',metrics)
     save(HERE/'per_question.json',questions)
 

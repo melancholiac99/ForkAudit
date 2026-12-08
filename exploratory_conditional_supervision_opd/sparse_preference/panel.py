@@ -93,7 +93,10 @@ def report(reference_only):
                     target = history['tiers']['0.05']['arms'][arm]['metrics'][k]['value']
                     np.testing.assert_allclose(arms[arm][k][0],target)
         if not reference_only:
-            arms['Functional-1_minus_Direct-1'] = {k:v-arms['Direct-1'][k] for k,v in arms['Functional-1'].items()}
+            for left,right in (('Functional-1','Direct-1'),('F','A'),('Direct-1','A'),('Functional-1','F')):
+                arms[f'{left}_minus_{right}'] = {k:v-arms[right][k] for k,v in arms[left].items()}
+            arms['sparse_minus_dense_difference'] = {k:v-arms['F_minus_A'][k]
+                for k,v in arms['Functional-1_minus_Direct-1'].items()}
         result[tier] = dict(matches=len(pos),dyads=len(dyads),
              arms={a:{k:packed(v) for k,v in metrics.items()} for a,metrics in arms.items()})
     save(HERE/('panel_reference.json' if reference_only else 'panel_results.json'),

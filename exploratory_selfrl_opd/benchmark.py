@@ -33,7 +33,18 @@ def questions(task):
     if task=='math500':return [json.loads(line) for line in MATH.read_text().splitlines()]
     return pq.read_table(next((BENCH/task/'data').glob('*.parquet'))).to_pylist()
 
-def shard(state,task,lane):
+def answers_at_budgets(tokenizer, token_ids, budgets, extract):
+    answers = []
+    previous_end = None
+    for budget in budgets:
+        end = min(budget, len(token_ids))
+        if end != previous_end:
+            answer = extract(tokenizer.decode(token_ids[:end], skip_special_tokens=True))
+            previous_end = end
+        answers.append(answer)
+    return answers
+
+def shard(state,task,lane,*,compression_level=9):
     from vllm import LLM,SamplingParams
     assert state!='50' or task=='aime24'
     if len(os.environ.get('CUDA_VISIBLE_DEVICES','').split(','))!=1:raise ValueError('one TP1 engine per lane')
@@ -55,19 +66,21 @@ def shard(state,task,lane):
             [SamplingParams(n=k,seed=1001+i,temperature=.7,top_p=.95,top_k=-1,max_tokens=cap) for i in indices])
     extract,grade=graders()
     budgets=sorted(set(min(b,cap) for b in (4096,8192,16384,24576,32768,cap)))
-    with gzip.open(tmp,'wt') as f:
+    with gzip.open(tmp,'wt',compresslevel=compression_level) as f:
         for idx,ids,res in zip(indices,prompt_ids,outputs,strict=True):
             assert list(res.prompt_token_ids)==ids and len(res.outputs)==k
             for j,o in enumerate(res.outputs):
                 y=list(o.token_ids);gold=str(qs[idx]['answer'])
-                answers=[extract(tok.decode(y[:b],skip_special_tokens=True)) for b in budgets]
+                answers=answers_at_budgets(tok,y,budgets,extract)
                 row=dict(question=idx,sample=j,seed=1001+idx,prompt_ids=ids,ids=y,text=o.text,
                          length=len(y),finish=o.finish_reason,answer=answers[-1],correct=grade(answers[-1],gold),
                          budget_accuracy={b:grade(a,gold) for b,a in zip(budgets,answers)})
                 f.write(json.dumps(row,ensure_ascii=False)+'\n')
     tmp.replace(dest)
-    done.write_text(json.dumps(dict(sha256=sha(dest),grader_sha256=sha(GRADER),model=str(path),
+    receipt_tmp=done.with_suffix('.partial')
+    receipt_tmp.write_text(json.dumps(dict(sha256=sha(dest),grader_sha256=sha(GRADER),model=str(path),
                                    rows=k*len(indices),weight_files={p.name:sha(p) for p in path.glob('*.safetensors')}),indent=2))
+    receipt_tmp.replace(done)
 
 if __name__=='__main__':
     p=argparse.ArgumentParser()
