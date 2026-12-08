@@ -1,0 +1,54 @@
+{
+  "verified_local_inputs": {
+    "/mnt/data3/ForkAudit/fork-branched-opd/selfrl-opd/train.parquet": "e574f66a0dbdf96acc2c871ccd977731f9cb90ef127c276db5b66f99ff3da9aa",
+    "/mnt/data3/ForkAudit/fork-branched-opd/selfrl-opd/student/model.safetensors": "58858233513d76b8703e72eed6ce16807b523328188e13329257fb9594462945",
+    "/mnt/data4/ForkAudit/cross-vocab-pilot/Phi-3.5-mini-instruct/model-00001-of-00002.safetensors": "c5214cdb995ed3dd716add8d9efbfe016b76bb2f1c4c1e6c1c6a95497d7a8837",
+    "/mnt/data4/ForkAudit/cross-vocab-pilot/Phi-3.5-mini-instruct/model-00002-of-00002.safetensors": "41246eed2b75b66526339c5d32d6f7acdefe0bd24180f97c74303f4656877344"
+  },
+  "original_displacement_receipts": {
+    "design.json": "25beee6e0f5a5190f33199e20d29688c52620dc548aae03f63d76562856e175e",
+    "teacher.json": "dcbf36a1cdfbe82590efa5e7ac35e8ba5d84442e954f5755b73939df4a343dee",
+    "updates.json": "6b46c9a08b202ccd609dfe6ba56e5026d12e01fda615d3dff1e73ff2dd38ba1b"
+  },
+  "parent_commit": "fc5e4c7944f1028aa00910f122159dc78da7ce56",
+  "physical_device": "GPU 2 (CUDA_VISIBLE_DEVICES=2, logical cuda:0)",
+  "python": "3.12.3",
+  "torch": "2.8.0+cu128",
+  "numpy": "2.2.6",
+  "seed": 42,
+  "models": {
+    "/mnt/data3/ForkAudit/fork-branched-opd/selfrl-opd/student/model.safetensors": "58858233513d76b8703e72eed6ce16807b523328188e13329257fb9594462945",
+    "/mnt/data4/ForkAudit/cross-vocab-pilot/Phi-3.5-mini-instruct/model-00001-of-00002.safetensors": "c5214cdb995ed3dd716add8d9efbfe016b76bb2f1c4c1e6c1c6a95497d7a8837",
+    "/mnt/data4/ForkAudit/cross-vocab-pilot/Phi-3.5-mini-instruct/model-00002-of-00002.safetensors": "41246eed2b75b66526339c5d32d6f7acdefe0bd24180f97c74303f4656877344"
+  },
+  "sources": {
+    "/root/ForkAudit/exploratory_teacher_shift_recovery/inputs.json": "d836a7427a24f94acab56e79295c8284236803109f8d22c778dc14f756a21585",
+    "/root/ForkAudit/exploratory_teacher_shift_recovery/independent_rollouts/Self.json": "3f81062754c042c17bd17786e80af0a20743af8cbb0b1b8b591dfc14c976cf40",
+    "/dev/shm/opd-high-probability-reversals/Base.npz": "947c39e8c9added1a9ca90531986d3a0917605d606da84f97bfcf7d847b61927",
+    "/dev/shm/opd-high-probability-reversals/support.npz": "ff32598ec65e575aa8a0534ecb057e39d820b400b62e592ed05e10a3d004c571",
+    "/mnt/data4/ForkAudit/sparse-preference-v1/frozen/base/batch.pt": "84f7ac9cb8c3d52ffa55514cbad300d83061621d0ee21366d2cc94a3f26180a0",
+    "/mnt/data4/ForkAudit/cross-vocab-pilot/compensation-step/design.json": "25beee6e0f5a5190f33199e20d29688c52620dc548aae03f63d76562856e175e",
+    "/mnt/data4/ForkAudit/cross-vocab-pilot/compensation-step/teacher.json": "dcbf36a1cdfbe82590efa5e7ac35e8ba5d84442e954f5755b73939df4a343dee"
+  },
+  "code": {
+    "test_competition.py": "768979cfe5a35b5c9e8a27bc93584128f2e9615c1519768c5dffe267b200ae13",
+    "results.py": "01df21b138bd3fc8386560fa040af71808bbce6712c714919381084ba4265188",
+    "measure.py": "0064362eaf7d7e5027d818bee74ab6c89113f3181c997d624945edfd27f759ac",
+    "phi.py": "318923e5c2e457cd66bf51151510fa46a316f57c89234dce87ee26bb205c896a",
+    "verify_evidence.py": "998f63aa622124913945f7b4f95289f088c3b489a56aad8d58f41d39c0d9e9eb",
+    "report.py": "df48729d5d8d530ab5fd28303c4e8378960306f589256e72135e8ca799d13efa",
+    "panel.py": "edd23084d93fd780907fb345912dd82fd9bb463d58c85c74b93089912dceb879"
+  },
+  "raw": {
+    "design.json": "b17daab13a6c2b2820612256424f7dce76b42d8dd81cf7e812767c063b5a83f7",
+    "phi.json": "dd0c18310f3724daacff900e917f5ef65776cc3b4d8620855f6c9c79313ca45e",
+    "batch0.json": "1810454af1a785b97559b5235d01849119301cbeea916d10bdc4469ad0f4932f",
+    "batch1.json": "c1f15208dce06c662bdc3e4578937af433dd97db99157d66cec4494091945c54",
+    "batch2.json": "a09342e335845998956f0f68a44e8812f3f8879ba6d946e1fd8a13571f037d5b"
+  },
+  "evidence": {
+    "sites.jsonl.gz": "d783b3508f4889846dc06920b2d71637be4c4efddb2cf6466a02739b91ca3ead",
+    "reversals.jsonl.gz": "82721ef60ec6835936a4274d436af047a44c118387ec26d7924e5f20d3f7e6b4",
+    "results.json": "3585ba6f10d5278971a547035883d9fa9be236cfb434e58a39d6ca11efbaf68c"
+  }
+}

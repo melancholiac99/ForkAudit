@@ -1,0 +1,82 @@
+{
+  "counts": {
+    "states": 23808,
+    "eligible_state_pairs": 9483,
+    "unencodable_trajectory": 1
+  },
+  "identities": 884,
+  "cases": 2494,
+  "repeatable": {
+    "mixed": 113,
+    "symbol/number": 28,
+    "word": 740,
+    "math/TeX": 3
+  },
+  "included_questions": 31,
+  "train": [
+    [
+      {
+        "prompt": 0,
+        "per_arm": 13
+      },
+      {
+        "prompt": 1,
+        "per_arm": 8
+      },
+      {
+        "prompt": 2,
+        "per_arm": 7
+      },
+      {
+        "prompt": 3,
+        "per_arm": 5
+      }
+    ],
+    [
+      {
+        "prompt": 4,
+        "per_arm": 9
+      },
+      {
+        "prompt": 5,
+        "per_arm": 5
+      },
+      {
+        "prompt": 6,
+        "per_arm": 4
+      },
+      {
+        "prompt": 7,
+        "per_arm": 14
+      }
+    ],
+    [
+      {
+        "prompt": 8,
+        "per_arm": 11
+      },
+      {
+        "prompt": 9,
+        "per_arm": 12
+      },
+      {
+        "prompt": 10,
+        "per_arm": 11
+      },
+      {
+        "prompt": 11,
+        "per_arm": 13
+      }
+    ]
+  ],
+  "design": "b17daab13a6c2b2820612256424f7dce76b42d8dd81cf7e812767c063b5a83f7",
+  "source": {
+    "/root/ForkAudit/exploratory_teacher_shift_recovery/inputs.json": "d836a7427a24f94acab56e79295c8284236803109f8d22c778dc14f756a21585",
+    "/root/ForkAudit/exploratory_teacher_shift_recovery/independent_rollouts/Self.json": "3f81062754c042c17bd17786e80af0a20743af8cbb0b1b8b591dfc14c976cf40",
+    "/dev/shm/opd-high-probability-reversals/Base.npz": "947c39e8c9added1a9ca90531986d3a0917605d606da84f97bfcf7d847b61927",
+    "/dev/shm/opd-high-probability-reversals/support.npz": "ff32598ec65e575aa8a0534ecb057e39d820b400b62e592ed05e10a3d004c571",
+    "/mnt/data4/ForkAudit/sparse-preference-v1/frozen/base/batch.pt": "84f7ac9cb8c3d52ffa55514cbad300d83061621d0ee21366d2cc94a3f26180a0",
+    "/mnt/data4/ForkAudit/cross-vocab-pilot/compensation-step/design.json": "25beee6e0f5a5190f33199e20d29688c52620dc548aae03f63d76562856e175e",
+    "/mnt/data4/ForkAudit/cross-vocab-pilot/compensation-step/teacher.json": "dcbf36a1cdfbe82590efa5e7ac35e8ba5d84442e954f5755b73939df4a343dee"
+  }
+}
