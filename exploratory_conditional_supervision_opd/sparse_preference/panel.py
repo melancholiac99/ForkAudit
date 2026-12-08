@@ -19,14 +19,19 @@ def forward(arm, model):
     sys.path.insert(0, str(PANEL))
     import forward as historical
     # Use the same saved trajectories, dtype, absolute state order and frozen support.
+    history = json.loads((PANEL/'results.json').read_text())
+    for name, digest in history['sources'].items():
+        assert sha(HERE.parents[1]/name) == digest
     folder = ROOT/'panel'
     folder.mkdir(exist_ok=True)
     support = historical.CACHE/'support.npz'
     with np.load(PANEL/'candidate_scores.npz') as archive, np.load(support) as full:
         for k in ('ids','meta'):
             np.testing.assert_array_equal(full[k][archive['state']], archive[k])
-    if not (folder/'support.npz').exists():
+    try:
         (folder/'support.npz').symlink_to(support)
+    except FileExistsError:
+        assert (folder/'support.npz').resolve() == support.resolve()
     historical.CACHE = folder
     historical.MODELS[arm] = model
     historical.run(arm)
@@ -56,6 +61,11 @@ def report(reference_only):
         for k,v in zip(rows,(s,i,j,q),strict=True):
             rows[k].append(v)
     rows = {k:np.array(v) for k,v in rows.items()}
+    if not reference_only:
+        # Minimal reusable student evidence for exactly the selected endpoint states.
+        keep = np.unique(rows['s'])
+        np.savez_compressed(HERE/'panel_scores.npz',state=state[keep],ids=ids[keep],
+                            **{arm:data[arm]['fp32'][keep] for arm in ARMS})
     scores = shifts(data,rows,'fp32')
     for name in ('Base','Teacher'):
         np.testing.assert_allclose(scores[name][0],[float(r[name.lower()+'_gap']) for r in matches])

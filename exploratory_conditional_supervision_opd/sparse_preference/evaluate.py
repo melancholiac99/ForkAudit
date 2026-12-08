@@ -4,9 +4,13 @@ from concurrent.futures import ThreadPoolExecutor
 import gzip
 import json
 import os
+import queue
+import re
+from datetime import datetime
 from pathlib import Path
 import subprocess
 import sys
+import threading
 
 import numpy as np
 
@@ -44,23 +48,39 @@ def shard(arm, task, lane):
     benchmark.shard(arm,task,lane)
 
 
-def lane(index):
+def evaluation_jobs():
+    jobs = []
     for arm in ARMS:
         for task in hist.TASKS:
-            if hist.verified(ROOT,arm,task,index):
-                continue
-            with (ROOT/f'{arm}-{task}-{index}.log').open('a') as log:
-                proc = subprocess.Popen([hist.EP,__file__,'--shard',arm,task,str(index)],
-                        env=dict(os.environ,CUDA_VISIBLE_DEVICES=str(index),HF_HUB_OFFLINE='1',
-                                 TMPDIR=str(BASE/'tmp'),XDG_CACHE_HOME=str(BASE/'cache')),
-                        stdout=log,stderr=subprocess.STDOUT)
-                while proc.poll() is None:
-                    try:
-                        proc.wait(timeout=30)
-                    except subprocess.TimeoutExpired:
-                        if hist.verified(ROOT,arm,task,index):
-                            proc.terminate()
-                assert hist.verified(ROOT,arm,task,index)
+            for shard_id in range(4):
+                if hist.verified(ROOT,arm,task,shard_id):
+                    continue
+                log = VOL/'functional-only'/f'eval-{task}-{shard_id}.log'
+                finish = datetime.fromtimestamp(log.stat().st_mtime)
+                timestamp = re.search(r'\b(\d\d:\d\d:\d\d)\b',log.read_text()).group(1)
+                start = datetime.combine(finish.date(), datetime.strptime(timestamp,'%H:%M:%S').time())
+                jobs.append(((finish-start).seconds,arm,task,shard_id))
+    return sorted(jobs,reverse=True)
+
+
+def lane(index, jobs):
+    while True:
+        try:
+            _, arm, task, shard_id = jobs.get_nowait()
+        except queue.Empty:
+            return
+        with (ROOT/f'{arm}-{task}-{shard_id}.log').open('a') as log:
+            proc = subprocess.Popen([hist.EP,__file__,'--shard',arm,task,str(shard_id)],
+                    env=dict(os.environ,CUDA_VISIBLE_DEVICES=str(index),HF_HUB_OFFLINE='1',
+                             TMPDIR=str(BASE/'tmp'),XDG_CACHE_HOME=str(BASE/'cache')),
+                    stdout=log,stderr=subprocess.STDOUT)
+            while proc.poll() is None:
+                try:
+                    proc.wait(timeout=15)
+                except subprocess.TimeoutExpired:
+                    if hist.verified(ROOT,arm,task,shard_id):
+                        proc.terminate()
+            assert hist.verified(ROOT,arm,task,shard_id), (arm,task,shard_id,proc.returncode)
 
 
 def summarize():
@@ -72,15 +92,28 @@ def summarize():
         n,k = (500,2) if task=='math500' else (30,12)
         draws = rng.integers(n,size=(10000,n))
         metrics[task],samples[task],questions[task] = {},{},{}
+        prompts = {}
+        grader = None
         for label,(root,state) in settings.items():
             vals = np.full((n,k,3),np.nan)
             for i in range(4):
                 assert hist.verified(root,state,task,i)
-                with gzip.open(root/'evaluation'/state/task/f'{i}.jsonl.gz','rt') as f:
+                path = root/'evaluation'/state/task/f'{i}.jsonl.gz'
+                receipt = json.loads(path.with_suffix('.receipt.json').read_text())
+                if grader is None:
+                    grader = receipt['grader_sha256']
+                assert receipt['grader_sha256'] == grader
+                if label in ARMS:
+                    assert receipt['weight_files'] == json.loads((ROOT/label/'export.json').read_text())
+                with gzip.open(path,'rt') as f:
                     for line in f:
                         row=json.loads(line)
                         q,j=row['question'],row['sample']
                         assert q%4==i and np.isnan(vals[q,j,0])
+                        assert row['seed']==1001+q
+                        if q not in prompts:
+                            prompts[q] = row['prompt_ids']
+                        assert row['prompt_ids'] == prompts[q]
                         vals[q,j] = [row['correct'],row['length'],not row['answer']]
             assert np.isfinite(vals).all()
             avg = vals.mean(1)
@@ -108,21 +141,38 @@ def summarize():
 def main():
     for arm in ARMS:
         export(arm)
-        subprocess.run([sys.executable,HERE/'panel.py','--forward',arm,'--model',EXPORT/arm],check=True)
-    subprocess.run([sys.executable,HERE/'panel.py'],check=True)
+    jobs = queue.Queue()
+    for job in evaluation_jobs():
+        jobs.put(job)
     link = ROOT/'student'
     if not link.exists():
         link.symlink_to(BASE/'student')
+    panel_lock = threading.Lock()
+    scored = set()
+    def panel_then_lane(index):
+        if index < len(ARMS):
+            arm = ARMS[index]
+            subprocess.run([sys.executable,HERE/'panel.py','--forward',arm,'--model',EXPORT/arm],
+                        check=True,env=dict(os.environ,CUDA_VISIBLE_DEVICES=str(index)))
+            with panel_lock:
+                scored.add(arm)
+                last = len(scored) == len(ARMS)
+            if last:
+                subprocess.run([sys.executable,HERE/'panel.py'],check=True)
+        lane(index,jobs)
     with ThreadPoolExecutor(4) as pool:
-        list(pool.map(lane,range(4)))
+        list(pool.map(panel_then_lane,range(4)))
     summarize()
 
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser()
     p.add_argument('--shard',nargs=3)
+    p.add_argument('--export',choices=ARMS)
     args = p.parse_args()
-    if args.shard:
+    if args.export:
+        export(args.export)
+    elif args.shard:
         shard(args.shard[0],args.shard[1],int(args.shard[2]))
     else:
         main()

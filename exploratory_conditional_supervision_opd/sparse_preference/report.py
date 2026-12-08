@@ -64,8 +64,12 @@ def main():
     text+=['','区间覆盖题目重抽样。两个训练组各运行一个训练种子。各位置的精确枚举、抽样秩计数和支持内 rollout 替代结果见 local 文件，'
            '各抽样种子的梯度和范数见 frozen 文件；模型参数、原始轨迹保存在运行主机。']
     (HERE/'REPORT.md').write_text('\n'.join(text)+'\n')
+    archive_training()
+
+
+def archive_training():
     manifest={}
-    for arm in labels[2:]:
+    for arm in ('Direct-1','Functional-1'):
         for name in ('verified.json','argv.json','inputs.json','driver.jsonl','export.json'):
             src=ROOT/arm/name
             dest=HERE/'logs'/arm/name

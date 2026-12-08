@@ -33,7 +33,7 @@ def main():
         else:
             files=git('diff','--cached','--name-only',parent,env=env).splitlines()
             assert files and all(Path(f).is_relative_to(PREFIX) and Path(f).suffix in
-                {'.md','.py','.json'} for f in files)
+                {'.md','.py','.json','.npz'} for f in files)
             commit=git('-c','user.name=Codex','-c','user.email=codex@users.noreply.github.com','commit-tree',tree,'-p',parent,'-m','Measure candidate preference transfer with one teacher score per position',env=env)
             git('push','origin',commit+':refs/heads/credit-grok')
         assert git('ls-remote','origin','refs/heads/credit-grok').split()[0]==commit
