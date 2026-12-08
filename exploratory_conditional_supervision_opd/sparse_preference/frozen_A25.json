@@ -1,0 +1,166 @@
+{
+  "stage": "A25",
+  "paired_rank_sha256": {
+    "42001": "7088a90a61ebb0e4b3bf06906d56ae4a2a84c6f7d70c2842068aa84e5c0a6419",
+    "42002": "258db97d1609d959f8278ca012ac0de830231b53dbbab72ae159e066881ff560",
+    "42003": "f93fbe7f49d70e84d30bbca2362eef2ed5dc1069d5464eb59085d53fa88629df",
+    "42004": "42c5fbcded427f9134fcd9a75074c3defbf0121a85888df9f27ea95d6570d829"
+  },
+  "gradients": [
+    {
+      "label": "A",
+      "norm": 1.8899277387054476,
+      "relative_error": {
+        "A": 0.0
+      },
+      "actual_adamw_norm": 0.03568236927797242
+    },
+    {
+      "label": "F",
+      "norm": 0.8859924217914449,
+      "relative_error": {
+        "A": 0.6065887199893332,
+        "F": 0.0
+      },
+      "actual_adamw_norm": 0.0357530204987749
+    },
+    {
+      "label": "Direct-1_42001",
+      "norm": 1.86789757277934,
+      "relative_error": {
+        "A": 0.1792077296562521,
+        "F": 1.292065307731388
+      },
+      "actual_adamw_norm": 0.035811922318628384
+    },
+    {
+      "label": "Functional-1_42001",
+      "norm": 0.8994611054553814,
+      "relative_error": {
+        "A": 0.627076522910099,
+        "F": 0.21924191549292749
+      },
+      "actual_adamw_norm": 0.03590309716519179
+    },
+    {
+      "label": "Direct-1_42002",
+      "norm": 1.930471190747434,
+      "relative_error": {
+        "A": 0.18517751086043371,
+        "F": 1.372770877844808
+      }
+    },
+    {
+      "label": "Functional-1_42002",
+      "norm": 0.8933443740939466,
+      "relative_error": {
+        "A": 0.6226327585791137,
+        "F": 0.22222060491302975
+      }
+    },
+    {
+      "label": "Direct-1_42003",
+      "norm": 1.9335367609311234,
+      "relative_error": {
+        "A": 0.18528034679850156,
+        "F": 1.3702383212250573
+      }
+    },
+    {
+      "label": "Functional-1_42003",
+      "norm": 0.8853470538954812,
+      "relative_error": {
+        "A": 0.6261510388911639,
+        "F": 0.23740075405232844
+      }
+    },
+    {
+      "label": "Direct-1_42004",
+      "norm": 1.8984694619205194,
+      "relative_error": {
+        "A": 0.1820715815866986,
+        "F": 1.3366867931746482
+      }
+    },
+    {
+      "label": "Functional-1_42004",
+      "norm": 0.898155259694898,
+      "relative_error": {
+        "A": 0.6144373819768142,
+        "F": 0.22226408950220597
+      }
+    }
+  ],
+  "unqueried": {
+    "Direct-1": {
+      "raw_all": {
+        "pairs": 13762560,
+        "mse_before": 8.897901474894937,
+        "mse_after": 8.871059547731393,
+        "mse_reduction": 0.026841927163543135,
+        "toward_target": 0.34141080434250304,
+        "nonzero_targets": 13591424
+      },
+      "raw_near_tie": {
+        "pairs": 429410,
+        "mse_before": 7.834002893017439,
+        "mse_after": 7.807788801947543,
+        "mse_reduction": 0.02621409106989529,
+        "toward_target": 0.2810813884880324,
+        "nonzero_targets": 422013
+      },
+      "adjusted_all": {
+        "pairs": 13762560,
+        "mse_before": 14.50081254874212,
+        "mse_after": 14.40797445251376,
+        "mse_reduction": 0.09283809622836002,
+        "toward_target": 0.5200313716436281,
+        "nonzero_targets": 13756372
+      },
+      "adjusted_near_tie": {
+        "pairs": 429410,
+        "mse_before": 7.834346197240601,
+        "mse_after": 7.808120829854293,
+        "mse_reduction": 0.02622536738630848,
+        "toward_target": 0.33847248016407466,
+        "nonzero_targets": 423222
+      }
+    },
+    "Functional-1": {
+      "raw_all": {
+        "pairs": 13762560,
+        "mse_before": 8.897901474894937,
+        "mse_after": 8.90302664415431,
+        "mse_reduction": -0.005125169259373424,
+        "toward_target": 0.3457605325240387,
+        "nonzero_targets": 13591424
+      },
+      "raw_near_tie": {
+        "pairs": 429410,
+        "mse_before": 7.834002893017439,
+        "mse_after": 7.823765916110432,
+        "mse_reduction": 0.010236976907006489,
+        "toward_target": 0.29279429780599175,
+        "nonzero_targets": 422013
+      },
+      "adjusted_all": {
+        "pairs": 13762560,
+        "mse_before": 14.50081254874212,
+        "mse_after": 14.392050302338466,
+        "mse_reduction": 0.10876224640365287,
+        "toward_target": 0.5171936321582464,
+        "nonzero_targets": 13756372
+      },
+      "adjusted_near_tie": {
+        "pairs": 429410,
+        "mse_before": 7.834346197240601,
+        "mse_after": 7.824083445114311,
+        "mse_reduction": 0.010262752126290554,
+        "toward_target": 0.3428507969812533,
+        "nonzero_targets": 423222
+      }
+    }
+  },
+  "optimizer": "AdamW, empty initial moments",
+  "script_sha256": "8f866c39eefcf9651e0ee6fc6769720c00c506dd23117bf17eefe96f4feccd10"
+}

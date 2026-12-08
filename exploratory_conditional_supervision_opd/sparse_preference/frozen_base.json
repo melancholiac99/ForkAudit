@@ -1,0 +1,166 @@
+{
+  "stage": "base",
+  "paired_rank_sha256": {
+    "42001": "7ce4383c4933dfaa6900faa1be0a575e30401a3d4b58d7da1b3d359403c61f22",
+    "42002": "3f0f69134593716096992286a6c6dd978c85bc4734d621c0748d540c54628af9",
+    "42003": "f7287359f3b4f6d14bf29a08bd9850a8fd6c2bd1a9a25dc87d6e720c2ad37270",
+    "42004": "7fb62a3deba46907fac02b99819fd42cb73a75abe67a4c600fa97316dd351f30"
+  },
+  "gradients": [
+    {
+      "label": "A",
+      "norm": 2.334024185128414,
+      "relative_error": {
+        "A": 0.0
+      },
+      "actual_adamw_norm": 0.0358051408224228
+    },
+    {
+      "label": "F",
+      "norm": 1.3248079791425178,
+      "relative_error": {
+        "A": 0.50262229993571,
+        "F": 0.0
+      },
+      "actual_adamw_norm": 0.03587713834824361
+    },
+    {
+      "label": "Direct-1_42001",
+      "norm": 2.3230508425925667,
+      "relative_error": {
+        "A": 0.15825901399744194,
+        "F": 0.907971149978049
+      },
+      "actual_adamw_norm": 0.03589264746330965
+    },
+    {
+      "label": "Functional-1_42001",
+      "norm": 1.3119038762769737,
+      "relative_error": {
+        "A": 0.5233227261464791,
+        "F": 0.17256944882551103
+      },
+      "actual_adamw_norm": 0.035966956819670555
+    },
+    {
+      "label": "Direct-1_42002",
+      "norm": 2.3687359918564006,
+      "relative_error": {
+        "A": 0.1605490223859167,
+        "F": 0.9407494797022349
+      }
+    },
+    {
+      "label": "Functional-1_42002",
+      "norm": 1.317699867607412,
+      "relative_error": {
+        "A": 0.5149951849161936,
+        "F": 0.16705501150788143
+      }
+    },
+    {
+      "label": "Direct-1_42003",
+      "norm": 2.367537506432711,
+      "relative_error": {
+        "A": 0.15466405053934304,
+        "F": 0.9337524711388447
+      }
+    },
+    {
+      "label": "Functional-1_42003",
+      "norm": 1.3378043484037976,
+      "relative_error": {
+        "A": 0.5139003604863487,
+        "F": 0.16251345782528023
+      }
+    },
+    {
+      "label": "Direct-1_42004",
+      "norm": 2.3254304212481824,
+      "relative_error": {
+        "A": 0.1615608687821414,
+        "F": 0.9154478562175209
+      }
+    },
+    {
+      "label": "Functional-1_42004",
+      "norm": 1.2896729943626877,
+      "relative_error": {
+        "A": 0.5246438760035731,
+        "F": 0.17741911596235563
+      }
+    }
+  ],
+  "unqueried": {
+    "Direct-1": {
+      "raw_all": {
+        "pairs": 13647795,
+        "mse_before": 10.921257788170504,
+        "mse_after": 10.917217740496584,
+        "mse_reduction": 0.004040047673920174,
+        "toward_target": 0.3371562016221232,
+        "nonzero_targets": 13502427
+      },
+      "raw_near_tie": {
+        "pairs": 374130,
+        "mse_before": 9.77878586329511,
+        "mse_after": 9.776010564547024,
+        "mse_reduction": 0.0027752987480852134,
+        "toward_target": 0.2808248743711772,
+        "nonzero_targets": 368347
+      },
+      "adjusted_all": {
+        "pairs": 13647795,
+        "mse_before": 23.714190936038147,
+        "mse_after": 23.7798698129465,
+        "mse_reduction": -0.06567887690835596,
+        "toward_target": 0.5017409494742042,
+        "nonzero_targets": 13643130
+      },
+      "adjusted_near_tie": {
+        "pairs": 374130,
+        "mse_before": 9.779426717293218,
+        "mse_after": 9.776649794276308,
+        "mse_reduction": 0.002776923016911245,
+        "toward_target": 0.3423707252378439,
+        "nonzero_targets": 369465
+      }
+    },
+    "Functional-1": {
+      "raw_all": {
+        "pairs": 13647795,
+        "mse_before": 10.921257788170504,
+        "mse_after": 10.923184847195134,
+        "mse_reduction": -0.0019270590246314517,
+        "toward_target": 0.33370585895409766,
+        "nonzero_targets": 13502427
+      },
+      "raw_near_tie": {
+        "pairs": 374130,
+        "mse_before": 9.77878586329511,
+        "mse_after": 9.78174174636564,
+        "mse_reduction": -0.0029558830705305526,
+        "toward_target": 0.2775426432141432,
+        "nonzero_targets": 368347
+      },
+      "adjusted_all": {
+        "pairs": 13647795,
+        "mse_before": 23.714190936038147,
+        "mse_after": 23.774377368588357,
+        "mse_reduction": -0.06018643255021134,
+        "toward_target": 0.49794453325593174,
+        "nonzero_targets": 13643130
+      },
+      "adjusted_near_tie": {
+        "pairs": 374130,
+        "mse_before": 9.779426717293218,
+        "mse_after": 9.78242387145425,
+        "mse_reduction": -0.002997154161033131,
+        "toward_target": 0.3390605334740774,
+        "nonzero_targets": 369465
+      }
+    }
+  },
+  "optimizer": "AdamW, empty initial moments",
+  "script_sha256": "8f866c39eefcf9651e0ee6fc6769720c00c506dd23117bf17eefe96f4feccd10"
+}
