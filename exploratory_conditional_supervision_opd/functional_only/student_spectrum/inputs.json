@@ -1,0 +1,27 @@
+{
+  "worktree_HEAD": "503dd4ae42ddd7c3c71a273ee3754f05f7102ca5",
+  "frozen_batch": {
+    "input_ids": "80fc0aa3d158348e4af9939b98d088a2439fa5b6b07a10a14ef0d406ec4604a1",
+    "response_mask": "edeb1409fb3c974c61b3f0cc713b513765f1a2ff6e91cb018c3cc66f6fc988f6",
+    "student_top_k_ids": "a8d3a3bb3e3d333fba0fba4b09dd020e630b69e85c1e281f3eddf9db7e1cd198",
+    "student_top_k_log_probs": "0051a64fbaa792e80f3a1bbe712e014fac9f603c4357d744ef615c6f93064268",
+    "teacher_on_student_log_probs": "98de36660b3971f74ec729507934303f318a561df8952f37884ea3369a73d565",
+    "states": 129979,
+    "trajectories": 64
+  },
+  "file_sha256": {
+    "/dev/shm/opd-param-direction/batch.pt": "b81d3edb0266d1885ef033ed53fe6bebef6b9a34e92f8adaf6eb227ff3038191",
+    "/tmp/opd-student-spectrum/coeff.pt": "2befef232ec8541b4bf5cf59486742ee7a539d5369d21a28975aa6d8a6d95f26",
+    "/tmp/opd-student-spectrum/arms.pt": "56949f517b55319eb728c4f8ef777ced7e61c1d1a6c4788c829148f3f47ccf41",
+    "exploratory_conditional_supervision_opd/functional_only/cross_prompt_gradient/results.json": "3287d8cf9541e3bbb27cd06fbd9127de18ee3da3398a026487a760c5c8de3c7d"
+  },
+  "initial_seed": 20261207,
+  "fit_seed_rule": "initial_seed + fit_fold",
+  "dtype": "float32, TF32 matmul permitted, float64 scalar reductions",
+  "student": "/mnt/data3/ForkAudit/fork-branched-opd/selfrl-opd/student",
+  "student_files": {
+    "config.json": "37bd455e9679d2959536270fed49d25cc7c290a64f6e52abb97c71345a9cee41",
+    "generation_config.json": "72cbec1015da9ed03ad025483005cbf6481403abf947adfd54e504d1a66a2126",
+    "model.safetensors": "58858233513d76b8703e72eed6ce16807b523328188e13329257fb9594462945"
+  }
+}

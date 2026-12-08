@@ -1,0 +1,480 @@
+{
+  "folds": [
+    {
+      "test_fold": 0,
+      "dot": 0.29895206888902665,
+      "projected_dot": 0.32718256525370876,
+      "remaining_dot": -0.02823049636468211,
+      "fraction": 1.0944315136188654,
+      "cosine": 0.757627994290819,
+      "residual_cosine": -0.4192475519087947,
+      "axis_projections": {
+        "A": 1.1326267047979213,
+        "F": 0.6130481273531706,
+        "R": 0.5336980094308685,
+        "M": 0.014147320037464743
+      },
+      "norms": {
+        "A": 1.1659301706282572,
+        "F": 0.6761446332702056,
+        "R": 0.5835874509647896,
+        "M": 0.0351618306205425
+      },
+      "residual_norms": {
+        "A": 0.2766765446506796,
+        "F": 0.2852079217849173,
+        "R": 0.23609478531536707,
+        "M": 0.03219017968799287
+      },
+      "cosine_to_heldout_axis": {
+        "A": 0.9714361402858368,
+        "F": 0.9066819393184181,
+        "R": 0.9145124840305534,
+        "M": 0.40234879094149023
+      }
+    },
+    {
+      "test_fold": 1,
+      "dot": 0.31527011410845684,
+      "projected_dot": 0.34015836191178017,
+      "remaining_dot": -0.024888247803323327,
+      "fraction": 1.0789426167897458,
+      "cosine": 0.7781524481947859,
+      "residual_cosine": -0.3843362497233648,
+      "axis_projections": {
+        "A": 1.1511145421973181,
+        "F": 0.6087258601820336,
+        "R": 0.5588038625631234,
+        "M": 0.016396334250512793
+      },
+      "norms": {
+        "A": 1.1849616196681878,
+        "F": 0.6593931868171432,
+        "R": 0.6144317656752851,
+        "M": 0.03820364176502231
+      },
+      "residual_norms": {
+        "A": 0.28119272897518816,
+        "F": 0.2534801806187444,
+        "R": 0.2554694460309928,
+        "M": 0.03450620911163117
+      },
+      "cosine_to_heldout_axis": {
+        "A": 0.9714361402858368,
+        "F": 0.9231606761366792,
+        "R": 0.9094644739745439,
+        "M": 0.4291824939455014
+      }
+    }
+  ],
+  "recombination_relative_differences": {
+    "A": -8.01517742443636e-06,
+    "F": -0.00024405251057479926,
+    "R": 0.0003174318064116388,
+    "F.R": 0.0001948209618773955
+  },
+  "gram_rows": [
+    {
+      "label": "A",
+      "norm2": 5.447577504282506,
+      "dot": {}
+    },
+    {
+      "label": "A0",
+      "norm2": 1.3593931627812368,
+      "dot": {}
+    },
+    {
+      "label": "A1",
+      "norm2": 1.4041340400866549,
+      "dot": {
+        "A0": 1.3421191745967873
+      }
+    },
+    {
+      "label": "F0",
+      "norm2": 0.45717156510010076,
+      "dot": {
+        "A0": 0.7415620389386519,
+        "A1": 0.7264385019229626
+      }
+    },
+    {
+      "label": "F1",
+      "norm2": 0.43479937482086795,
+      "dot": {
+        "A0": 0.7097318460278711,
+        "A1": 0.7348825250224712,
+        "F0": 0.43124118485129465
+      }
+    },
+    {
+      "label": "R0",
+      "norm2": 0.34057431292358065,
+      "dot": {
+        "A0": 0.6353442656684222,
+        "A1": 0.6324116576688897,
+        "F0": 0.29895206888902665,
+        "F1": 0.29225052214195024
+      }
+    },
+    {
+      "label": "R1",
+      "norm2": 0.3775263946708485,
+      "dot": {
+        "A0": 0.6515262828259517,
+        "A1": 0.6878885702695605,
+        "F0": 0.31098193726902845,
+        "F1": 0.31527011410845684,
+        "R0": 0.34482167947182896
+      }
+    },
+    {
+      "label": "M0",
+      "norm2": 0.0012363543325877198,
+      "dot": {
+        "A0": 0.01755814697114933,
+        "A1": 0.016764031265558428
+      }
+    },
+    {
+      "label": "M1",
+      "norm2": 0.0014595182441101574,
+      "dot": {
+        "A0": 0.019116980790378317,
+        "A1": 0.0186068010390378
+      }
+    }
+  ],
+  "split": [
+    {
+      "hash": "37220142f45638f6a1217b57192b40fc49032acf7fc2ee0ae1347b9cb44c4909",
+      "fold": 0,
+      "positions": 2048
+    },
+    {
+      "hash": "1550ebd29606f28e9122e32671b87eaefe01e28fce6c03b18cc2fc9f4cc06077",
+      "fold": 0,
+      "positions": 2048
+    },
+    {
+      "hash": "2685d03f1549e9f01012e6f319ee7bf7da43d7f4b85ad4f33fb0384b02dfc1f0",
+      "fold": 0,
+      "positions": 2048
+    },
+    {
+      "hash": "cda7be0c5ead961f900927ff033def7a65b26b835dbc23c901e3d198caa5f2f8",
+      "fold": 1,
+      "positions": 2048
+    },
+    {
+      "hash": "91181f8558a1d812fe99428283f4416c2d309c220dfad21da957f1a64b28eeac",
+      "fold": 1,
+      "positions": 2048
+    },
+    {
+      "hash": "772bd62e8f1042657db75289e78b005058a00075d64b456bc6034ee05e0699bd",
+      "fold": 0,
+      "positions": 2048
+    },
+    {
+      "hash": "1c2b97435ce09f91952dce2e55cfc9943f549db8f80804de57b78882596d0221",
+      "fold": 0,
+      "positions": 2048
+    },
+    {
+      "hash": "804be904c5e6427f94f7fdfebf2629785f209305222308eacc94e3e105f5c02d",
+      "fold": 1,
+      "positions": 2048
+    },
+    {
+      "hash": "bde9547274cb7054057527b1899bff83e588488c47dd0abc40ab9fe00dc2fa62",
+      "fold": 1,
+      "positions": 2048
+    },
+    {
+      "hash": "2e57c002450374ef47a4152e472520118a90597b69079a2ed81c48549e091f0d",
+      "fold": 0,
+      "positions": 2048
+    },
+    {
+      "hash": "e83836e6e1546677e70be292f837f6ad80e71cc004e776332858a1fb5205b760",
+      "fold": 1,
+      "positions": 2048
+    },
+    {
+      "hash": "3c0ef022de1b5ea05615830d6568c13ddd459d74c8a47f7acef2a88819dac33a",
+      "fold": 0,
+      "positions": 2048
+    },
+    {
+      "hash": "a28b69261feb5b0c22310b5b5879c5aa5b62da9b6840960306e1054ec301e5b4",
+      "fold": 1,
+      "positions": 2048
+    },
+    {
+      "hash": "9723b795960bb70f0df6c6ddf4c9433e772da104cd3e1339bdc28c2dfd201f55",
+      "fold": 1,
+      "positions": 2048
+    },
+    {
+      "hash": "2b4094bd92212c40681b7c6b2cc12275fe517549b4ceb11e03eef7ff5b9cde5a",
+      "fold": 0,
+      "positions": 2048
+    },
+    {
+      "hash": "5f34b7395ecafffeb31568f911475a2e96ee60c9d29916af89f15429ce970c0a",
+      "fold": 0,
+      "positions": 2048
+    },
+    {
+      "hash": "43bc8b63a59508a7979145d6da8133c9b90e96c37a265aa75fc9d32fc6988d29",
+      "fold": 0,
+      "positions": 2048
+    },
+    {
+      "hash": "b6aef96e0fd2edea538a1a0b4f35bd49d1063fab73ce10d99e0c5dc8917f5570",
+      "fold": 1,
+      "positions": 2048
+    },
+    {
+      "hash": "864da29c4a09fd3210825daadac3a5a805f4f919a46fb9ce8803ae4d47bf5454",
+      "fold": 1,
+      "positions": 2048
+    },
+    {
+      "hash": "b1c65305c48f22ef4e8a40b27d8d6c2bc3f8910bafe64aea1abf6927545be05b",
+      "fold": 1,
+      "positions": 2048
+    },
+    {
+      "hash": "cb000019363123e212881c59a444b08f8cc8edf5164ca7adb8006a490d1b959c",
+      "fold": 1,
+      "positions": 2048
+    },
+    {
+      "hash": "14b95d1d74830f72cb6e470f297613afa325be7d2bde86f291b37b5728e1fb91",
+      "fold": 0,
+      "positions": 2048
+    },
+    {
+      "hash": "b7259f8c76b2f4118a2d50f63f390714beb2c47f1dee7f5a703865aedc3d2336",
+      "fold": 1,
+      "positions": 2048
+    },
+    {
+      "hash": "204176615d900ecb1b5f275fb3478bc091b68f297fba46de666a2c7cea586268",
+      "fold": 0,
+      "positions": 2048
+    },
+    {
+      "hash": "805d2479b3494eb920e74370eec02f52e602fb68ed7f14d532c1666ab1d41d8e",
+      "fold": 1,
+      "positions": 2048
+    },
+    {
+      "hash": "4554ea5f86ef5c520164bff906fcab64ed994e1966dcd54899f00fc7a3534294",
+      "fold": 0,
+      "positions": 2048
+    },
+    {
+      "hash": "4dc472885ef9ad1ea09b3e8d9730874a4c5dcb9ae4c0514e1c49ac5e6842542d",
+      "fold": 0,
+      "positions": 2048
+    },
+    {
+      "hash": "32d0c82465c96ef03df4b30cc4829db74016a9ca4bca63b4c0f3e1f4f3ec560d",
+      "fold": 0,
+      "positions": 2048
+    },
+    {
+      "hash": "7e0d31de437d9fc56cc0afc5e1ad721a16dd33b493c751555fb246e78151a463",
+      "fold": 0,
+      "positions": 2048
+    },
+    {
+      "hash": "50e39b49d3ff8f37a309fff85a08a6f921e709008515ea08775f0f2b162b7576",
+      "fold": 0,
+      "positions": 2048
+    },
+    {
+      "hash": "61787af4a8afb0ec1abb8adf82c762c4fb31995b239bd2d6078078a9f8b87c00",
+      "fold": 0,
+      "positions": 2048
+    },
+    {
+      "hash": "3711c5553ab3918fdb035d950ecc762c00e031b05944dc6e89e9676f9208b05f",
+      "fold": 0,
+      "positions": 2048
+    },
+    {
+      "hash": "fda604b777cefb82087917eeade81c946449874001ce0d3ed052ce658c4e1ebf",
+      "fold": 1,
+      "positions": 2048
+    },
+    {
+      "hash": "463c79de84ff5ffa90c4f95ce4296ffb8b0afd3a71e9364b6b3796279f9c10df",
+      "fold": 0,
+      "positions": 2048
+    },
+    {
+      "hash": "5fb8a55b6cb63550b583d27a9edc29a5031d64a70339760136780222cf9d939b",
+      "fold": 0,
+      "positions": 2048
+    },
+    {
+      "hash": "904c9a05c633564aa253378f5048b029eb5b4ceaf755ad2a5b988121484a4674",
+      "fold": 1,
+      "positions": 2048
+    },
+    {
+      "hash": "ea9745f817cea98b252242cd08cb417ce858089b0292edfeff1e476612890659",
+      "fold": 1,
+      "positions": 2048
+    },
+    {
+      "hash": "9ecc3bb69c9f3c32d924dfb92486af192cfed745e2a685cfed86d5fc7c05bbea",
+      "fold": 1,
+      "positions": 2048
+    },
+    {
+      "hash": "694bdeb8502cebde7a619cc3f4a3e1d4150a3ae51a51cdf75bdda0ec077c65ad",
+      "fold": 0,
+      "positions": 2048
+    },
+    {
+      "hash": "c30ba3db2aa057f21dc2a2619305ef552b470d540371d0dcec5bf87bfec4ee77",
+      "fold": 1,
+      "positions": 2048
+    },
+    {
+      "hash": "e41fd92c16e02f3b074e658f01a8386f035475200adb6f137c736d15764935eb",
+      "fold": 1,
+      "positions": 2048
+    },
+    {
+      "hash": "7edb26b8e86022c0d354e59624338de8fa2464bfe61130beeabc22d8c25932ac",
+      "fold": 0,
+      "positions": 2048
+    },
+    {
+      "hash": "91bcba14a2b27ae8e690157def7225095df64321759ef18103e8c11557a850c1",
+      "fold": 1,
+      "positions": 2048
+    },
+    {
+      "hash": "4afa699a48074e8a0cf0bb6b9b813610bc5a6355e5cbc02d547b78cb10db4d3d",
+      "fold": 0,
+      "positions": 2048
+    },
+    {
+      "hash": "093b9a11e08c4987cf465ae4d509e7efb11ca14c868f8e576da45062fc724ade",
+      "fold": 0,
+      "positions": 2048
+    },
+    {
+      "hash": "9a31c9d632b4f8daed73cca0e69f795ae1924ac99302e4a5c7fb2dcf0e14fbd2",
+      "fold": 1,
+      "positions": 2048
+    },
+    {
+      "hash": "c75916729959f07e7a145bf0ccf60c4b60cdee265f18ca614cf61d63da4eec28",
+      "fold": 1,
+      "positions": 2048
+    },
+    {
+      "hash": "e94985daf3d161d56fca5982f0659817ae9ea2d272de172e82a22ccf7da4b379",
+      "fold": 1,
+      "positions": 2048
+    },
+    {
+      "hash": "bc5646adafa2997af03d9f2a3d7c433ed4c3d23e0f9bf0540499435bbbe77668",
+      "fold": 1,
+      "positions": 955
+    },
+    {
+      "hash": "eb23c4f1386b2ca22c71807511e2779978890b5d1d7542d5daab08f5c09fcea8",
+      "fold": 1,
+      "positions": 2048
+    },
+    {
+      "hash": "ace7b0d8a46372a6ee179b5dc1d4bd1a07dbfa79b81c59cfceab3ce00dadaecc",
+      "fold": 1,
+      "positions": 2048
+    },
+    {
+      "hash": "e563b11fbde99119082139b756cab70f3178e6ea0cae118564bff6a95088564a",
+      "fold": 1,
+      "positions": 2048
+    },
+    {
+      "hash": "096ba6c93b2ba40d9d05cfbf573132667f968279e8281812be0f385e5e6bd3dd",
+      "fold": 0,
+      "positions": 2048
+    },
+    {
+      "hash": "3ebfbcd829e49acb4c680ea6443e15dc98ef69aa4a71d01f168f7cf0f6cd3221",
+      "fold": 0,
+      "positions": 2048
+    },
+    {
+      "hash": "fb2878808d2e78ca98400253bea32590e97badacda73f0a0a77a521e4d1e7f0b",
+      "fold": 1,
+      "positions": 2048
+    },
+    {
+      "hash": "cf413f2b76458b3abe27b91f7ec33a6ee10106d29cd7b8db335e08a14d6f2163",
+      "fold": 1,
+      "positions": 2048
+    },
+    {
+      "hash": "4574cee0ec67f71d3599157e9dcf44e968cde2b9a7d60190e180705a2f3fcc19",
+      "fold": 0,
+      "positions": 2048
+    },
+    {
+      "hash": "c3f16f6cef358288a04043e29cb9510366de5244a05d9ec95df3bb52b0e788e0",
+      "fold": 1,
+      "positions": 2048
+    },
+    {
+      "hash": "1300a6005a32be2d086e987320bf0a696266a87d106ac972f627795f88d08eea",
+      "fold": 0,
+      "positions": 2048
+    },
+    {
+      "hash": "2763cc674743adaf4a930f968afaae586c88248a3ab9167faeb7cb4da657cb5d",
+      "fold": 0,
+      "positions": 2048
+    },
+    {
+      "hash": "337a0a2f01d486882a7612e4d51577d6372dea9e9cbcdad5ed5e962fd7be02f8",
+      "fold": 0,
+      "positions": 2048
+    },
+    {
+      "hash": "794426f3a4ba59f82a342ba38e1ba345b6e11adec76f37d2d39fdf9565c97346",
+      "fold": 0,
+      "positions": 2048
+    },
+    {
+      "hash": "9b1a7dd7b4c70ff790407d626575098e0c2299d23d924ceccd42c5fe5892e6d3",
+      "fold": 1,
+      "positions": 2048
+    },
+    {
+      "hash": "b445de8580074a238a8530468530fcfcdef352da07e4e53f99382ea866e85dbb",
+      "fold": 1,
+      "positions": 2048
+    }
+  ],
+  "fingerprints": {
+    "input_ids": "80fc0aa3d158348e4af9939b98d088a2439fa5b6b07a10a14ef0d406ec4604a1",
+    "response_mask": "edeb1409fb3c974c61b3f0cc713b513765f1a2ff6e91cb018c3cc66f6fc988f6",
+    "student_top_k_ids": "a8d3a3bb3e3d333fba0fba4b09dd020e630b69e85c1e281f3eddf9db7e1cd198",
+    "student_top_k_log_probs": "0051a64fbaa792e80f3a1bbe712e014fac9f603c4357d744ef615c6f93064268",
+    "teacher_on_student_log_probs": "98de36660b3971f74ec729507934303f318a561df8952f37884ea3369a73d565",
+    "trajectories": 64,
+    "states": 129979
+  }
+}
