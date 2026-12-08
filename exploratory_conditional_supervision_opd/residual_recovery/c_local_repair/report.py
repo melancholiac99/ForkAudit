@@ -50,6 +50,9 @@ def main():
     lines.extend(["","## Interpretation","",
         "On reversed pairs, other positions alone close some of the teacher gap. Restoring the distorted local vector gives back part of that gain, while the precise local vector adds a measurable benefit. Candidate pairs initially aligned with C at those same states show the opposite response to removing the local vector. A single position can therefore contain both helpful and harmful candidate distinctions. An all-or-none position label hides this structure.",
         "","The isolated precision contrast is much larger than the contextual contrast. Adding nearly an entire response also changes the relative weight of the edited position and the coordinatewise AdamW step. These comparisons establish a contextual marginal effect, not an estimate of the fraction of teacher information transmitted or the cost of dropping many positions jointly."])
+    same=json.loads((HERE/"within_position.json").read_text())
+    lines.extend(["","### Same-vector check (post hoc)","",
+        f'Among {same["eligible_positions"]} positions with both candidate types, exactly {same["opposite_subgroup_means"]} had both signs in the same optimizer counterfactual: removing that one local C vector helped the reversed pairs on average and hurt the aligned pairs on average. This occurred in {same["prompts_with_opposite_means"]} distinct prompts. This within-position check uses the archived paired outcomes; run python within_position.py before python report.py.'])
     checks=results["validation"]
     direct=json.loads((HERE/"direct_check.json").read_text())
     errors=[direct["checks"][arm]["max_absolute_margin_error"] for arm in ("missing","repaired")]

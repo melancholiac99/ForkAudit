@@ -73,6 +73,10 @@ On reversed pairs, other positions alone close some of the teacher gap. Restorin
 
 The isolated precision contrast is much larger than the contextual contrast. Adding nearly an entire response also changes the relative weight of the edited position and the coordinatewise AdamW step. These comparisons establish a contextual marginal effect, not an estimate of the fraction of teacher information transmitted or the cost of dropping many positions jointly.
 
+### Same-vector check (post hoc)
+
+Among 298 positions with both candidate types, exactly 182 had both signs in the same optimizer counterfactual: removing that one local C vector helped the reversed pairs on average and hurt the aligned pairs on average. This occurred in 60 distinct prompts. This within-position check uses the archived paired outcomes; run python within_position.py before python report.py.
+
 ## Numerical checks, artifacts and limits
 
 The 665 original reversed-pair identifiers agree exactly. Maximum deviations from the original C margin-change archive were 3.5e-05 for same-response C and 2.48e-05 for isolated C. A separate one-pass backward with the target advantage literally zeroed or overwritten by A reproduced the counterfactual margins on prompt 0, position 227, to 5.72e-06 log odds.
