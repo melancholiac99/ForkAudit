@@ -1,0 +1,25 @@
+{
+  "prompt": 0,
+  "position": 227,
+  "checks": {
+    "missing": {
+      "max_absolute_margin_error": 5.7220458984375e-06,
+      "primary_replay": [
+        0.32402753829956055,
+        1.0758662223815918,
+        -0.20286273956298828,
+        0.5489754676818848
+      ]
+    },
+    "repaired": {
+      "max_absolute_margin_error": 2.86102294921875e-06,
+      "primary_replay": [
+        0.33139705657958984,
+        1.0759592056274414,
+        -0.19112253189086914,
+        0.5534394979476929
+      ]
+    }
+  },
+  "explanation": "Direct edited-advantage backward vs additive gradient construction; identical optimizer."
+}
