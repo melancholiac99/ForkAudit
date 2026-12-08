@@ -29,3 +29,7 @@ Recent commits use imperative, descriptive subjects such as “Validate square-b
 ## Research Integrity & Configuration
 
 Read `CLAUDE.md`, applicable rulings, `FEATURES_FROZEN.md`, and experiment preregistrations before changing research behavior. Record unspecified research decisions and rationale in `DECISIONS.md`. Preserve frozen definitions and verdict rules; report exploratory additions separately. Record seeds, generating scripts, commit hashes, and input checksums. Keep model weights and excluded raw replay files out of Git.
+
+## Experiment Delivery
+
+After each completed experiment, publish the verified report, reproducible code, configuration, and eligible supporting results to GitHub on `credit-grok`. Check the remote commit and give the researcher a fixed commit or report link as part of delivery.

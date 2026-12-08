@@ -1,0 +1,104 @@
+{
+  "probe_sha256": "727d39ec99567a28fd58d2b75184de970beccdad657b3786ef68f3db9d3ff83a",
+  "torch": "2.8.0+cu128",
+  "transformers": "4.57.3",
+  "device": "NVIDIA A800-SXM4-40GB",
+  "checkpoints": {
+    "Base": {
+      "source": "/mnt/data3/ForkAudit/fork-branched-opd/selfrl-opd/student",
+      "weights": {
+        "model.safetensors": "58858233513d76b8703e72eed6ce16807b523328188e13329257fb9594462945"
+      },
+      "historical_digest_match": null,
+      "scores_sha256": "90774557cf9e2db09245ebb8a792229855831c126c0d461dd09cba627ffe1337"
+    },
+    "Teacher": {
+      "source": "/mnt/data3/ForkAudit/fork-branched-opd/selfrl-opd/teacher",
+      "weights": {
+        "model.safetensors": "1bedcdf243c4e2e633fa04c05617809cf6a1bbc1a07221609035f6347efecffb"
+      },
+      "historical_digest_match": null,
+      "scores_sha256": "c8d7f13f3eeb7619a81381a8eee24a6f1d0ef2d7ecfdc5f96a9bd6c129eb3f1b"
+    },
+    "A": {
+      "source": "/dev/shm/opd-residual-recovery/A",
+      "weights": {
+        "model.safetensors": "c03a985b680d2ad710aa9549a3103067f470ef9cdf0808b5b57b8b7267a93825"
+      },
+      "historical_digest_match": null,
+      "scores_sha256": "35dfffe7e4fa45a79084305d64012eb2bbe1ca00f6755b8fea854857f0a27beb"
+    },
+    "C": {
+      "source": "/dev/shm/opd-residual-recovery/C",
+      "weights": {
+        "model.safetensors": "0f69b48e6e8fdbfafb1b964799aa9aebfb7da8b3ba489b973c80c74cb8a0ecf6"
+      },
+      "historical_digest_match": {
+        "model.safetensors": true
+      },
+      "scores_sha256": "ff1d7920cfe6e21f026c3460e58b262bfb2c586eab2ea258be9b1db333664dbb"
+    },
+    "G": {
+      "source": "/mnt/data3/ForkAudit/fork-branched-opd/conditional-mechanism/G/formal/export50",
+      "weights": {
+        "model.safetensors": "52f1011ef973c514ff6c30b7d3dae858948356a25372a0fee7ab25a462d18e06"
+      },
+      "historical_digest_match": {
+        "model.safetensors": true
+      },
+      "scores_sha256": "8dfe105eb8746eeef7626947b6ebd9324038c89c14458bd8aa094cffb6ae3a5a"
+    },
+    "F": {
+      "source": "/mnt/data3/ForkAudit/functional-only-export50",
+      "weights": {
+        "model.safetensors": "21b0fec6c1c58d5dbc6f6128737263fa86e2483514e584575722e06b504017d4"
+      },
+      "historical_digest_match": {
+        "model.safetensors": true
+      },
+      "scores_sha256": "25c462fa07df8b11083bc88cc0432f5b5a3456b34bbb5a227804c49c1d45afbc"
+    },
+    "R": {
+      "source": "/mnt/data3/ForkAudit/fork-branched-opd/a-minus-beta/export50",
+      "weights": {
+        "model-00001-of-00002.safetensors": "84204f4fe89cb66138b262e3bde6ce27c94313270d02ce5abc692690b36f495c",
+        "model-00002-of-00002.safetensors": "cd72869bc664a14b43a6c89e671663f42cd1e8be79d182a293cb777bf394f081"
+      },
+      "historical_digest_match": {
+        "model-00001-of-00002.safetensors": true,
+        "model-00002-of-00002.safetensors": true
+      },
+      "scores_sha256": "70a249824a5e323b69894e286f9ac9cdf38771b9bf9f532fca673d5928215dd9"
+    },
+    "M": {
+      "source": "/mnt/data3/ForkAudit/fork-branched-opd/mu-only/export50",
+      "weights": {
+        "model-00001-of-00004.safetensors": "44782c46a3ea61242ab12a624b1a63bf9e86c3287089650427d02d9b8d15e82f",
+        "model-00002-of-00004.safetensors": "b4beac778566eb12f332f9c100bee317408657f99570ebde14c8c241003eb3b9",
+        "model-00003-of-00004.safetensors": "e7404bc0cccba3bb31b15a0be83b4dd89339580cb65b51682a1ddf0c6f47f12d",
+        "model-00004-of-00004.safetensors": "5f9b2727bd2ea027d36244028b58b432ea9ff53028dfca696864637bd1e0feca"
+      },
+      "historical_digest_match": {
+        "model-00001-of-00004.safetensors": true,
+        "model-00002-of-00004.safetensors": true,
+        "model-00003-of-00004.safetensors": true,
+        "model-00004-of-00004.safetensors": true
+      },
+      "scores_sha256": "e5f605e3747c66ba836e209dddcf7527ae87a6edd383a9691aa0143af014970d"
+    }
+  },
+  "historical_BF16_absolute_difference": {
+    "agree_A_margin_change": 0.0,
+    "agree_A_entropy_change": 0.0,
+    "agree_F_margin_change": 0.0,
+    "agree_F_entropy_change": 0.0,
+    "agree_R_margin_change": 0.0,
+    "agree_R_entropy_change": 0.0,
+    "conflict_A_margin_change": 0.0,
+    "conflict_A_entropy_change": 0.0,
+    "conflict_F_margin_change": 0.0,
+    "conflict_F_entropy_change": 0.0,
+    "conflict_R_margin_change": 0.0,
+    "conflict_R_entropy_change": 0.0
+  }
+}
