@@ -1,0 +1,41 @@
+{
+  "failure": "OmegaConf ListConfig in optimizer group receipt",
+  "resume_stage": "formal from Base after verified smoke; previous formal run had zero completed driver steps",
+  "shard_validation": "step 1 compressed field headers, manifest offsets and exact EOF on four ranks; full content hash validation scheduled in checkpoint probe",
+  "shards": [
+    {
+      "rank": 0,
+      "bytes": 2853663834,
+      "entries": 225
+    },
+    {
+      "rank": 1,
+      "bytes": 2814992123,
+      "entries": 58
+    },
+    {
+      "rank": 2,
+      "bytes": 3641358778,
+      "entries": 58
+    },
+    {
+      "rank": 3,
+      "bytes": 3616257565,
+      "entries": 85
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "tokens": 129979,
+      "grad": 2.334153652191162,
+      "move": 0.035805369292143355
+    },
+    {
+      "step": 2,
+      "tokens": 130929,
+      "grad": 2.1253180503845215,
+      "move": 0.03222913103638946
+    }
+  ]
+}

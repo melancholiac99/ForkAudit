@@ -3,6 +3,7 @@ import json
 import os
 from pathlib import Path
 import numpy as np
+from omegaconf import OmegaConf
 from safetensors import safe_open
 import torch
 import torch.distributed as dist
@@ -177,6 +178,6 @@ def optimizer_step(actor):
                 float(sums[3] / norms[:, 0].sum()) ** 0.5 - 1
             ),
         )
-        receipt["group_options"] = {k: v for k, v in group.items() if k != "params"}
+        receipt["group_options"] = {k: OmegaConf.to_container(v, resolve=True) if OmegaConf.is_config(v) else v for k, v in group.items() if k != "params"}
         assert receipt["adaptive_relative_norm_error"] < 1e-6
         (path / f"{rank}.json").write_text(json.dumps(receipt) + "\n")
