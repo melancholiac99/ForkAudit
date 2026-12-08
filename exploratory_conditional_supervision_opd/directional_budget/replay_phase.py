@@ -1,6 +1,9 @@
 """Finite FP32 global-step replay. Keep large temporary directions only in VRAM."""
 import argparse
 import hashlib
+import os
+import subprocess
+from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
 import sys
@@ -22,6 +25,7 @@ def questions(stage):
         expected=json.loads((EXP/'mechanism/aggregation/results.json').read_text())[stage]['batch']
         for k in ('input_ids','student_top_k_ids','response_mask','student_top_k_log_probs','teacher_on_student_log_probs'):
             assert hashlib.sha256(b[k].contiguous().numpy().tobytes()).hexdigest()==expected[k]
+        coeffs=json.loads(Path("/mnt/data4/ForkAudit/directional-budget/coefficients.json").read_text())
         rows=[]
         for i,valid in enumerate(b['response_mask'].bool()):
             assert valid.all() and len(valid)==2048
@@ -30,7 +34,7 @@ def questions(stage):
             a=slp.softmax(-1)*(tlp-slp)
             rows.append(dict(q=i,prompt=hash_prompt(seq[:-2048].tolist()),tok=seq,
                 pred=torch.arange(len(seq)-2049,len(seq)-1),ids=b['student_top_k_ids'][i,valid].long(),
-                a=a,lp=slp,lq=tlp,coeff=1/(64*2048)))
+                a=a,lp=slp,lq=tlp,coeff=coeffs[hashlib.sha256(b["input_ids"][i].numpy().tobytes()).hexdigest()]))
     hashes=[x['prompt'] for x in rows];assert len(set(hashes))==64
     for x in rows:
         x['fold']=int(x['prompt']>sorted(hashes)[31])
@@ -62,9 +66,12 @@ def gradients(stage,rows,model):
             parts=shards(label)
             dest[label]={name:block(parts,name,p).to(storage) for name,p in model.named_parameters()}
         else:
-            for x in rows:
-                if f==x['fold']:engine.accumulate(model,dict(x,c=x[label[0].lower()]))
-            raw=engine.collect(model);dest[label]={k:raw.pop(k).to(storage) for k in list(raw)}
+            from native_a25 import shard
+            parts={}
+            for rank in range(4):
+                for name,entry in torch.load(shard(label,rank),mmap=True,map_location='cpu').items():
+                    parts.setdefault(name,[]).append(entry)
+            dest[label]={name:block(parts,name,p).to(storage) for name,p in model.named_parameters()}
     g=base_gram() if stage=='base' else np.zeros((6,6))
     for i,a in enumerate(labels):
         if a not in dest:continue
@@ -109,7 +116,24 @@ def panel(model,par,packets,state):
     assert np.isfinite(out).all()
     return out
 
-def main(stage):
+def folded_directions(fold, model):
+    from native_a25 import shard
+    dest = {}
+    for label in (f'A{fold}', f'F{fold}'):
+        parts = {}
+        for rank in range(4):
+            for name, entry in torch.load(shard(label,rank), mmap=True, map_location='cpu').items():
+                parts.setdefault(name, []).append(entry)
+        dest[label] = {name:block(parts,name,p) for name,p in model.named_parameters()}
+    return dest
+
+def run_fold(args):
+    fold, multipliers = args
+    visible = os.environ.get('CUDA_VISIBLE_DEVICES','0,1,2,3').split(',')
+    env = dict(os.environ, CUDA_VISIBLE_DEVICES=visible[fold])
+    subprocess.run([sys.executable,__file__,'A25',str(fold),*map(str,multipliers)],env=env,check=True)
+
+def main(stage, fold=None, extras=()):
     begin=time.monotonic()
     folder=HERE/stage;folder.mkdir(exist_ok=True)
     rows=questions(stage);model=model_at(stage);weights=dict(model.named_parameters())
@@ -117,8 +141,25 @@ def main(stage):
     hashes={x['prompt'] for x in rows}
     from forward import trajectories
     assert all(hash_prompt(p) not in hashes for _,_,_,p,_,_ in trajectories())
-    dest,g=gradients(stage,rows,model)
-    (folder/'geometry.json').write_text(json.dumps(geometry(g),indent=2)+'\n')
+    if fold is None:
+        dest,g=gradients(stage,rows,model)
+        (folder/'geometry.json').write_text(json.dumps(geometry(g),indent=2)+'\n')
+        if stage=='A25':
+            del dest,weights,model
+            torch.cuda.empty_cache()
+            with ThreadPoolExecutor(2) as pool:
+                list(pool.map(run_fold, [(0,()), (1,())]))
+                from budget_results import analyze
+                tests=analyze(stage)['tests']
+                extra=[l for l in (1.25,2.) if tests[str(l)]['pass']]
+                if extra:
+                    list(pool.map(run_fold, [(0,extra),(1,extra)]))
+            (folder/'timing.json').write_text(json.dumps(dict(seconds=time.monotonic()-begin,
+                fold_peaks_bytes=[json.loads((folder/f'worker{f}.json').read_text()) for f in (0,1)]))+'\n')
+            return
+    else:
+        g=np.array(json.loads((folder/'geometry.json').read_text())['gram'])
+        dest=folded_directions(fold,model)
     with torch.no_grad():
         old=[lp(model,weights,x).cpu() for x in rows]
         old_z=panel(model,weights,packets,state)
@@ -126,7 +167,10 @@ def main(stage):
         if stage=='base':
             diff=old_z-ref
             assert np.abs(diff-diff.mean(1,keepdims=True)).max()<.01
-        np.savez_compressed(folder/'baseline.npz',state=state,z=old_z)
+        if fold in (None,0):
+            tmp=folder/'baseline.partial.npz'
+            np.savez_compressed(tmp,state=state,z=old_z)
+            tmp.replace(folder/'baseline.npz')
         def one(f,l,s):
             name=trial(f,l,s);path=folder/(name+'.npz')
             if path.exists():return
@@ -143,6 +187,16 @@ def main(stage):
             tmp=folder/(name+'.partial.npz')
             np.savez_compressed(tmp,questions=oq,objective=ov,z=z,**actual)
             tmp.replace(path);print(stage,name,np.sum(ov,axis=0),flush=True)
+        if fold is not None:
+            if extras:
+                for l in extras:
+                    for s in (.5,2.):one(fold,l,s)
+            else:
+                for l in LAMBDAS:one(fold,l,1.)
+                for s in (.5,2.):
+                    for l in (1.,1.5):one(fold,l,s)
+            (folder/f'worker{fold}.json').write_text(json.dumps(torch.cuda.max_memory_allocated())+'\n')
+            return
         for f in (0,1):
             for l in LAMBDAS:one(f,l,1.)
             for s in (.5,2.):
@@ -155,4 +209,4 @@ def main(stage):
                     for s in (.5,2.):one(f,l,s)
     (folder/'timing.json').write_text(json.dumps(dict(seconds=time.monotonic()-begin,peak_cuda=[torch.cuda.max_memory_allocated(i) for i in range(4)]))+'\n')
 
-if __name__=='__main__':main(sys.argv[1])
+if __name__=='__main__':main(sys.argv[1],int(sys.argv[2]) if len(sys.argv)>2 else None,tuple(map(float,sys.argv[3:])))

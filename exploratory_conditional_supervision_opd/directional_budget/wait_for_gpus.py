@@ -24,7 +24,7 @@ def alert(msg):
     finally:c.close()
 def main():
     ROOT.mkdir(parents=True,exist_ok=True)
-    status('waiting for existing A graft training, probes and long evaluation')
+    status('waiting for four idle GPUs' if (PRIOR/'status').exists() and (PRIOR/'status').read_text().startswith('complete:') else 'waiting for existing A graft training, probes and long evaluation')
     while True:
         finished=(PRIOR/'status').exists() and (PRIOR/'status').read_text().startswith('complete:')
         if finished:
@@ -35,6 +35,8 @@ def main():
     for stage in ('base','A25'):
         if not (HERE/stage/'timing.json').exists():
             status('finite replay '+stage)
+            if stage=='A25' and not (ROOT/'native-complete.json').exists():
+                subprocess.run([sys.executable,HERE/'native_a25.py'],env=env,check=True)
             subprocess.run([sys.executable,HERE/'replay_phase.py',stage],env=env,check=True)
     subprocess.run([sys.executable,HERE/'budget_results.py'],env=env,check=True)
     status('complete: finite phase 1')
