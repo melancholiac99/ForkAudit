@@ -1,13 +1,15 @@
 """Prepare an isolated historical backend; execute only with --execute."""
 import argparse
 import json
+import os
+import subprocess
 import hashlib
 from pathlib import Path
 import shutil
 import sys
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0,str(HERE.parents[1]/'sparse_preference'))
+sys.path.append(str(HERE.parents[1]/'sparse_preference'))
 import runtime_common as rt
 
 
@@ -54,7 +56,16 @@ if __name__=='__main__':
         if args.stage=='formal':
             smoke=json.loads((args.root/f'cm-{args.arm}-smoke/verified.json').read_text())
             assert smoke==dict(arm=args.arm,steps=1)
-        rt.execute(run,vendor,cmd)
+        scratch = run/'tmp'
+        scratch.mkdir(exist_ok=True)
+        cache = run/'cache'
+        cache.mkdir(exist_ok=True)
+        env = dict(os.environ, PYTHONPATH=str(vendor)+os.pathsep+str(Path(cmd[1]).parent),
+                   VERL_FILE_LOGGER_PATH=str(run/'driver.jsonl'), HF_HUB_OFFLINE='1',
+                   TMPDIR=str(scratch), XDG_CACHE_HOME=str(cache), MPLCONFIGDIR=str(cache/'mpl'),
+                   HF_HOME=str(cache/'hf'), WANDB_MODE='disabled', OPD_MIN_FREE_GB='0.25')
+        with (run/'launch.log').open('a') as log:
+            subprocess.run(cmd,cwd=Path(cmd[1]).parents[2],env=env,stdout=log,stderr=subprocess.STDOUT,check=True)
         rows=[json.loads(s) for s in (run/'driver.jsonl').read_text().splitlines()]
         steps=1 if args.stage=='smoke' else 50
         assert [r['step'] for r in rows]==list(range(1,steps+1))
