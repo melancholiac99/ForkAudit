@@ -1,10 +1,10 @@
-# 跨词表 OPD pilot
+# 共同文本片段上的跨词表 OPD
 
-在 ForkAudit 历史运行主机使用 .runtime/venvs/verl-agent-20bd331b/bin/python。文件位置与运行环境沿用 sparse_preference。模型、逐片段原始数据和作答文本写入 /mnt/data4/ForkAudit/cross-vocab-pilot，可用 CROSS_VOCAB_STORE 改写。默认单进程按层跨四卡，每卡设置分配上限。
+在 ForkAudit 历史主机使用 .runtime/venvs/verl-agent-20bd331b/bin/python。模型、逐片段训练记录、完整作答与哈希对应的评测输入写入 /mnt/data4/ForkAudit/cross-vocab-pilot，可用 CROSS_VOCAB_STORE 改写。
 
-1. 运行 assets.py 获取固定版本的 Phi 教师并验证 SHA-256，再运行 gold.py 冻结评测题目与错位位置。
-2. 在本目录运行 python -m unittest -v test_pilot。运行 python evaluate.py Base。
-3. 对 Direct-1、Functional-1 各运行一次 python train.py 组名，再运行 python evaluate.py 组名。
-4. 运行 python report.py 核对两组的 512 次查询、留出题目、权重哈希、判分器和停止规则，生成 REPORT.md、results.json 与逐题结果。
+1. 用 assets.py 下载、逐文件校验 Phi-3.5-mini-instruct。运行 gold.py 固定题目、片段和长度匹配。运行 python -m unittest -v test_pilot 核对片段、移位评分及 AdamW。
+2. 当前主机用 python run.py。调度器在已有 context-margin 实验结束使用某张卡且该卡持续空闲时运行，只用这一张卡。其他主机可自行设置 CUDA_VISIBLE_DEVICES 为一个空闲设备，依次运行 python train.py Direct-1 和 python train.py Functional-1。
+3. 对 Base、Direct-1、Functional-1、Phi 运行 python evaluate.py 模型名。分词及监督公式见 DECISIONS.md；教师用自己的模板与结束符。判分复用历史 conda 环境和同一答案提取函数。
+4. python report.py 验证训练预算与检查点，生成题级配对报告、每题结果和文件哈希。每次独立复现实验应同时使用独立的代码副本和结果目录。
 
-历史答案提取和判分使用 /mnt/data/ForkAudit/math-opsd/conda-env/bin/python。模型权重与完整生成记录保存在数据盘。重新运行同名实验时使用独立结果目录。
+学生使用 BF16，AdamW 保留完整 FP32 主权重及两个矩。教师冻结并按层放到 GPU，只有指定共同片段的条件 log 概率总和送入学生的反馈接口。
