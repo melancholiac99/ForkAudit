@@ -1,0 +1,24 @@
+{
+  "model": "/mnt/data3/ForkAudit/fork-branched-opd/selfrl-opd/student/model.safetensors",
+  "model_sha256": "58858233513d76b8703e72eed6ce16807b523328188e13329257fb9594462945",
+  "device": "NVIDIA A800-SXM4-40GB",
+  "packages": {
+    "torch": "2.8.0",
+    "transformers": "4.57.3",
+    "numpy": "2.2.6"
+  },
+  "formal_C_first_feedback": {
+    "states": 129979,
+    "base_kl": 0.3522093578003065,
+    "fit_kl": 0.12727208500427126,
+    "recovery": 0.6386464976423734,
+    "relative_weighted_rmse": 1.2816204115586907,
+    "feedback_rms_ratio": 1.6686247853924556,
+    "mean_abs_logratio_error": 7.383257532844802,
+    "above_moment_tolerance": 4,
+    "max_residual": 4.312161738795339e-12,
+    "step": 1,
+    "seconds": 13.598599635999562
+  },
+  "source_commit": "55a6d371a63a8212f0ea4b2c4bc6f092ae159286"
+}
