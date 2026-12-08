@@ -1,0 +1,35 @@
+{
+  "Base": {
+    "source": "/mnt/data3/ForkAudit/fork-branched-opd/selfrl-opd/student",
+    "weights": {
+      "model.safetensors": "58858233513d76b8703e72eed6ce16807b523328188e13329257fb9594462945"
+    }
+  },
+  "Teacher": {
+    "source": "/mnt/data3/ForkAudit/fork-branched-opd/selfrl-opd/teacher",
+    "weights": {
+      "model.safetensors": "1bedcdf243c4e2e633fa04c05617809cf6a1bbc1a07221609035f6347efecffb"
+    }
+  },
+  "A": {
+    "source": "/dev/shm/opd-residual-recovery/A",
+    "weights": {
+      "model.safetensors": "c03a985b680d2ad710aa9549a3103067f470ef9cdf0808b5b57b8b7267a93825"
+    }
+  },
+  "F": {
+    "source": "/mnt/data3/ForkAudit/functional-only-export50",
+    "weights": {
+      "model.safetensors": "21b0fec6c1c58d5dbc6f6128737263fa86e2483514e584575722e06b504017d4"
+    }
+  },
+  "M": {
+    "source": "/mnt/data3/ForkAudit/fork-branched-opd/mu-only/export50",
+    "weights": {
+      "model-00001-of-00004.safetensors": "44782c46a3ea61242ab12a624b1a63bf9e86c3287089650427d02d9b8d15e82f",
+      "model-00002-of-00004.safetensors": "b4beac778566eb12f332f9c100bee317408657f99570ebde14c8c241003eb3b9",
+      "model-00003-of-00004.safetensors": "e7404bc0cccba3bb31b15a0be83b4dd89339580cb65b51682a1ddf0c6f47f12d",
+      "model-00004-of-00004.safetensors": "5f9b2727bd2ea027d36244028b58b432ea9ff53028dfca696864637bd1e0feca"
+    }
+  }
+}
