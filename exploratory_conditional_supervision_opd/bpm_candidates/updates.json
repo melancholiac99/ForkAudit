@@ -1,0 +1,95 @@
+{
+  "parameters": 3821079552,
+  "batches": [
+    {
+      "questions": [
+        "test/intermediate_algebra/591.json",
+        "test/precalculus/807.json"
+      ],
+      "sites": 8,
+      "clip_scales": [
+        0.43251243952809304,
+        0.43251242954198876
+      ],
+      "gradient": {
+        "dense_norm": 2.3120712286995557,
+        "merged_norm": 2.312071282082055,
+        "relative_removed": 1.3908961213031475e-07,
+        "cosine": 0.9999999999999907
+      },
+      "adam_no_decay": {
+        "dense_norm": 0.05916953037555972,
+        "merged_norm": 0.05916953044278242,
+        "relative_removed": 3.548155910588147e-05,
+        "cosine": 0.9999999993705294
+      },
+      "adamw": {
+        "dense_norm": 0.0591695357876209,
+        "merged_norm": 0.05916953585464781,
+        "relative_removed": 3.548155586048895e-05,
+        "cosine": 0.9999999993705295
+      },
+      "max_probability_replay_error": 1.8978162126537246e-06
+    },
+    {
+      "questions": [
+        "test/geometry/473.json",
+        "test/prealgebra/1044.json"
+      ],
+      "sites": 8,
+      "clip_scales": [
+        1.0,
+        1.0
+      ],
+      "gradient": {
+        "dense_norm": 0.053605554677674576,
+        "merged_norm": 0.05360555486878401,
+        "relative_removed": 4.134424626231565e-08,
+        "cosine": 0.9999999999999992
+      },
+      "adam_no_decay": {
+        "dense_norm": 0.05315316341035708,
+        "merged_norm": 0.05315316345675685,
+        "relative_removed": 4.7396872583859e-07,
+        "cosine": 0.9999999999998876
+      },
+      "adamw": {
+        "dense_norm": 0.05315316888854398,
+        "merged_norm": 0.05315316893494206,
+        "relative_removed": 4.7396867698939967e-07,
+        "cosine": 0.9999999999998876
+      },
+      "max_probability_replay_error": 1.849414088428425e-06
+    },
+    {
+      "questions": [
+        "test/prealgebra/954.json",
+        "test/counting_and_probability/25149.json"
+      ],
+      "sites": 8,
+      "clip_scales": [
+        0.17808078028702437,
+        0.1780807756564873
+      ],
+      "gradient": {
+        "dense_norm": 5.615428123728203,
+        "merged_norm": 5.615428269743138,
+        "relative_removed": 1.3522509234918225e-07,
+        "cosine": 0.9999999999999912
+      },
+      "adam_no_decay": {
+        "dense_norm": 0.059247661338068754,
+        "merged_norm": 0.05924766135269087,
+        "relative_removed": 3.2369281755354245e-05,
+        "cosine": 0.9999999994761148
+      },
+      "adamw": {
+        "dense_norm": 0.059247666521591025,
+        "merged_norm": 0.05924766653594199,
+        "relative_removed": 3.236927892339641e-05,
+        "cosine": 0.9999999994761148
+      },
+      "max_probability_replay_error": 4.497614016440998e-06
+    }
+  ]
+}
