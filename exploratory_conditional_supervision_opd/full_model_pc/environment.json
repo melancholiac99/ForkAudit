@@ -1,0 +1,18 @@
+{
+  "prescoring_protocol": "3f04dd7ae8e57cd84d0506960da2e25d72ea7426",
+  "source_parent": "2ed32a1b1270570d2b8d58530aedc62a8a4c8dd8",
+  "python": "3.12.3",
+  "packages": {
+    "torch": "2.8.0",
+    "numpy": "2.2.6",
+    "pyarrow": "26.0.1",
+    "transformers": "4.57.3"
+  },
+  "hardware": "NVIDIA A100-SXM4-40GB, 595.84, 40960 MiB",
+  "weights": "FP32",
+  "matmul_precision": "highest",
+  "split_seed": 20261209,
+  "bootstrap_seed": 42,
+  "decoding": "greedy, 24 new tokens",
+  "device_count": 1
+}
