@@ -1,0 +1,80 @@
+{
+  "4096": {
+    "counts": {
+      "nativeA": {
+        "correct": 34,
+        "missing": 28,
+        "capped": 30
+      },
+      "oracle": {
+        "correct": 35,
+        "missing": 27,
+        "capped": 27
+      },
+      "G_matched": {
+        "correct": 35,
+        "missing": 28,
+        "capped": 28
+      }
+    },
+    "g_minus_reference": {
+      "oracle": {
+        "g_only": 7,
+        "ref_only": 7,
+        "delta": 0.0,
+        "ci": [
+          -0.109375,
+          0.109375
+        ]
+      },
+      "nativeA": {
+        "g_only": 7,
+        "ref_only": 6,
+        "delta": 0.015625,
+        "ci": [
+          -0.09375,
+          0.125
+        ]
+      }
+    }
+  },
+  "16384": {
+    "counts": {
+      "nativeA": {
+        "correct": 35,
+        "missing": 27,
+        "capped": 27
+      },
+      "oracle": {
+        "correct": 37,
+        "missing": 22,
+        "capped": 22
+      },
+      "G_matched": {
+        "correct": 39,
+        "missing": 24,
+        "capped": 24
+      }
+    },
+    "g_minus_reference": {
+      "oracle": {
+        "g_only": 7,
+        "ref_only": 5,
+        "delta": 0.03125,
+        "ci": [
+          -0.078125,
+          0.140625
+        ]
+      },
+      "nativeA": {
+        "g_only": 9,
+        "ref_only": 5,
+        "delta": 0.0625,
+        "ci": [
+          -0.046875,
+          0.171875
+        ]
+      }
+    }
+  }
+}
