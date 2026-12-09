@@ -109,7 +109,14 @@ class Objective:
         teacher=self.args.qt.encode(text,add_special_tokens=False)
         if any(i not in self.t for i in teacher):
             return None
-        assert b''.join(self.t[i] for i in teacher)==content
+        rendered = b''.join(self.t[i] for i in teacher)
+        if rendered != content:
+            normalizer = self.args.qt.backend_tokenizer.normalizer
+            if normalizer is not None and normalizer.normalize_str(text).encode() == rendered:
+                # Native teacher normalization changed the byte stream. This
+                # response cannot supply a common-byte BPM target.
+                return None
+            raise ValueError('Teacher token byte surfaces differ from its normalized input')
         tp=design.positions(teacher,self.t)
         strict={j:tp[span] for span,j in design.positions(ids,self.s).items()
                 if span in tp and self.s[ids[j]].strip(b' \t')}

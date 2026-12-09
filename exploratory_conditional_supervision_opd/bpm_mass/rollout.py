@@ -22,7 +22,7 @@ def request(key,arm,step,mode,weights=None):
     return design.read(out)
 
 
-def main():
+def main(memory_fraction=.86, max_sequences=96, ready_path=None):
     from transformers import AutoTokenizer
     from vllm import LLM,SamplingParams
     QUEUE.mkdir(parents=True,exist_ok=True)
@@ -31,8 +31,10 @@ def main():
     stops=design.read(STUDENT/'generation_config.json')['eos_token_id']
     engine=LLM(model=str(STUDENT),dtype='bfloat16',max_model_len=8192,
                worker_extension_cls='engine_weights.PolicyWeights',
-               gpu_memory_utilization=.86,enforce_eager=True,enable_prefix_caching=False,
-               disable_log_stats=True,max_num_seqs=96,seed=42)
+               gpu_memory_utilization=memory_fraction,enforce_eager=True,enable_prefix_caching=False,
+               disable_log_stats=True,max_num_seqs=max_sequences,seed=42)
+    if ready_path is not None:
+        save(ready_path, dict(pid=os.getpid(), memory_fraction=memory_fraction))
     current='Base'
     def generate(req):
         nonlocal current

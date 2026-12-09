@@ -15,6 +15,14 @@ class MassTest(unittest.TestCase):
         cls.head=torch.nn.Linear(8,len(cls.qt),bias=False).requires_grad_(False)
         cls.o=Objective(cls.pt,cls.qt,cls.head,'cpu')
 
+    def test_native_normalization_changes_bytes(self):
+        # Bypass the student's text frontend and reproduce an actual on-policy
+        # byte-fallback sequence containing U+2126 OHM SIGN.
+        reply = [byte + 3 for byte in '100 Ω'.encode()]
+        self.assertIsNone(self.o.align(reply))
+        same = [byte + 3 for byte in '100 Ω'.encode()]
+        self.assertIsNotNone(self.o.align(same))
+
     def test_formula(self):
         old=torch.tensor([[.75,.15,.10,0.],[.25,.05,.5,.2]])
         z=torch.tensor([[.3,.15,.1,.45],[.1,.05,.25,.6]]).log()

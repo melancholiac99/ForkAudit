@@ -51,7 +51,12 @@ def restore(engine, arm, key, directory):
     return sha
 
 
-def main():
+def finish_reason(reason, ids, stops):
+    # The vLLM scheduler reports length when the last available token is EOS.
+    return 'stop' if reason == 'length' and ids[-1] in stops else reason
+
+
+def main(arms=None):
     from transformers import AutoTokenizer
     from vllm import LLM, SamplingParams
 
@@ -65,12 +70,12 @@ def main():
                  gpu_memory_utilization=.91, enforce_eager=True, enable_prefix_caching=False,
                  disable_log_stats=True, max_num_seqs=12, seed=42)
     with tempfile.TemporaryDirectory(dir=os.environ.get('BPM_SCRATCH', '/tmp')) as scratch:
-        for arm, expected in ARMS.items():
+        for arm, expected in (ARMS if arms is None else arms).items():
             src = previous(arm)
             old = design.read(src)
             assert old['prompt_hash'] == hash_ids(prompts) and [r['id'] for r in old['rows']] == ids
             assert all(len(r['ids']) == r['length'] and r['reason'] in ('length','stop') for r in old['rows'])
-            selected = [i for i,r in enumerate(old['rows']) if r['reason'] == 'length']
+            selected = [i for i,r in enumerate(old['rows']) if finish_reason(r['reason'], r['ids'], stops) == 'length']
             assert len(selected) == expected and all(old['rows'][i]['length'] == SHORT for i in selected)
             dest = OUT / arm
             dest.mkdir(exist_ok=True, parents=True)
