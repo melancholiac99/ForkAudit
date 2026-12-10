@@ -1,5 +1,7 @@
 """Time-matched head gradients and feature geometry on one realized trajectory."""
+import argparse
 import json
+import subprocess
 from pathlib import Path
 import sys
 import time
@@ -74,19 +76,19 @@ def measure(cache, direction, target):
 
 
 @torch.inference_mode()
-def main():
+def main(target_step):
     torch.set_num_threads(6)
     bank = torch.load(BASE.parents[1] / 'conditional-feedback/diagnostic.pt', map_location='cpu')
     teacher = load_net(BASE.parent/'teacher', 'cpu')
     state = None
-    for step in range(1,max(STEPS)+1):
+    for step in range(1,target_step+1):
         grad = load_gradient(ROOT/'head_gradients', step)
         meta = torch.load(ROOT/'geometry_states'/f'{step}.pt',map_location='cpu')
         c, beta = meta['batch_gram'], meta['beta1']
         if state is None:
             state = (torch.zeros_like(grad), torch.zeros_like(c), torch.zeros_like(grad))
         accumulate(state, grad, c, beta)
-        if step not in STEPS:
+        if step != target_step:
             continue
         model = load_net(ROOT/f'curve-export-{step-1}', 'cpu')
         cache = observations(model,teacher,bank)
@@ -123,8 +125,37 @@ def main():
         del cache
 
 
+def ready(step):
+    # The curve receipt is atomic and certifies that the prior export was loaded.
+    if not (ROOT/f'curve-{step-1}.json').is_file():
+        return False
+    for n in range(1,step+1):
+        if not (ROOT/'geometry_states'/f'{n}.pt').is_file():
+            return False
+        if not all((ROOT/'head_gradients'/str(n)/f'{rank}.pt').is_file() for rank in (0,1)):
+            return False
+    log = ROOT/'geometry.jsonl'
+    if not log.exists():
+        return False
+    # A worker may be appending the final line during this read.
+    return any(json.loads(line)['step']==step for line in log.read_text().splitlines(keepends=True)
+               if line.endswith('\n'))
+
+
 if __name__=='__main__':
-    if '--wait' in sys.argv:
-        while not (ROOT/'curve-50.json').exists():
-            time.sleep(45)
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--step', type=int, choices=STEPS)
+    parser.add_argument('--wait', action='store_true')
+    args = parser.parse_args()
+    for step in (STEPS if args.step is None else [args.step]):
+        if (ROOT/f'temporal-{step}.json').exists():
+            continue
+        if args.wait:
+            while not ready(step):
+                time.sleep(20)
+            # Release the teacher model, directions and evaluation cache between steps.
+            subprocess.run([sys.executable, __file__, '--step', str(step)], check=True)
+        else:
+            if not ready(step):
+                parser.exit(2,f'Missing inputs for Full Gram update {step}\n')
+            main(step)

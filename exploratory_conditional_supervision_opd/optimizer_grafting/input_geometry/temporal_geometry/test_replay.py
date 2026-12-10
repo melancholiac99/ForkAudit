@@ -1,5 +1,7 @@
 import tempfile
 import unittest
+from unittest.mock import patch
+import temporal_replay
 from pathlib import Path
 import torch
 from temporal_replay import accumulate, inverse, load_gradient
@@ -23,6 +25,25 @@ class TemporalTest(unittest.TestCase):
                 self.assertGreater((u-m@inverse(csum/(1-beta**4))).norm().item(),1e-4)
             else:
                 torch.testing.assert_close(u,m@inverse(grams[0]))
+
+    def test_step_ready_before_final_checkpoint(self):
+        with tempfile.TemporaryDirectory() as dest, patch.object(temporal_replay,'ROOT',Path(dest)):
+            root=Path(dest)
+            (root/'curve-5.json').write_text('{}')
+            (root/'geometry_states').mkdir()
+            for n in range(1,7):
+                (root/'geometry_states'/f'{n}.pt').touch()
+                folder=root/'head_gradients'/str(n)
+                folder.mkdir(parents=True)
+                for r in range(2):
+                    (folder/f'{r}.pt').touch()
+            log=root/'geometry.jsonl'
+            log.write_text('{"step":6')
+            self.assertFalse(temporal_replay.ready(6))
+            log.write_text('{"step":6}\n')
+            self.assertTrue(temporal_replay.ready(6))
+            (root/'head_gradients/3/1.pt').unlink()
+            self.assertFalse(temporal_replay.ready(6))
 
     def test_gradient_shards(self):
         with tempfile.TemporaryDirectory() as dest:

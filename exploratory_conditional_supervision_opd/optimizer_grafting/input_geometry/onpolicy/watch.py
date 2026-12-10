@@ -22,6 +22,9 @@ def reason():
             status=subprocess.run(['systemctl','--user','show','-p','NRestarts','--value',f'opd-fullgram-own-{name}'],capture_output=True,text=True)
             if status.stdout.strip().isdigit() and int(status.stdout)>0:
                 return f'Full Gram {name} 服务有重试，请检查日志、已有回执及资源，从有效检查点继续。'
+    for step in (26, 11, 6):
+        if (ROOT/f'temporal-{step}.json').exists():
+            return f'Full Gram 自身轨迹第 {step} 步的时间聚合机制回放已完成，请核验配对区间，上传 GitHub 并交付。'
     return None
 
 
