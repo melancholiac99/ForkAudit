@@ -11,6 +11,7 @@ import torch
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / 'kl_followup'))
+from history_control import history_shift, contrasts
 from compare import BASE, solve
 from prepare import load_net
 
@@ -107,6 +108,17 @@ def main(target_step):
             else: direction=m@meta['inverse']
             arms[name]=measure(cache,direction,target)
             del direction
+        # Same present-day term as filter_then_average (up to a common scale).
+        old_inverses = [inverse(torch.load(ROOT/'geometry_states'/f'{j}.pt',
+                       map_location='cpu')['batch_gram']) for j in range(1,step)]
+        current = grad@cinv
+        def past_gradient(j):
+            return load_gradient(ROOT/'head_gradients',j+1)
+        for name,shift in [('shift_plus',1),('shift_minus',-1)]:
+            direction=history_shift(current,old_inverses,past_gradient,beta,shift)
+            arms[name]=measure(cache,direction,target)
+            del direction
+        held_contrasts=contrasts(arms,'filter_then_average','current_current','joint_average')
         pairs={}
         draws=np.random.default_rng(42).integers(len(bank),size=(10000,len(bank)))
         for name, arm in arms.items():
@@ -117,7 +129,7 @@ def main(target_step):
                 ref=np.asarray(arms[other]['observations'])
                 delta=adjusted-ref[:,0]+(ref[:,1]-ref[:,1].mean())*ref[:,2].mean()/ref[:,3].mean()
                 pairs[f'{name}-{other}']=[delta.mean(),*np.quantile(delta[draws].mean(1),[.025,.975])]
-        output=dict(step=step,target=target,beta=beta,qids=[str(r['qid']) for r in bank],arms=arms,pairs=pairs)
+        output=dict(step=step,target=target,beta=beta,qids=[str(r['qid']) for r in bank],arms=arms,pairs=pairs,history_paired_minus=held_contrasts)
         path=ROOT/f'temporal-{step}.json'
         tmp=path.with_suffix('.partial')
         tmp.write_text(json.dumps(output,allow_nan=False))
