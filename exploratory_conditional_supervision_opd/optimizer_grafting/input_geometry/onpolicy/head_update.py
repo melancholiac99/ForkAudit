@@ -100,6 +100,7 @@ def replace_head(actor, row, old, step, group):
         calibration, x=values[ids[:held]],values[ids[held:]]
         dim=shape[1]
         c=x.double().T@x.double()/len(x)
+        batch_gram=c
         gramdir=root/'geometry_states'
         gramdir.mkdir(exist_ok=True)
         if step>1:
@@ -118,7 +119,7 @@ def replace_head(actor, row, old, step, group):
         proposal=((calibration@inverse)@moment.T)*scale
         dose,target,actual=match(lp,ref,proposal)
         tmp=gramdir/f'{step}.partial'
-        torch.save(dict(gram=c,inverse=inverse),tmp)
+        torch.save(dict(gram=c,inverse=inverse,batch_gram=batch_gram,beta1=group["betas"][0],step=step),tmp)
         tmp.replace(gramdir/f'{step}.pt')
         with (root/'geometry.jsonl').open('a') as f:
             print(json.dumps(dict(step=step,gram_rows=len(x),calibration_rows=held,dose=dose,target_kl=target,actual_kl=actual)),file=f)
@@ -153,6 +154,19 @@ def optimizer_step(actor):
     row,=(r for r in graft.layout(actor,group) if r[0]=='lm_head.weight')
     _,_,p,info=row
     old=graft.vector(p,info).cpu().clone() if info.in_shard else None
+    # Save the gradient after the actor's global clip, before Adam updates its moments.
+    next_step = int(actor.actor_optimizer.state.get(p, {}).get('step', 0)) + 1
+    directory = Path(os.environ['GRAFT_RUN'])/'head_gradients'/str(next_step)
+    directory.mkdir(parents=True, exist_ok=True)
+    path = directory/f'{dist.get_rank()}.pt'
+    tmp = path.with_suffix('.partial')
+    count = info.numel_in_shard if info.in_shard else 0
+    grad = graft.vector(p.grad,info).detach().cpu().clone() if count else torch.empty(0)
+    assert grad.dtype == torch.float32
+    torch.save(dict(step=next_step,shape=row[1],start=info.intra_param_start_idx if count else 0,
+                    gradient=grad),tmp)
+    tmp.replace(path)
+    del grad
     graft.MARKS=set()
     graft.optimizer_step(actor)
     step=int(actor.actor_optimizer.state[p]['step'])
