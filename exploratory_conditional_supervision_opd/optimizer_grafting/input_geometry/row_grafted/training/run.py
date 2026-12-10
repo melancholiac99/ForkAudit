@@ -12,9 +12,12 @@ import train as parent
 import evaluate_run as evaluation
 
 BASELINE = parent.ROOT
-ROOT = Path('/mnt/data5/ForkAudit/row-graft/formal')
-CHECKPOINTS = Path('/root/row-graft-data/checkpoints')
-SHORT = Path('/tmp/row-graft-a')
+ARM = os.environ.get('HEAD_TRAINING_ARM','row-graft')
+if ARM not in ('row-graft','cap3'):
+    raise ValueError(ARM)
+ROOT = Path('/mnt/data5/ForkAudit')/ARM/'formal'
+CHECKPOINTS = Path('/root')/(ARM+'-data')/'checkpoints'
+SHORT = Path('/tmp')/(ARM+'-a')
 
 
 def prepare():
@@ -28,12 +31,17 @@ def prepare():
     shutil.copytree(BASELINE/'backend', backend, dirs_exist_ok=True,
                     ignore=shutil.ignore_patterns('__pycache__'))
     update = backend/'head_update.py'
-    parent.edit(update, 'proposal=((calibration@inverse)@moment.T)*scale',
-                '''from budgets import row_direction
+    if ARM=='cap3':
+        parent.edit(update,'ridge=c.diag().mean()', '''spectrum=torch.linalg.eigvalsh(c)
+            ridge=torch.maximum(c.diag().mean(),(spectrum[-1]-3*spectrum[0].clamp_min(0))/2)
+            assert ((spectrum[-1]+ridge)/(spectrum[0]+ridge)).item() <= 3.000001''')
+    else:
+        parent.edit(update, 'proposal=((calibration@inverse)@moment.T)*scale',
+                    '''from budgets import row_direction
         revised=row_direction(moment,moment@inverse)
         proposal=(calibration@revised.T)*scale''')
-    parent.edit(update, '        revised=moment@inverse\n', '')
-    shutil.copy(HERE.parent/'budgets.py', backend)
+        parent.edit(update, '        revised=moment@inverse\n', '')
+        shutil.copy(HERE.parent/'budgets.py', backend)
     source = update.read_text()
     start = source.index('    path = directory/f\'{dist.get_rank()}.pt\'')
     end = source.index('    graft.MARKS=set()', start)
@@ -72,18 +80,26 @@ def main():
     evaluation.previous.ROOT=ROOT.parent
     evaluation.previous.export_model('formal')
     from concurrent.futures import ThreadPoolExecutor
-    for task in ('aime24','aime25'):
-        def lane(i):
-            if evaluation.hist.verified(ROOT,'formal',task,i):
+    from queue import Queue, Empty
+    jobs=Queue()
+    # Long prior shards start early. A free GPU immediately takes the next logical shard.
+    for task,i in [('aime24',3),('aime25',2),('aime25',0),('aime24',0),('aime24',1),
+                   ('aime25',3),('aime25',1),('aime24',2)]:
+        if not evaluation.hist.verified(ROOT,'formal',task,i):
+            jobs.put((task,i))
+    def worker(gpu):
+        while True:
+            try:
+                task,i=jobs.get_nowait()
+            except Empty:
                 return
             with (ROOT/f'eval-{task}-{i}.log').open('a') as log:
                 subprocess.run([evaluation.hist.EP,__file__,task,str(i)],env=dict(os.environ,
-                    CUDA_VISIBLE_DEVICES=str(i%2),HF_HUB_OFFLINE='1',TMPDIR=str(ROOT/'tmp'),
+                    CUDA_VISIBLE_DEVICES=str(gpu),HF_HUB_OFFLINE='1',TMPDIR=str(ROOT/'tmp'),
                     XDG_CACHE_HOME=str(ROOT/'cache')),stdout=log,stderr=subprocess.STDOUT,check=True)
             assert evaluation.hist.verified(ROOT,'formal',task,i)
-        with ThreadPoolExecutor(2) as pool:
-            for start in (0,2):
-                list(pool.map(lane,range(start,start+2)))
+    with ThreadPoolExecutor(2) as pool:
+        list(pool.map(worker,range(2)))
     import gzip
     scores={}
     for task in ('aime24','aime25'):
