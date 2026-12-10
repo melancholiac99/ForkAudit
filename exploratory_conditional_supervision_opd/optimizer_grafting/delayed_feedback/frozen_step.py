@@ -8,7 +8,7 @@ import torch
 from sample import BASE, CACHE, HERE, dump, load_net, snapshots
 from measure import objective
 from selection import fit, value
-from geometry import transfer
+from feedback_geometry import transfer
 
 sys.path.insert(0,str(HERE.parents[1]/'residual_recovery/shared_direction'))
 from packets import prepare
