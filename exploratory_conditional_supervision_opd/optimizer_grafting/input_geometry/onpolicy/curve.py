@@ -44,7 +44,7 @@ def main():
         net=load_net(BASE,'cpu')
         snap=snapshots(step,'cpu')[0]
         with torch.no_grad():
-            for name,p in net.named_parameters():p.copy_(snap.get_parameter(name))
+            for name,p in net.named_parameters():p.copy_(snap.get_parameter(name).bfloat16())
         graft=score(net,student,teacher,bank)
         del net
         latest=ROOT/'checkpoints/latest_checkpointed_iteration.txt'
