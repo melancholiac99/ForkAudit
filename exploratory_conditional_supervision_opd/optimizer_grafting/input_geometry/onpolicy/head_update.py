@@ -17,6 +17,10 @@ def capture(hidden, mask):
         return
     if generator is None:
         generator = torch.Generator().manual_seed(73423 + dist.get_rank())
+        step=int(os.environ.get('GRAM_RESUME_STEP','0'))
+        if step:
+            path=Path(os.environ['GRAFT_RUN'])/'head_gradients'/str(step)/f'rng-{dist.get_rank()}.pt'
+            generator.set_state(torch.load(path,map_location='cpu',weights_only=True))
     rows = hidden.detach().reshape(-1, hidden.shape[-1])[mask.reshape(-1).bool()].float().cpu()
     assert len(rows)
     samples.append((torch.rand(len(rows), generator=generator, dtype=torch.float64), rows))
@@ -158,6 +162,9 @@ def optimizer_step(actor):
     next_step = int(actor.actor_optimizer.state.get(p, {}).get('step', 0)) + 1
     directory = Path(os.environ['GRAFT_RUN'])/'head_gradients'/str(next_step)
     directory.mkdir(parents=True, exist_ok=True)
+    rng = directory/f'rng-{dist.get_rank()}.pt'
+    torch.save(generator.get_state(),rng.with_suffix('.partial'))
+    rng.with_suffix('.partial').replace(rng)
     path = directory/f'{dist.get_rank()}.pt'
     tmp = path.with_suffix('.partial')
     count = info.numel_in_shard if info.in_shard else 0

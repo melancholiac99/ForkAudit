@@ -34,8 +34,13 @@ def prepare():
     compact=next(backend.rglob('selfrl_chunked_head.py'))
     edit(compact,'temp, entropy, teacher=False):','temp, entropy, teacher=False, collect=None):')
     edit(compact,'        h = hidden.squeeze(0)','        from head_update import capture\n        capture(hidden, collect)\n        h = hidden.squeeze(0)')
+    manager=backend/'verl/utils/checkpoint/fsdp_checkpoint_manager.py'
+    edit(manager, 'if self.should_save_optimizer and (global_step % 100 == 0 or global_step == 1):',
+         'if self.should_save_optimizer:')
     trainer=backend/'verl/trainer/ppo/ray_trainer.py'
     edit(trainer,'self.global_steps % self.config.trainer.save_freq == 0','self.global_steps in (5,10,25,50)')
+    edit(trainer,'                progress_bar.update(1)\n                self.global_steps += 1',
+         '                progress_bar.update(1)\n                if self.global_steps in (10,25):\n                    progress_bar.close()\n                    return\n                self.global_steps += 1')
     short=Path('/tmp/fullgram-a')
     if not short.exists():short.symlink_to(ROOT)
     assert short.resolve()==ROOT
@@ -64,8 +69,44 @@ def main():
     env=dict(os.environ,GRAFT_RUN=str(ROOT),CUDA_VISIBLE_DEVICES='0,1',HF_HUB_OFFLINE='1',WANDB_MODE='disabled',
              PYTHONPATH=str(ROOT/'backend')+':'+str(Path(argv[1]).parent),VERL_FILE_LOGGER_PATH=str(ROOT/'driver.jsonl'),
              TMPDIR=str(ROOT/'tmp'),XDG_CACHE_HOME=str(ROOT/'cache'),HF_HOME=str(ROOT/'hf'),OPD_MIN_FREE_GB='0.25')
-    with (ROOT/'launch.log').open('a') as log:
-        subprocess.run(argv,env=env,cwd=Path(argv[1]).parents[2],stdout=log,stderr=subprocess.STDOUT,check=True)
+    # Release the training workers before a CPU probe materializes several models.
+    latest=ROOT/'checkpoints/latest_checkpointed_iteration.txt'
+    def checkpoint():
+        step=int(latest.read_text()) if latest.exists() else 0
+        if step:
+            folder=latest.parent/f'global_step_{step}'
+            for rank in (0,1):
+                for prefix in ('model','optim','extra_state'):
+                    assert (folder/'actor'/f'{prefix}_world_size_2_rank_{rank}.pt').stat().st_size>0
+                assert (ROOT/'head_gradients'/str(step)/f'rng-{rank}.pt').is_file()
+            assert (folder/'data.pt').is_file() and (ROOT/'geometry_states'/f'{step}.pt').is_file()
+        return step
+
+    while True:
+        step=checkpoint()
+        cpu=dict(os.environ,CUDA_VISIBLE_DEVICES='')
+        for mark in (5,10,25,50):
+            if step>=mark and (step in (10,25,50)) and not (ROOT/f'curve-{mark}.json').exists():
+                subprocess.run([sys.executable,str(HERE/'curve.py'),str(mark)],env=cpu,check=True)
+            probe=mark+1
+            if probe in (6,11,26) and step>=probe and not (ROOT/f'temporal-{probe}.json').exists():
+                subprocess.run([sys.executable,str(HERE.parent/'temporal_geometry/temporal_replay.py'),
+                                '--step',str(probe)],env=cpu,check=True)
+        if step==50:break
+        # Move uncommitted geometry receipts aside before replaying the suffix.
+        ledger=ROOT/'geometry.jsonl'
+        if ledger.exists():
+            lines=ledger.read_text().splitlines(keepends=True)
+            keep=[line for line in lines if line.endswith('\n') and json.loads(line)['step']<=step]
+            if keep!=lines:
+                shutil.copy2(ledger,ROOT/f'geometry-before-resume-{time.time_ns()}.jsonl')
+                tmp=ledger.with_suffix('.tmp')
+                tmp.write_text(''.join(keep))
+                tmp.replace(ledger)
+        env['GRAM_RESUME_STEP']=str(step)
+        with (ROOT/'launch.log').open('a') as log:
+            subprocess.run(argv,env=env,cwd=Path(argv[1]).parents[2],stdout=log,stderr=subprocess.STDOUT,check=True)
+        assert checkpoint()>step, 'trainer exited without committing a new checkpoint'
     logs=[json.loads(s) for s in (ROOT/'geometry.jsonl').read_text().splitlines()]
     assert {r['step'] for r in logs}==set(range(1,51))
     assert all(abs(r['actual_kl']-r['target_kl'])<=max(1e-13,1.01e-5*r['target_kl']) for r in logs)

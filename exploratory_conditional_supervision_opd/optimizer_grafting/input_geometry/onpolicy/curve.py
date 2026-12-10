@@ -34,7 +34,7 @@ def score(net,student,teacher,bank):
 def main():
     torch.set_num_threads(4)
     bank=torch.load(BASE.parents[1]/'conditional-feedback/diagnostic.pt',map_location='cpu')
-    for step in (5,10,25,50):
+    for step in ([int(sys.argv[1])] if len(sys.argv)>1 else (5,10,25,50)):
         output=ROOT/f'curve-{step}.json'
         if output.exists():continue
         latest=ROOT/'checkpoints/latest_checkpointed_iteration.txt'
