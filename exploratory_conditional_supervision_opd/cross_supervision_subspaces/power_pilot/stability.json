@@ -1,0 +1,33 @@
+{
+  "modules": [
+    "model.layers.0.self_attn.q_proj.weight",
+    "model.layers.0.self_attn.v_proj.weight",
+    "model.layers.0.mlp.down_proj.weight",
+    "model.layers.13.self_attn.q_proj.weight",
+    "model.layers.13.self_attn.v_proj.weight",
+    "model.layers.13.mlp.down_proj.weight",
+    "model.layers.27.self_attn.q_proj.weight",
+    "model.layers.27.self_attn.v_proj.weight",
+    "model.layers.27.mlp.down_proj.weight"
+  ],
+  "correlation": [
+    0.8258931886847238,
+    0.4183075260214313,
+    0.6395009555943859,
+    0.9632692727381336,
+    0.4414385606119349,
+    0.5148139645943768,
+    0.9107370802991988,
+    0.8297739856248064,
+    0.9793413756166199
+  ],
+  "median": 0.8258931886847238,
+  "adjacent_shuffle_95": [
+    -0.016421583865402344,
+    0.5657768171050281
+  ],
+  "relative_mse_reduction": [
+    0.07081947008513578,
+    0.09367324116129316
+  ]
+}
