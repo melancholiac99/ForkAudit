@@ -40,6 +40,11 @@ def main():
         latest=ROOT/'checkpoints/latest_checkpointed_iteration.txt'
         while not latest.exists() or int(latest.read_text().strip() or '0')<step:
             time.sleep(30)
+        # The FSDP merger materializes full weights. Run it before loading probe models.
+        dest=ROOT/f'curve-export-{step}'
+        subprocess.run([sys.executable,'-m','verl.model_merger','merge','--backend','fsdp',
+                        '--local_dir',str(ROOT/f'checkpoints/global_step_{step}/actor'),'--target_dir',str(dest)],
+                       env=dict(os.environ,CUDA_VISIBLE_DEVICES='',PYTHONPATH=str(ROOT/'backend')),check=True)
         student,teacher=[load_net(p,'cpu') for p in (BASE,BASE.parent/'teacher')]
         net=load_net(BASE,'cpu')
         snap=snapshots(step,'cpu')[0]
@@ -47,13 +52,6 @@ def main():
             for name,p in net.named_parameters():p.copy_(snap.get_parameter(name).bfloat16())
         graft=score(net,student,teacher,bank)
         del net
-        latest=ROOT/'checkpoints/latest_checkpointed_iteration.txt'
-        while not latest.exists() or int(latest.read_text().strip() or '0')<step:
-            time.sleep(30)
-        dest=ROOT/f'curve-export-{step}'
-        subprocess.run([sys.executable,'-m','verl.model_merger','merge','--backend','fsdp',
-                        '--local_dir',str(ROOT/f'checkpoints/global_step_{step}/actor'),'--target_dir',str(dest)],
-                       env=dict(os.environ,CUDA_VISIBLE_DEVICES='',PYTHONPATH=str(ROOT/'backend')),check=True)
         new=load_net(dest,'cpu')
         measured=score(new,student,teacher,bank)
         del new,student,teacher
