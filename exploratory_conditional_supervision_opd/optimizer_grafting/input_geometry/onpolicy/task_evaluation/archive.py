@@ -55,7 +55,7 @@ def main():
         lines.append(f"| {task.upper()} | {r['correct']} / {r['responses']} | {r['accuracy']:.2%} |")
     lines.append(f'| AIME macro | Equal weight per year | {macro:.2%} |')
     if 'math500' not in results:
-        lines+=['','MATH500 is pending at this revision.']
+        lines+=['','MATH500 was stopped by request before any shard receipt was completed.']
     lines+=['','First-generation Grafting recorded 35.83% AIME macro. The Full Gram difference is −2.78 percentage points for these single training runs. This archive contains all completed per-question counts and verified shard receipts. Run `python archive.py` on the experiment server to reproduce the archive.']
     (HERE/'REPORT.md').write_text('\n'.join(lines)+'\n')
 if __name__=='__main__':
