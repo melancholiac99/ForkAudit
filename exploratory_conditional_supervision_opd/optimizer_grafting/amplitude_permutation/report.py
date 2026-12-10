@@ -35,6 +35,10 @@ def report():
               bin_projection_difference=(pg-pa).tolist())
         lines.append(f"|{step}|{graft.mean():.7f}|{np.mean(arms['adam']['gains']):.7f}|{perm.mean():.7f}|{delta.mean():+.7f} [{ci[0]:+.7f}, {ci[1]:+.7f}]|"+', '.join(f'{d.mean():+.7f}' for d in byfold)+'|')
     lines+=['','区间条件于这批问题和三个置换。第 1 步的幅度来自训练梯度，第 25 步来自梯度动量。分桶按张量内非零坐标幅度从小到大排列，最后一项为零坐标。完整逐块一阶投影和解析置换期望见 geometry 文件。']
+    lines+=['','|步|真实幅度一阶投影|置换期望一阶投影|最高十分位预算 Graft / Adam|两折可靠性 最低 / 最高十分位|','|---|---:|---:|---:|---:|']
+    for k,v in summary.items():
+        lines.append(f"|{k}|{np.mean(v['graft_slopes']):.7f}|{np.mean(v['shuffled_expected_slopes']):.7f}|{v['graft_energy_share'][9]:.2%} / {v['adam_energy_share'][9]:.2%}|{v['bin_reliability'][0]:.3f} / {v['bin_reliability'][9]:.3f}|")
+    lines+=['','能量为平方范数，包含每块的真实自适应步长。可靠性为两折梯度内积的两倍除以两折平方范数之和。分桶在每个张量内确定，再按能量汇总；该统计量依赖固定题集，可能受坐标尺度和异常题目影响。真实幅度优于置换表明保留幅度与坐标的对应关系对一步迁移有用；这一干预同时打乱了张量内的行、列及其他尺度结构。']
     (HERE/'results.json').write_text(json.dumps(summary,indent=2,allow_nan=False)+'\n')
     (HERE/'REPORT.md').write_text('\n'.join(lines)+'\n')
 if __name__=='__main__':report()
