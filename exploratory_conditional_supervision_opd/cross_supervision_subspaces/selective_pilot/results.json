@@ -1,0 +1,162 @@
+{
+  "arms": {
+    "original": {
+      "correct": 21,
+      "missing": 10,
+      "capped": 10
+    },
+    "a_only": {
+      "correct": 23,
+      "missing": 9,
+      "capped": 9
+    },
+    "g_positive": {
+      "correct": 18,
+      "missing": 14,
+      "capped": 14
+    },
+    "g_negative": {
+      "correct": 19,
+      "missing": 12,
+      "capped": 12
+    },
+    "g_shuffle": {
+      "correct": 20,
+      "missing": 12,
+      "capped": 12
+    }
+  },
+  "contrasts": {
+    "g_positive-original": {
+      "wins": [
+        148
+      ],
+      "losses": [
+        266,
+        296,
+        35,
+        113
+      ],
+      "delta": -0.09375,
+      "ci": [
+        -0.21875,
+        0.03125
+      ]
+    },
+    "g_positive-a_only": {
+      "wins": [
+        69,
+        327
+      ],
+      "losses": [
+        101,
+        266,
+        296,
+        197,
+        35,
+        364,
+        113
+      ],
+      "delta": -0.15625,
+      "ci": [
+        -0.34375,
+        0.0
+      ]
+    },
+    "g_positive-g_shuffle": {
+      "wins": [
+        398,
+        220
+      ],
+      "losses": [
+        266,
+        296,
+        197,
+        364
+      ],
+      "delta": -0.0625,
+      "ci": [
+        -0.21875,
+        0.09375
+      ]
+    },
+    "g_positive-g_negative": {
+      "wins": [
+        220,
+        30,
+        104
+      ],
+      "losses": [
+        197,
+        341,
+        35,
+        113
+      ],
+      "delta": -0.03125,
+      "ci": [
+        -0.1875,
+        0.125
+      ]
+    },
+    "g_negative-original": {
+      "wins": [
+        197,
+        341,
+        148
+      ],
+      "losses": [
+        266,
+        296,
+        220,
+        30,
+        104
+      ],
+      "delta": -0.0625,
+      "ci": [
+        -0.25,
+        0.09375
+      ]
+    },
+    "g_negative-a_only": {
+      "wins": [
+        69,
+        327,
+        341
+      ],
+      "losses": [
+        101,
+        266,
+        296,
+        220,
+        30,
+        104,
+        364
+      ],
+      "delta": -0.125,
+      "ci": [
+        -0.3125,
+        0.0625
+      ]
+    },
+    "g_negative-g_shuffle": {
+      "wins": [
+        398,
+        341,
+        35,
+        113
+      ],
+      "losses": [
+        266,
+        296,
+        30,
+        104,
+        364
+      ],
+      "delta": -0.03125,
+      "ci": [
+        -0.21875,
+        0.15625
+      ]
+    }
+  }
+}
