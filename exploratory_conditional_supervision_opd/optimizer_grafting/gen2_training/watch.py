@@ -20,5 +20,9 @@ def reason():
     if files and time.time()-max(p.stat().st_mtime for p in files)>3600:
         return f'第二代 Grafting {unit} 一小时没有日志进展，请核查。'
 
+    for panel in ('aime24-aime25','aime24'):
+        if (ROOT/f'early-{panel}-results.json').exists():
+            return f'第二代 Grafting {panel} 两组完整逐题评测已核验，请交付阶段成绩并继续剩余评测。'
+
 monitor.reason=reason
 monitor.main()
