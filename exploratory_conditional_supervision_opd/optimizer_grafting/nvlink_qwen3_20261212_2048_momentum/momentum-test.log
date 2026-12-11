@@ -1,0 +1,4 @@
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+/root/data/forkaudit/runs/qwen3-grafting-gen1-nvlink-2048-momentum/test_momentum_step.py:21: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  params = [torch.nn.Parameter(torch.tensor(v, dtype=torch.float32)) for v in initial]
+Momentum first-step calibration, FP32 direction and optimizer resume verified

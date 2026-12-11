@@ -1,0 +1,48 @@
+--- a/exploratory_conditional_supervision_opd/optimizer_grafting/preflight/train.py
++++ b/exploratory_conditional_supervision_opd/optimizer_grafting/preflight/train.py
+@@ -49,11 +49,14 @@
+     adapt(actor, workers)
+     shutil.copyfile(REPO / "exploratory_selfrl_opd/chunked_head.py", vendor / "selfrl_chunked_head.py")
+     shutil.copyfile(HERE / "optimizer.py", vendor / "qwen_grafting_optimizer.py")
++    if args.arm == "momentum":
++        shutil.copyfile(HERE / "momentum_step.py", vendor / "qwen_momentum_step.py")
++    update_module = "qwen_momentum_step" if args.arm == "momentum" else "qwen_grafting_optimizer"
+     replace_once(actor, "            self.actor_optimizer.step()",
+-                 "            from qwen_grafting_optimizer import step\n            step(self)")
++                 f"            from {update_module} import step\n            step(self)")
+     replace_once(actor,
+-                 "            self.actor_optimizer.zero_grad()\n        else:\n            from qwen_grafting_optimizer",
+-                 "            raise FloatingPointError('Nonfinite actor gradient')\n        else:\n            from qwen_grafting_optimizer")
++                 f"            self.actor_optimizer.zero_grad()\n        else:\n            from {update_module}",
++                 f"            raise FloatingPointError('Nonfinite actor gradient')\n        else:\n            from {update_module}")
+     driver = vendor / "verl/trainer/ppo/ray_trainer.py"
+     replace_once(driver,
+                  "reward_tensor, reward_extra_infos_dict = compute_reward(batch, self.reward_fn)",
+@@ -145,7 +148,7 @@
+     parser = argparse.ArgumentParser(description=__doc__)
+     for name in ("reference", "student", "teacher", "data", "validation", "output"):
+         parser.add_argument(name, type=lambda raw: Path(raw).resolve())
+-    parser.add_argument("--arm", choices=["adam", "graft"], required=True)
++    parser.add_argument("--arm", choices=["adam", "graft", "momentum"], required=True)
+     parser.add_argument("--steps", type=int, choices=[1, 2, 10, 50], required=True)
+     parser.add_argument("--configure-only", action="store_true")
+     parser.add_argument("--save-steps", nargs="+", type=int, default=(),
+@@ -178,6 +181,18 @@
+         first = step + 1
+     if any(step not in range(first, args.steps + 1) for step in args.save_steps):
+         parser.error("--save-steps must be in the updates performed by this invocation")
++    cache = Path("/root/localstorage/forkaudit/direction-models")
++    verified = cache / ".momentum-local-models-verified"
++    if args.arm == "momentum" and not args.configure_only and verified.is_file():
++        manifest = json.loads(verified.read_text())
++        for attr in ("student", "teacher"):
++            name = getattr(args, attr).name
++            folder = cache / name
++            receipt = folder / ".complete"
++            if name in manifest and receipt.is_file() and all((folder / key).is_file() for key in manifest[name]):
++                digests = json.loads(receipt.read_text())
++                if all(digests.get(key) == value for key, value in manifest[name].items()):
++                    setattr(args, attr, folder)
+     argv, env = prepare(args)
+     with (args.output / "resolved.yaml").open("w") as log:
+         subprocess.run([*argv, "--cfg", "job", "--resolve"], env=env, stdout=log, check=True)
