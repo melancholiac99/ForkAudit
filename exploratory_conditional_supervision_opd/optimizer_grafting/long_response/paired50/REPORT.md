@@ -1,0 +1,29 @@
+# Long-response OPD: 50-step comparison
+
+AdamW trained on two GPUs; Grafting on four. One run per arm. GPU-hours count logged optimizer steps only.
+
+| Arm | Step | AIME24 | AIME25 | Macro | Online loss | Entropy | Preclip norm | Step GPU-hours |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| AdamW | 25 | 34.72% | 23.89% | 29.31% | 0.2298 | 0.7204 | 1.5886 | 1.9657 |
+| AdamW | 50 | 33.06% | 25.00% | 29.03% | 0.1514 | 0.6590 | 0.9711 | 3.8260 |
+| Grafting | 25 | 38.89% | 27.78% | 33.33% | 0.0966 | 0.5887 | 0.4552 | 2.7695 |
+| Grafting | 50 | 41.11% | 29.72% | 35.42% | 0.0487 | 0.6496 | 0.2068 | 5.3927 |
+
+Grafting minus AdamW, AIME Macro percentage points (paired by question, resampled within year; not a training-seed interval):
+- Step 25: +4.03 pp, 95% interval [-0.14, +8.33].
+- Step 50: +6.39 pp, 95% interval [+2.36, +10.56].
+
+## Learning dynamics
+
+Full-vocabulary entropy and KL below use the same 32 Base prefixes. Gain is the token-weighted improvement on the frozen clipped Top16 surrogate.
+
+| Arm | Step | Entropy | KL to Base | Frozen gain | Interval gain / path length |
+|---|---:|---:|---:|---:|---:|
+| AdamW | 25 | 0.70794 | 0.01342 | 0.031247 | 0.042907 |
+| AdamW | 50 | 0.70140 | 0.05328 | 0.053574 | 0.032723 |
+| Grafting | 25 | 0.68055 | 0.17911 | 0.059075 | 0.096443 |
+| Grafting | 50 | 0.73725 | 0.26355 | 0.069556 | 0.022309 |
+
+[Online curves](dynamics/online.png) · [Per-step data](dynamics/online.csv) · [Compute and inference budgets](dynamics/efficiency.png) · [Metric definitions](dynamics/README.md).
+
+The 50-step AIME difference is a single-run point estimate. The online trajectories and GPU counts differ; fixed-prefix measurements control the evaluation prefixes, not training randomness.

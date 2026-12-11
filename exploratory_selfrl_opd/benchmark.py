@@ -44,9 +44,9 @@ def answers_at_budgets(tokenizer, token_ids, budgets, extract):
         answers.append(answer)
     return answers
 
-def shard(state,task,lane,*,compression_level=9):
+def shard(state,task,lane,*,compression_level=9,allow_final_aime25=False):
     from vllm import LLM,SamplingParams
-    assert state!='50' or task=='aime24'
+    assert state!='50' or task=='aime24' or (allow_final_aime25 and task=='aime25')
     if len(os.environ.get('CUDA_VISIBLE_DEVICES','').split(','))!=1:raise ValueError('one TP1 engine per lane')
     path=model_path(state)
     tok=AutoTokenizer.from_pretrained(ROOT/'student',local_files_only=True)
