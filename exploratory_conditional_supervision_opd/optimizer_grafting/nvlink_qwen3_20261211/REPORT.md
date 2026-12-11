@@ -11,7 +11,7 @@ AdamW 和第一代逐张量 Grafting 分别从同一份 Qwen3-1.7B Base 完成 1
 | 第 10 步触及上限比例 | 51.56% | 93.75% |
 | 第 2–10 步平均计算步时 | 26.00 s | 29.57 s |
 
-完整 A 读数为 `critic/advantages/mean_sum_over_k`，取自每次更新前各组自己的 on-policy 回答。Grafting 第 2–10 步全部高于 AdamW，平均差 +0.08300。Grafting 回答同时明显变长且频繁触及上限。这个结果复现了短程训练代理指标的优势，解题能力收益仍缺少独立测量。两个实验臂停在第 10 步，保留了各自的续跑状态。
+完整 A 读数为 `critic/advantages/mean_sum_over_k`，取自每次更新前各组自己的 on-policy 回答。Grafting 第 2–10 步全部高于 AdamW，平均差 +0.08300。Grafting 回答同时明显变长且频繁触及上限。这个结果复现了短程训练代理指标的优势。第 10 步的长预算 AIME 和固定前缀结果见 [独立评测报告](eval-step10/REPORT.md)。两个实验臂停在第 10 步，保留了各自的续跑状态。
 
 四张 NVIDIA A800-SXM4-80GB 两两为 NV8。训练用 NCCL 2.27.3 的 64 MiB 和 256 MiB all-reduce 分别为 0.776 ms 和 2.867 ms。学生与教师用四卡 FSDP，vLLM 在四卡各自生成，TP=1，序列并行大小为 1。单步 eager 冒烟的生成时间为 37.72 s。CUDA Graph 两步验收的生成时间为 15.97 和 16.79 s，并通过权重同步、检查点保存和退出。正式两组均启用 CUDA Graph，关闭 actor activation offload，采用 8 个 CPU worker 过滤长题，复用 vLLM 编译缓存，Ray 与 IPC 使用本地短路径。GPU 实测峰值为 40,884 MiB。
 

@@ -1,0 +1,13 @@
+--- a/verl/model_merger/base_model_merger.py
++++ b/verl/model_merger/base_model_merger.py
+@@ -296 +296 @@
+-                self.model_config, torch_dtype=torch.bfloat16, trust_remote_code=self.config.trust_remote_code
++                self.model_config, torch_dtype=torch.float32, trust_remote_code=self.config.trust_remote_code
+--- a/verl/model_merger/fsdp_model_merger.py
++++ b/verl/model_merger/fsdp_model_merger.py
+@@ -169 +169 @@
+-                    state_dict[key].append(tensor._local_tensor.bfloat16())
++                    state_dict[key].append(tensor._local_tensor)
+@@ -181 +181 @@
+-                    state_dict[key].append(tensor.bfloat16())
++                    state_dict[key].append(tensor)
