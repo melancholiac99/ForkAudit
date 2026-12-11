@@ -15,7 +15,7 @@ from restore import BASE,restore
 from snapshot import ROOT
 
 @torch.no_grad()
-def main(step=25):
+def main(step=25, mlp=False):
     assert step in (1,25)
     torch.set_num_threads(4)
     torch.set_float32_matmul_precision('highest')
@@ -57,16 +57,24 @@ def main(step=25):
     del teacher
     arch=json.loads((HERE.parent/'fusion'/f'step{step}.json').read_text())['arms']['0.0']
     scores={};motion={}
-    for arm in ('graft','global'):
+    if mlp:
+        from mlp_budget import budgets
+        assert step==25
+        names=list(stats)
+        for n in names:stats[n]['global_radius']=eta*stats[n]['moment_norm']
+        # 3-bit code: share, MLP-internal allocation, non-MLP allocation.
+        radii={k:dict(zip(names,budgets(stats,names,tuple(map(int,k))))) for k in ('100','010','011','101')}
+    for arm in (('graft','global','100','010','011','101') if mlp else ('graft','global')):
         dist=0.; adapt2=0.
         for name,p in student.named_parameters():
             before=old.get_parameter(name)
             if arm=='graft':
                 p.copy_(graft.get_parameter(name))
             else:
-                p.copy_(before).mul_(1-lr*wd).add_(mom.get_parameter(name),alpha=-eta)
+                scale=eta if arm=='global' else (radii[arm][name]/stats[name]['moment_norm'] if stats[name]['moment_norm'] else 0.)
+                p.copy_(before).mul_(1-lr*wd).add_(mom.get_parameter(name),alpha=-scale)
                 stats[name]['global_radius']=eta*stats[name]['moment_norm']
-                adapt2+=stats[name]['global_radius']**2
+                adapt2+=(scale*stats[name]['moment_norm'])**2
             for a,b in zip(p.flatten().split(1<<20),before.flatten().split(1<<20)):
                 dist+=(a.double()-b.double()).square().sum().item()
         motion[arm]=math.sqrt(dist)
@@ -79,6 +87,16 @@ def main(step=25):
     diff=np.subtract(scores['global'],scores['graft'])
     draw=np.random.default_rng(42).integers(32,size=(10000,32))
     ci=[float(diff.mean()),*np.percentile(diff[draw].mean(1),[2.5,97.5])]
+    if mlp:
+        ref=json.loads((HERE/'results.json').read_text())
+        for k in ('graft','global'):
+            np.testing.assert_allclose(scores[k],ref['per_question'][k],atol=3e-5,rtol=0)
+        contrasts={}
+        for a,b in [('100','graft'),('010','graft'),('011','global'),('101','global'),('global','graft')]:
+            d=np.subtract(scores[a],scores[b])
+            contrasts[a+' minus '+b]=[d.mean(),*np.percentile(d[draw].mean(1),[2.5,97.5])]
+        dump(HERE/'mlp_finite.json',dict(qids=ids,scores=scores,actual_norm=motion,contrasts=contrasts))
+        return
     dump(HERE/('results.json' if step==25 else 'base.json'),dict(step=step,qids=ids,source=manifest,per_question=scores,actual_norm=motion,
          adaptive_norm=math.sqrt(budget),scale_on_raw_m=eta,scale_on_bias_corrected_m=eta*(1-meta['betas'][0]**step),global_minus_graft=ci,blocks=stats,
          archive_max_abs_error=float(np.max(np.abs(np.subtract(scores['graft'],arch['finite'])))),
@@ -96,4 +114,4 @@ This tests tensor-length allocation at one checkpoint. The global scalar uses th
 reference optimizer's total norm; this is not a standalone tuned SGD training run.
 """)
 
-if __name__=='__main__': main(int(sys.argv[1]) if len(sys.argv)>1 else 25)
+if __name__=='__main__': main(int(sys.argv[1]) if len(sys.argv)>1 else 25,'--mlp' in sys.argv[2:])

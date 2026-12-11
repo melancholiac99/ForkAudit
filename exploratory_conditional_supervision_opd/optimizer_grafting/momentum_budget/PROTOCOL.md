@@ -19,3 +19,11 @@ short-response Base condition (2048, 64 x 1, four ranks). Use only FP32
 first-moment EMA with native beta1 and clipping, fixed Base-calibrated alpha
 on bias-corrected m, and unchanged decoupled decay. Archive step 10, report
 actual displacement; success is not inferred from the frozen surrogate.
+
+Exploratory module follow-up after inspection of frozen projections. At step25 hold
+each tensor's momentum direction and total squared adaptive norm fixed. Code bits
+are (MLP share of total squared radius, MLP-internal relative lengths, non-MLP
+relative lengths); 0=Grafting, 1=global momentum. Compare 100 and 010 to 000,
+011 and 101 to 111, paired on the same 32 questions. 011 restores the high MLP
+share on the global scaffold. 101 restores only MLP-internal relative lengths.
+Use real finite-step forwards; contrasts are exploratory, not independent confirmation.
