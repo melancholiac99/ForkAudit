@@ -15,14 +15,15 @@ from restore import BASE,restore
 from snapshot import ROOT
 
 @torch.no_grad()
-def main():
+def main(step=25):
+    assert step in (1,25)
     torch.set_num_threads(4)
     torch.set_float32_matmul_precision('highest')
     rows=inputs()
     ids=[str(r['qid']) for r in rows]
     manifest=json.loads((HERE.parent/'fusion/panel.json').read_text())
     assert ids==manifest['questions']
-    folder=ROOT/'formal/snapshots/25'
+    folder=ROOT/'formal/snapshots'/str(step)
     metas=[json.loads((folder/f'{i}.json').read_text()) for i in range(4)]
     meta=metas[0]; lr,wd=meta['lr'],meta['wd']
     scales={}
@@ -54,7 +55,7 @@ def main():
         tq=logp(teacher,row).gather(1,ix)
         panel.append((lp,ix,lp.double().softmax(1)*(tq-lp).double()))
     del teacher
-    arch=json.loads((HERE.parent/'fusion/step25.json').read_text())['arms']['0.0']
+    arch=json.loads((HERE.parent/'fusion'/f'step{step}.json').read_text())['arms']['0.0']
     scores={};motion={}
     for arm in ('graft','global'):
         dist=0.; adapt2=0.
@@ -78,11 +79,11 @@ def main():
     diff=np.subtract(scores['global'],scores['graft'])
     draw=np.random.default_rng(42).integers(32,size=(10000,32))
     ci=[float(diff.mean()),*np.percentile(diff[draw].mean(1),[2.5,97.5])]
-    dump(HERE/'results.json',dict(step=25,qids=ids,source=manifest,per_question=scores,actual_norm=motion,
-         adaptive_norm=math.sqrt(budget),scale_on_raw_m=eta,global_minus_graft=ci,blocks=stats,
+    dump(HERE/('results.json' if step==25 else 'base.json'),dict(step=step,qids=ids,source=manifest,per_question=scores,actual_norm=motion,
+         adaptive_norm=math.sqrt(budget),scale_on_raw_m=eta,scale_on_bias_corrected_m=eta*(1-meta['betas'][0]**step),global_minus_graft=ci,blocks=stats,
          archive_max_abs_error=float(np.max(np.abs(np.subtract(scores['graft'],arch['finite'])))),
          snapshot_manifest_sha256=[hashlib.sha256((folder/f'{i}.json').read_bytes()).hexdigest() for i in range(4)]))
-    (HERE/'REPORT.md').write_text(f"""# Step 25: Adam tensor budgets versus global momentum
+    (HERE/('REPORT.md' if step==25 else 'BASE_REPORT.md')).write_text(f"""# Step {step}: Adam tensor budgets versus global momentum
 
 Same frozen first-generation history, 339 tensors, 32 fixed Base prefixes; no new training.
 Held-out native-A surrogate gain (larger is better): Grafting {np.mean(scores['graft']):.7f};
@@ -95,4 +96,4 @@ This tests tensor-length allocation at one checkpoint. The global scalar uses th
 reference optimizer's total norm; this is not a standalone tuned SGD training run.
 """)
 
-if __name__=='__main__': main()
+if __name__=='__main__': main(int(sys.argv[1]) if len(sys.argv)>1 else 25)
