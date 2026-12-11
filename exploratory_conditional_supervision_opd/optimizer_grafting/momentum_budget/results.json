@@ -1,0 +1,1859 @@
+{
+  "step": 25,
+  "qids": [
+    "739",
+    "1076",
+    "1146",
+    "1289",
+    "1446",
+    "1501",
+    "1553",
+    "1586",
+    "1644",
+    "2159",
+    "2197",
+    "2366",
+    "2606",
+    "2720",
+    "2791",
+    "3080",
+    "3206",
+    "3289",
+    "3396",
+    "3836",
+    "3841",
+    "4061",
+    "4679",
+    "4893",
+    "5300",
+    "5524",
+    "5601",
+    "6003",
+    "6167",
+    "6217",
+    "6272",
+    "6283"
+  ],
+  "source": {
+    "questions": [
+      "739",
+      "1076",
+      "1146",
+      "1289",
+      "1446",
+      "1501",
+      "1553",
+      "1586",
+      "1644",
+      "2159",
+      "2197",
+      "2366",
+      "2606",
+      "2720",
+      "2791",
+      "3080",
+      "3206",
+      "3289",
+      "3396",
+      "3836",
+      "3841",
+      "4061",
+      "4679",
+      "4893",
+      "5300",
+      "5524",
+      "5601",
+      "6003",
+      "6167",
+      "6217",
+      "6272",
+      "6283"
+    ],
+    "source_sha256": "e700faecb1a58e86dc5feacc03bb8902875b3d4ad3a9c8dabfcf95f49e57e80d"
+  },
+  "per_question": {
+    "graft": [
+      0.0020660575586263306,
+      0.0029517292028714242,
+      0.0020895389490417056,
+      0.0024826275181982875,
+      0.0009353145319950778,
+      0.004833260635700691,
+      0.0009953146995187688,
+      0.0019426005247104377,
+      0.0012720584735544074,
+      0.0007768354084155789,
+      -0.0003322928403442564,
+      0.002016441221869759,
+      0.0010037779730733437,
+      0.0019944274304526358,
+      0.0021356937827471715,
+      -0.0006317065972392811,
+      0.0028627219569605463,
+      0.002091644889910149,
+      0.002971371350288777,
+      0.0010978869884171135,
+      0.001645114180070302,
+      -0.00014795166373907554,
+      0.0043089266084320845,
+      0.002410326495972968,
+      0.00047031686913487846,
+      0.0020801275244220945,
+      0.0056089215990373495,
+      0.0026462080774107945,
+      0.004335816494607735,
+      0.004215157258993264,
+      -2.5176375912213593e-05,
+      0.002424778045364795
+    ],
+    "global": [
+      0.0034531082814776392,
+      0.003996969903594175,
+      0.002194329812963786,
+      0.0021685109322734835,
+      0.00132572744431979,
+      0.004644378915674724,
+      -8.766038581978003e-06,
+      0.0017066319212095842,
+      0.0017808552317181221,
+      0.0009043896966547881,
+      0.0004460579769956967,
+      0.003126160481875715,
+      0.000911859563316737,
+      0.0023292759594962225,
+      0.0018460806008880576,
+      -0.0018967492561345006,
+      0.004233238669184486,
+      0.0032249767600603632,
+      0.005129158677125174,
+      0.0031959299887485697,
+      0.0030807843078854004,
+      -0.0008419446821153888,
+      0.003416808586776813,
+      0.0036026634173631543,
+      0.0013066987551924429,
+      0.002910175973433482,
+      0.005405330421212675,
+      0.0038645553100873174,
+      0.00886269837266247,
+      0.005524000521976227,
+      -0.0004698983382745309,
+      0.003770303568863575
+    ]
+  },
+  "actual_norm": {
+    "graft": 0.018461821165418182,
+    "global": 0.018461820087627805
+  },
+  "adaptive_norm": 0.018461782537190226,
+  "scale_on_raw_m": 0.046856717528353964,
+  "global_minus_graft": [
+    0.0006130135301675196,
+    0.00024453435910184513,
+    0.0010088699735165767
+  ],
+  "blocks": {
+    "model.embed_tokens.weight": {
+      "moment_norm": 0.02484408467719746,
+      "graft_radius": 0.0010774339088542096,
+      "global_radius": 0.0011641122579699483
+    },
+    "model.layers.0.self_attn.q_proj.weight": {
+      "moment_norm": 0.002706583212041397,
+      "graft_radius": 0.0005164832277027114,
+      "global_radius": 0.0001268216050336087
+    },
+    "model.layers.0.self_attn.q_proj.bias": {
+      "moment_norm": 0.0002901119600426776,
+      "graft_radius": 1.612322293914279e-05,
+      "global_radius": 1.3593694163316856e-05
+    },
+    "model.layers.0.self_attn.k_proj.weight": {
+      "moment_norm": 0.00286296767513431,
+      "graft_radius": 0.000243110271439415,
+      "global_radius": 0.00013414926764657663
+    },
+    "model.layers.0.self_attn.k_proj.bias": {
+      "moment_norm": 7.652759552496981e-05,
+      "graft_radius": 7.491547921028718e-06,
+      "global_radius": 3.5858319266376354e-06
+    },
+    "model.layers.0.self_attn.v_proj.weight": {
+      "moment_norm": 0.03867517679005771,
+      "graft_radius": 0.00027713998131403977,
+      "global_radius": 0.0018121918342108856
+    },
+    "model.layers.0.self_attn.v_proj.bias": {
+      "moment_norm": 0.006781541651248415,
+      "graft_radius": 8.102388986468819e-06,
+      "global_radius": 0.00031776078155931406
+    },
+    "model.layers.0.self_attn.o_proj.weight": {
+      "moment_norm": 0.019949619035559432,
+      "graft_radius": 0.0006527762583624738,
+      "global_radius": 0.0009347736639474816
+    },
+    "model.layers.0.mlp.gate_proj.weight": {
+      "moment_norm": 0.004481753273599962,
+      "graft_radius": 0.0014892996578070928,
+      "global_radius": 0.0002100002471728491
+    },
+    "model.layers.0.mlp.up_proj.weight": {
+      "moment_norm": 0.005902667677018659,
+      "graft_radius": 0.001503444207513147,
+      "global_radius": 0.0002765796320058086
+    },
+    "model.layers.0.mlp.down_proj.weight": {
+      "moment_norm": 0.00952778933053372,
+      "graft_radius": 0.0015158971356433089,
+      "global_radius": 0.00044644093333048325
+    },
+    "model.layers.0.input_layernorm.weight": {
+      "moment_norm": 0.004038066214769552,
+      "graft_radius": 1.8378605287519748e-05,
+      "global_radius": 0.0001892105279862464
+    },
+    "model.layers.0.post_attention_layernorm.weight": {
+      "moment_norm": 0.0037219873628274495,
+      "graft_radius": 1.9027826127896282e-05,
+      "global_radius": 0.00017440011050410889
+    },
+    "model.layers.1.self_attn.q_proj.weight": {
+      "moment_norm": 0.001703890291232045,
+      "graft_radius": 0.0005867549859874762,
+      "global_radius": 7.98387060755647e-05
+    },
+    "model.layers.1.self_attn.q_proj.bias": {
+      "moment_norm": 0.00026036630866891426,
+      "graft_radius": 1.6600957454761237e-05,
+      "global_radius": 1.2199910579199534e-05
+    },
+    "model.layers.1.self_attn.k_proj.weight": {
+      "moment_norm": 0.002280567304918423,
+      "graft_radius": 0.0002509224837167597,
+      "global_radius": 0.00010685989801096202
+    },
+    "model.layers.1.self_attn.k_proj.bias": {
+      "moment_norm": 0.00020282142249108167,
+      "graft_radius": 7.63885362876863e-06,
+      "global_radius": 9.503546102363551e-06
+    },
+    "model.layers.1.self_attn.v_proj.weight": {
+      "moment_norm": 0.0310645417739975,
+      "graft_radius": 0.0002700659430774809,
+      "global_radius": 0.0014555824590519525
+    },
+    "model.layers.1.self_attn.v_proj.bias": {
+      "moment_norm": 0.006184623441837053,
+      "graft_radius": 8.104072708645801e-06,
+      "global_radius": 0.0002897911536333951
+    },
+    "model.layers.1.self_attn.o_proj.weight": {
+      "moment_norm": 0.010176670823877595,
+      "graft_radius": 0.0006652285409239216,
+      "global_radius": 0.0004768453901734737
+    },
+    "model.layers.1.mlp.gate_proj.weight": {
+      "moment_norm": 0.01703625640799293,
+      "graft_radius": 0.0014958546975202976,
+      "global_radius": 0.0007982630542499349
+    },
+    "model.layers.1.mlp.up_proj.weight": {
+      "moment_norm": 0.02607050553976893,
+      "graft_radius": 0.0015655283908401103,
+      "global_radius": 0.0012215783138983401
+    },
+    "model.layers.1.mlp.down_proj.weight": {
+      "moment_norm": 0.024190851257127405,
+      "graft_radius": 0.0016028903067030645,
+      "global_radius": 0.0011335038841256452
+    },
+    "model.layers.1.input_layernorm.weight": {
+      "moment_norm": 0.002785632820957814,
+      "graft_radius": 1.7244391659112124e-05,
+      "global_radius": 0.00013052561022933211
+    },
+    "model.layers.1.post_attention_layernorm.weight": {
+      "moment_norm": 0.0009389507525869557,
+      "graft_radius": 1.6576688031082135e-05,
+      "global_radius": 4.399615018700235e-05
+    },
+    "model.layers.2.self_attn.q_proj.weight": {
+      "moment_norm": 0.0024553007100715416,
+      "graft_radius": 0.0005563780385815859,
+      "global_radius": 0.00011504733181898914
+    },
+    "model.layers.2.self_attn.q_proj.bias": {
+      "moment_norm": 0.00025397140533051755,
+      "graft_radius": 1.6218996253679995e-05,
+      "global_radius": 1.1900266399851151e-05
+    },
+    "model.layers.2.self_attn.k_proj.weight": {
+      "moment_norm": 0.0039953607409319225,
+      "graft_radius": 0.00023922535838072787,
+      "global_radius": 0.0001872094896617221
+    },
+    "model.layers.2.self_attn.k_proj.bias": {
+      "moment_norm": 0.00015334775321317658,
+      "graft_radius": 7.828882098566203e-06,
+      "global_radius": 7.185372355917549e-06
+    },
+    "model.layers.2.self_attn.v_proj.weight": {
+      "moment_norm": 0.015968730474485753,
+      "graft_radius": 0.00027487749040874153,
+      "global_radius": 0.0007482422931293967
+    },
+    "model.layers.2.self_attn.v_proj.bias": {
+      "moment_norm": 0.003057350003219791,
+      "graft_radius": 7.925302834324428e-06,
+      "global_radius": 0.00014325738548618184
+    },
+    "model.layers.2.self_attn.o_proj.weight": {
+      "moment_norm": 0.007205727622492342,
+      "graft_radius": 0.0006753738925209498,
+      "global_radius": 0.00033763674379338126
+    },
+    "model.layers.2.mlp.gate_proj.weight": {
+      "moment_norm": 0.012268923873462137,
+      "graft_radius": 0.0014516364138995842,
+      "global_radius": 0.0005748815003156937
+    },
+    "model.layers.2.mlp.up_proj.weight": {
+      "moment_norm": 0.02158024113543437,
+      "graft_radius": 0.0015341657129831986,
+      "global_radius": 0.0010111792630768128
+    },
+    "model.layers.2.mlp.down_proj.weight": {
+      "moment_norm": 0.18556656877606614,
+      "graft_radius": 0.0015404713693817778,
+      "global_radius": 0.008695040295846
+    },
+    "model.layers.2.input_layernorm.weight": {
+      "moment_norm": 0.0013450150262032173,
+      "graft_radius": 1.673956780140578e-05,
+      "global_radius": 6.302298915419576e-05
+    },
+    "model.layers.2.post_attention_layernorm.weight": {
+      "moment_norm": 0.0012821007405949218,
+      "graft_radius": 1.6789761937433833e-05,
+      "global_radius": 6.007503224494967e-05
+    },
+    "model.layers.3.self_attn.q_proj.weight": {
+      "moment_norm": 0.0037915952007973822,
+      "graft_radius": 0.0005917508871039806,
+      "global_radius": 0.00017766170530562547
+    },
+    "model.layers.3.self_attn.q_proj.bias": {
+      "moment_norm": 0.0003683753445328294,
+      "graft_radius": 1.672507267878763e-05,
+      "global_radius": 1.7260859463184857e-05
+    },
+    "model.layers.3.self_attn.k_proj.weight": {
+      "moment_norm": 0.008363045258750052,
+      "graft_radius": 0.0002500165621088228,
+      "global_radius": 0.0003918648493660911
+    },
+    "model.layers.3.self_attn.k_proj.bias": {
+      "moment_norm": 0.0002971453888307474,
+      "graft_radius": 7.909694982509936e-06,
+      "global_radius": 1.3923257549295235e-05
+    },
+    "model.layers.3.self_attn.v_proj.weight": {
+      "moment_norm": 0.02208962308447685,
+      "graft_radius": 0.00027451282531568654,
+      "global_radius": 0.0010350472291771387
+    },
+    "model.layers.3.self_attn.v_proj.bias": {
+      "moment_norm": 0.003770072902076998,
+      "graft_radius": 8.184932611388872e-06,
+      "global_radius": 0.00017665324103392356
+    },
+    "model.layers.3.self_attn.o_proj.weight": {
+      "moment_norm": 0.006863470715447484,
+      "graft_radius": 0.0006636897667785318,
+      "global_radius": 0.00032159970857785226
+    },
+    "model.layers.3.mlp.gate_proj.weight": {
+      "moment_norm": 0.012998868126683435,
+      "graft_radius": 0.0014325520583511305,
+      "global_radius": 0.0006090842920003294
+    },
+    "model.layers.3.mlp.up_proj.weight": {
+      "moment_norm": 0.024872439225169202,
+      "graft_radius": 0.0015154157814383374,
+      "global_radius": 0.0011654408590149044
+    },
+    "model.layers.3.mlp.down_proj.weight": {
+      "moment_norm": 0.014168404067708433,
+      "graft_radius": 0.0015517344009044354,
+      "global_radius": 0.0006638849072281953
+    },
+    "model.layers.3.input_layernorm.weight": {
+      "moment_norm": 0.001778020098596839,
+      "graft_radius": 1.7199090897386e-05,
+      "global_radius": 8.331218551968814e-05
+    },
+    "model.layers.3.post_attention_layernorm.weight": {
+      "moment_norm": 0.0009237653956092308,
+      "graft_radius": 1.6083219294196505e-05,
+      "global_radius": 4.328461420452988e-05
+    },
+    "model.layers.4.self_attn.q_proj.weight": {
+      "moment_norm": 0.00346488724127156,
+      "graft_radius": 0.0005731399073094247,
+      "global_radius": 0.00016235324273185912
+    },
+    "model.layers.4.self_attn.q_proj.bias": {
+      "moment_norm": 0.00029916555774229354,
+      "graft_radius": 1.648971959568372e-05,
+      "global_radius": 1.4017916033343115e-05
+    },
+    "model.layers.4.self_attn.k_proj.weight": {
+      "moment_norm": 0.006392048923410191,
+      "graft_radius": 0.00023500914777821347,
+      "global_radius": 0.00029951043083165037
+    },
+    "model.layers.4.self_attn.k_proj.bias": {
+      "moment_norm": 0.00013912147319361341,
+      "graft_radius": 7.036621231888703e-06,
+      "global_radius": 6.518775571561611e-06
+    },
+    "model.layers.4.self_attn.v_proj.weight": {
+      "moment_norm": 0.0198179145695745,
+      "graft_radius": 0.0002754687892289419,
+      "global_radius": 0.0009286024249876029
+    },
+    "model.layers.4.self_attn.v_proj.bias": {
+      "moment_norm": 0.0035056639646852184,
+      "graft_radius": 8.291964962501332e-06,
+      "global_radius": 0.00016426390614258474
+    },
+    "model.layers.4.self_attn.o_proj.weight": {
+      "moment_norm": 0.0065295977810374915,
+      "graft_radius": 0.0006783694006668934,
+      "global_radius": 0.00030595551879984055
+    },
+    "model.layers.4.mlp.gate_proj.weight": {
+      "moment_norm": 0.013075707847635669,
+      "graft_radius": 0.0014433556827343316,
+      "global_radius": 0.0006126847490999458
+    },
+    "model.layers.4.mlp.up_proj.weight": {
+      "moment_norm": 0.0233487574012397,
+      "graft_radius": 0.001530577012333033,
+      "global_radius": 0.0010940461301879526
+    },
+    "model.layers.4.mlp.down_proj.weight": {
+      "moment_norm": 0.014805173107144647,
+      "graft_radius": 0.0015909137335713495,
+      "global_radius": 0.0006937218142398592
+    },
+    "model.layers.4.input_layernorm.weight": {
+      "moment_norm": 0.0031478954821366886,
+      "graft_radius": 1.6477722646073825e-05,
+      "global_radius": 0.00014750004941526044
+    },
+    "model.layers.4.post_attention_layernorm.weight": {
+      "moment_norm": 0.001970274211120189,
+      "graft_radius": 1.5816950613261437e-05,
+      "global_radius": 9.232058216385915e-05
+    },
+    "model.layers.5.self_attn.q_proj.weight": {
+      "moment_norm": 0.005099355632113266,
+      "graft_radius": 0.0006127716363944966,
+      "global_radius": 0.0002389390664305522
+    },
+    "model.layers.5.self_attn.q_proj.bias": {
+      "moment_norm": 0.00045404937024713866,
+      "graft_radius": 1.652629877128994e-05,
+      "global_radius": 2.127526308559718e-05
+    },
+    "model.layers.5.self_attn.k_proj.weight": {
+      "moment_norm": 0.009690799695516825,
+      "graft_radius": 0.0002443210461264208,
+      "global_radius": 0.00045407906395669045
+    },
+    "model.layers.5.self_attn.k_proj.bias": {
+      "moment_norm": 0.00029590669792925375,
+      "graft_radius": 6.93673772530245e-06,
+      "global_radius": 1.3865216559619006e-05
+    },
+    "model.layers.5.self_attn.v_proj.weight": {
+      "moment_norm": 0.02041491615337819,
+      "graft_radius": 0.0002690288444457499,
+      "global_radius": 0.0009565759595638724
+    },
+    "model.layers.5.self_attn.v_proj.bias": {
+      "moment_norm": 0.003191191431242556,
+      "graft_radius": 8.511734421238405e-06,
+      "global_radius": 0.00014952875547263604
+    },
+    "model.layers.5.self_attn.o_proj.weight": {
+      "moment_norm": 0.009137575242921185,
+      "graft_radius": 0.000714726523683335,
+      "global_radius": 0.0004281567820516383
+    },
+    "model.layers.5.mlp.gate_proj.weight": {
+      "moment_norm": 0.015456024790563565,
+      "graft_radius": 0.0015389232158552267,
+      "global_radius": 0.0007242185877226732
+    },
+    "model.layers.5.mlp.up_proj.weight": {
+      "moment_norm": 0.024771805378074246,
+      "graft_radius": 0.00163949831822129,
+      "global_radius": 0.0011607254872677845
+    },
+    "model.layers.5.mlp.down_proj.weight": {
+      "moment_norm": 0.01401043094674634,
+      "graft_radius": 0.0016963154040716296,
+      "global_radius": 0.000656482805322202
+    },
+    "model.layers.5.input_layernorm.weight": {
+      "moment_norm": 0.0021796023463253275,
+      "graft_radius": 1.5542835228098538e-05,
+      "global_radius": 0.00010212901146590339
+    },
+    "model.layers.5.post_attention_layernorm.weight": {
+      "moment_norm": 0.001150122834622378,
+      "graft_radius": 1.756237090973202e-05,
+      "global_radius": 5.389098078481053e-05
+    },
+    "model.layers.6.self_attn.q_proj.weight": {
+      "moment_norm": 0.00350470702008681,
+      "graft_radius": 0.0005721016592759862,
+      "global_radius": 0.00016421906685984682
+    },
+    "model.layers.6.self_attn.q_proj.bias": {
+      "moment_norm": 0.00032974402253782244,
+      "graft_radius": 1.901188726306665e-05,
+      "global_radius": 1.545072252071793e-05
+    },
+    "model.layers.6.self_attn.k_proj.weight": {
+      "moment_norm": 0.006545630722912175,
+      "graft_radius": 0.00023819468471700277,
+      "global_radius": 0.0003067067698284111
+    },
+    "model.layers.6.self_attn.k_proj.bias": {
+      "moment_norm": 0.0002462015617438232,
+      "graft_radius": 8.14283408842277e-06,
+      "global_radius": 1.1536197033669922e-05
+    },
+    "model.layers.6.self_attn.v_proj.weight": {
+      "moment_norm": 0.026006382831709557,
+      "graft_radius": 0.0003071611243136165,
+      "global_radius": 0.0012185737342796487
+    },
+    "model.layers.6.self_attn.v_proj.bias": {
+      "moment_norm": 0.004427113862033698,
+      "graft_radius": 8.604904055933188e-06,
+      "global_radius": 0.0002074400236991732
+    },
+    "model.layers.6.self_attn.o_proj.weight": {
+      "moment_norm": 0.007623951933096369,
+      "graft_radius": 0.0007445277488478336,
+      "global_radius": 0.0003572333621788447
+    },
+    "model.layers.6.mlp.gate_proj.weight": {
+      "moment_norm": 0.012258710219674993,
+      "graft_radius": 0.00158087724135255,
+      "global_radius": 0.000574402922025257
+    },
+    "model.layers.6.mlp.up_proj.weight": {
+      "moment_norm": 0.019287167818621793,
+      "graft_radius": 0.0016626289544129176,
+      "global_radius": 0.0009037333743991202
+    },
+    "model.layers.6.mlp.down_proj.weight": {
+      "moment_norm": 0.014517484350646048,
+      "graft_radius": 0.00169264540148179,
+      "global_radius": 0.000680241663440521
+    },
+    "model.layers.6.input_layernorm.weight": {
+      "moment_norm": 0.001965863397651286,
+      "graft_radius": 1.881583601616132e-05,
+      "global_radius": 9.21139059230765e-05
+    },
+    "model.layers.6.post_attention_layernorm.weight": {
+      "moment_norm": 0.0020169212280153888,
+      "graft_radius": 1.7177370627840306e-05,
+      "global_radius": 9.450630825805787e-05
+    },
+    "model.layers.7.self_attn.q_proj.weight": {
+      "moment_norm": 0.005218260322822134,
+      "graft_radius": 0.0006438275013227375,
+      "global_radius": 0.0002445105499358939
+    },
+    "model.layers.7.self_attn.q_proj.bias": {
+      "moment_norm": 0.0005983931383301076,
+      "graft_radius": 2.041251526004043e-05,
+      "global_radius": 2.803873825363909e-05
+    },
+    "model.layers.7.self_attn.k_proj.weight": {
+      "moment_norm": 0.006861560538141636,
+      "graft_radius": 0.00026181100300652095,
+      "global_radius": 0.0003215102039394031
+    },
+    "model.layers.7.self_attn.k_proj.bias": {
+      "moment_norm": 0.0005132679606306971,
+      "graft_radius": 8.977482383504993e-06,
+      "global_radius": 2.4050051847626878e-05
+    },
+    "model.layers.7.self_attn.v_proj.weight": {
+      "moment_norm": 0.027400198745435148,
+      "graft_radius": 0.0003005902724099994,
+      "global_radius": 0.0012838833728356135
+    },
+    "model.layers.7.self_attn.v_proj.bias": {
+      "moment_norm": 0.004529910687625074,
+      "graft_radius": 9.302277165625905e-06,
+      "global_radius": 0.00021225674551871975
+    },
+    "model.layers.7.self_attn.o_proj.weight": {
+      "moment_norm": 0.011324838106617795,
+      "graft_radius": 0.0007508160956027753,
+      "global_radius": 0.000530644740216129
+    },
+    "model.layers.7.mlp.gate_proj.weight": {
+      "moment_norm": 0.012146000976906839,
+      "graft_radius": 0.0016359065762491058,
+      "global_radius": 0.000569121736874035
+    },
+    "model.layers.7.mlp.up_proj.weight": {
+      "moment_norm": 0.016649601972523097,
+      "graft_radius": 0.0016789075664077771,
+      "global_radius": 0.0007801456965860397
+    },
+    "model.layers.7.mlp.down_proj.weight": {
+      "moment_norm": 0.014629138077660725,
+      "graft_radius": 0.0017047570411935686,
+      "global_radius": 0.0006854733905882357
+    },
+    "model.layers.7.input_layernorm.weight": {
+      "moment_norm": 0.0021434824427552395,
+      "graft_radius": 1.801531122426423e-05,
+      "global_radius": 0.0001004365513471684
+    },
+    "model.layers.7.post_attention_layernorm.weight": {
+      "moment_norm": 0.0022774801335686233,
+      "graft_radius": 1.709876706362201e-05,
+      "global_radius": 0.00010671524329506285
+    },
+    "model.layers.8.self_attn.q_proj.weight": {
+      "moment_norm": 0.0055345180993350285,
+      "graft_radius": 0.0006265256272561426,
+      "global_radius": 0.0002593293512361039
+    },
+    "model.layers.8.self_attn.q_proj.bias": {
+      "moment_norm": 0.0006032244323732952,
+      "graft_radius": 1.9737431528204196e-05,
+      "global_radius": 2.8265116833917152e-05
+    },
+    "model.layers.8.self_attn.k_proj.weight": {
+      "moment_norm": 0.006874212258310163,
+      "graft_radius": 0.00024815655553038664,
+      "global_radius": 0.00032210302201758753
+    },
+    "model.layers.8.self_attn.k_proj.bias": {
+      "moment_norm": 0.0002748666525991016,
+      "graft_radius": 7.943811452301728e-06,
+      "global_radius": 1.2879349098800304e-05
+    },
+    "model.layers.8.self_attn.v_proj.weight": {
+      "moment_norm": 0.022232681135075306,
+      "graft_radius": 0.000300849116155399,
+      "global_radius": 0.0010417504598441876
+    },
+    "model.layers.8.self_attn.v_proj.bias": {
+      "moment_norm": 0.0036746921935452625,
+      "graft_radius": 8.71897155080674e-06,
+      "global_radius": 0.0001721840141165978
+    },
+    "model.layers.8.self_attn.o_proj.weight": {
+      "moment_norm": 0.011567618241010873,
+      "graft_radius": 0.0007523734322806777,
+      "global_radius": 0.0005420206203948812
+    },
+    "model.layers.8.mlp.gate_proj.weight": {
+      "moment_norm": 0.013108333158220613,
+      "graft_radius": 0.001642673346408058,
+      "global_radius": 0.0006142134640622993
+    },
+    "model.layers.8.mlp.up_proj.weight": {
+      "moment_norm": 0.018349509858259398,
+      "graft_radius": 0.001728868669272278,
+      "global_radius": 0.000859797800212207
+    },
+    "model.layers.8.mlp.down_proj.weight": {
+      "moment_norm": 0.014471051826792675,
+      "graft_radius": 0.001758923362512258,
+      "global_radius": 0.000678065987786195
+    },
+    "model.layers.8.input_layernorm.weight": {
+      "moment_norm": 0.0018693264938710985,
+      "graft_radius": 1.7755943080385966e-05,
+      "global_radius": 8.759050349158636e-05
+    },
+    "model.layers.8.post_attention_layernorm.weight": {
+      "moment_norm": 0.0025172263843615747,
+      "graft_radius": 1.8717701129009872e-05,
+      "global_radius": 0.00011794896564695007
+    },
+    "model.layers.9.self_attn.q_proj.weight": {
+      "moment_norm": 0.006878918085028543,
+      "graft_radius": 0.0006339930145893927,
+      "global_radius": 0.000322323521610868
+    },
+    "model.layers.9.self_attn.q_proj.bias": {
+      "moment_norm": 0.0008312992046363294,
+      "graft_radius": 2.009984181790978e-05,
+      "global_radius": 3.8951952013189805e-05
+    },
+    "model.layers.9.self_attn.k_proj.weight": {
+      "moment_norm": 0.009952651079169763,
+      "graft_radius": 0.0002637450657263069,
+      "global_radius": 0.0004663485602749248
+    },
+    "model.layers.9.self_attn.k_proj.bias": {
+      "moment_norm": 0.0004165019595313763,
+      "graft_radius": 7.983437905905554e-06,
+      "global_radius": 1.951591466776761e-05
+    },
+    "model.layers.9.self_attn.v_proj.weight": {
+      "moment_norm": 0.02449671036204566,
+      "graft_radius": 0.00030340126646417724,
+      "global_radius": 0.001147835437808275
+    },
+    "model.layers.9.self_attn.v_proj.bias": {
+      "moment_norm": 0.00398458643586166,
+      "graft_radius": 9.425381671186625e-06,
+      "global_radius": 0.0001867046410924805
+    },
+    "model.layers.9.self_attn.o_proj.weight": {
+      "moment_norm": 0.013584001683112518,
+      "graft_radius": 0.000751535089786474,
+      "global_radius": 0.0006365017297702881
+    },
+    "model.layers.9.mlp.gate_proj.weight": {
+      "moment_norm": 0.013386032005096686,
+      "graft_radius": 0.0016603559012238064,
+      "global_radius": 0.0006272255204883211
+    },
+    "model.layers.9.mlp.up_proj.weight": {
+      "moment_norm": 0.020032001794466382,
+      "graft_radius": 0.00174773665867768,
+      "global_radius": 0.000938633849610791
+    },
+    "model.layers.9.mlp.down_proj.weight": {
+      "moment_norm": 0.01481322132299594,
+      "graft_radius": 0.0017836806563234708,
+      "global_radius": 0.0006940989272166105
+    },
+    "model.layers.9.input_layernorm.weight": {
+      "moment_norm": 0.0017471306688261585,
+      "graft_radius": 1.761794211984822e-05,
+      "global_radius": 8.186480823431144e-05
+    },
+    "model.layers.9.post_attention_layernorm.weight": {
+      "moment_norm": 0.003171645270938598,
+      "graft_radius": 1.832554614348163e-05,
+      "global_radius": 0.00014861288656050955
+    },
+    "model.layers.10.self_attn.q_proj.weight": {
+      "moment_norm": 0.00682559241408367,
+      "graft_radius": 0.0006249158748702671,
+      "global_radius": 0.00031982485571039416
+    },
+    "model.layers.10.self_attn.q_proj.bias": {
+      "moment_norm": 0.0007577338308690146,
+      "graft_radius": 2.032889137171478e-05,
+      "global_radius": 3.550492007470695e-05
+    },
+    "model.layers.10.self_attn.k_proj.weight": {
+      "moment_norm": 0.008839397067440517,
+      "graft_radius": 0.0002696477163319706,
+      "global_radius": 0.0004141851315100207
+    },
+    "model.layers.10.self_attn.k_proj.bias": {
+      "moment_norm": 0.0004809949199945199,
+      "graft_radius": 9.447096507280941e-06,
+      "global_radius": 2.2537843098756432e-05
+    },
+    "model.layers.10.self_attn.v_proj.weight": {
+      "moment_norm": 0.03309855821896702,
+      "graft_radius": 0.00031676971183906155,
+      "global_radius": 0.001550889793061916
+    },
+    "model.layers.10.self_attn.v_proj.bias": {
+      "moment_norm": 0.005678632986523742,
+      "graft_radius": 9.599051443668602e-06,
+      "global_radius": 0.00026608210179673603
+    },
+    "model.layers.10.self_attn.o_proj.weight": {
+      "moment_norm": 0.014433566701679479,
+      "graft_radius": 0.0007803990446072453,
+      "global_radius": 0.0006763095578672509
+    },
+    "model.layers.10.mlp.gate_proj.weight": {
+      "moment_norm": 0.014813168456939665,
+      "graft_radius": 0.001715100015530982,
+      "global_radius": 0.0006940964500867448
+    },
+    "model.layers.10.mlp.up_proj.weight": {
+      "moment_norm": 0.021124196325954823,
+      "graft_radius": 0.0018069666044842527,
+      "global_radius": 0.0009898105002587579
+    },
+    "model.layers.10.mlp.down_proj.weight": {
+      "moment_norm": 0.016794427925195938,
+      "graft_radius": 0.0018649074288386916,
+      "global_radius": 0.0007869317653412058
+    },
+    "model.layers.10.input_layernorm.weight": {
+      "moment_norm": 0.0015030656142290377,
+      "graft_radius": 1.910446280695734e-05,
+      "global_radius": 7.042872091251187e-05
+    },
+    "model.layers.10.post_attention_layernorm.weight": {
+      "moment_norm": 0.005636906804962099,
+      "graft_radius": 1.94477217372906e-05,
+      "global_radius": 0.0002641269498937653
+    },
+    "model.layers.11.self_attn.q_proj.weight": {
+      "moment_norm": 0.008102809339224346,
+      "graft_radius": 0.0006680651209574511,
+      "global_radius": 0.0003796710483941436
+    },
+    "model.layers.11.self_attn.q_proj.bias": {
+      "moment_norm": 0.0009048414106422681,
+      "graft_radius": 2.1052385731239417e-05,
+      "global_radius": 4.239789838642209e-05
+    },
+    "model.layers.11.self_attn.k_proj.weight": {
+      "moment_norm": 0.011851524155456015,
+      "graft_radius": 0.00029818508507550666,
+      "global_radius": 0.0005553235196326663
+    },
+    "model.layers.11.self_attn.k_proj.bias": {
+      "moment_norm": 0.0008242647942912462,
+      "graft_radius": 9.27398337946792e-06,
+      "global_radius": 3.862234263467171e-05
+    },
+    "model.layers.11.self_attn.v_proj.weight": {
+      "moment_norm": 0.04681070260738032,
+      "graft_radius": 0.0003292640859100957,
+      "global_radius": 0.0021933958693778023
+    },
+    "model.layers.11.self_attn.v_proj.bias": {
+      "moment_norm": 0.006609965368539629,
+      "graft_radius": 1.0332488918752642e-05,
+      "global_radius": 0.0003097212801458635
+    },
+    "model.layers.11.self_attn.o_proj.weight": {
+      "moment_norm": 0.017830593852334587,
+      "graft_radius": 0.0008152464660906722,
+      "global_radius": 0.0008354830995016464
+    },
+    "model.layers.11.mlp.gate_proj.weight": {
+      "moment_norm": 0.015097406137949297,
+      "graft_radius": 0.0017409286156848769,
+      "global_radius": 0.0007074148948167275
+    },
+    "model.layers.11.mlp.up_proj.weight": {
+      "moment_norm": 0.021003966585864887,
+      "graft_radius": 0.001847378804424354,
+      "global_radius": 0.0009841769292888562
+    },
+    "model.layers.11.mlp.down_proj.weight": {
+      "moment_norm": 0.017089120830677988,
+      "graft_radius": 0.0019173088671160985,
+      "global_radius": 0.0008007401075709881
+    },
+    "model.layers.11.input_layernorm.weight": {
+      "moment_norm": 0.0026991273817439407,
+      "graft_radius": 2.043227771551331e-05,
+      "global_radius": 0.00012647224929942144
+    },
+    "model.layers.11.post_attention_layernorm.weight": {
+      "moment_norm": 0.0034617153595345664,
+      "graft_radius": 1.9012273791634364e-05,
+      "global_radius": 0.00016220461876527545
+    },
+    "model.layers.12.self_attn.q_proj.weight": {
+      "moment_norm": 0.007205340344020452,
+      "graft_radius": 0.0006249936106168798,
+      "global_radius": 0.00033761859719541907
+    },
+    "model.layers.12.self_attn.q_proj.bias": {
+      "moment_norm": 0.0008252909074880369,
+      "graft_radius": 2.0402505346225422e-05,
+      "global_radius": 3.867042293088585e-05
+    },
+    "model.layers.12.self_attn.k_proj.weight": {
+      "moment_norm": 0.008673405449112328,
+      "graft_radius": 0.0002627145816960145,
+      "global_radius": 0.00040640730913794236
+    },
+    "model.layers.12.self_attn.k_proj.bias": {
+      "moment_norm": 0.00031695006701474963,
+      "graft_radius": 7.78795060219974e-06,
+      "global_radius": 1.4851239760702983e-05
+    },
+    "model.layers.12.self_attn.v_proj.weight": {
+      "moment_norm": 0.033495833438989285,
+      "graft_radius": 0.0003579879659423649,
+      "global_radius": 0.001569504805827514
+    },
+    "model.layers.12.self_attn.v_proj.bias": {
+      "moment_norm": 0.005018052236657452,
+      "graft_radius": 1.1064075182143618e-05,
+      "global_radius": 0.00023512945619558304
+    },
+    "model.layers.12.self_attn.o_proj.weight": {
+      "moment_norm": 0.01647896410151579,
+      "graft_radius": 0.000847167633491187,
+      "global_radius": 0.0007721501660646107
+    },
+    "model.layers.12.mlp.gate_proj.weight": {
+      "moment_norm": 0.014397353452812083,
+      "graft_radius": 0.0017899230324862259,
+      "global_radius": 0.0006746127238942874
+    },
+    "model.layers.12.mlp.up_proj.weight": {
+      "moment_norm": 0.019267725486562092,
+      "graft_radius": 0.0018732802556193939,
+      "global_radius": 0.0009028223705377064
+    },
+    "model.layers.12.mlp.down_proj.weight": {
+      "moment_norm": 0.016002500740143984,
+      "graft_radius": 0.0019551607601442614,
+      "global_radius": 0.0007498246569282019
+    },
+    "model.layers.12.input_layernorm.weight": {
+      "moment_norm": 0.001661787822776684,
+      "graft_radius": 2.123330575624731e-05,
+      "global_radius": 7.786592260390542e-05
+    },
+    "model.layers.12.post_attention_layernorm.weight": {
+      "moment_norm": 0.004069242502372001,
+      "graft_radius": 1.9864877381762334e-05,
+      "global_radius": 0.00019067134648801707
+    },
+    "model.layers.13.self_attn.q_proj.weight": {
+      "moment_norm": 0.006143255952365907,
+      "graft_radius": 0.0006872889278421836,
+      "global_radius": 0.0002878528088643884
+    },
+    "model.layers.13.self_attn.q_proj.bias": {
+      "moment_norm": 0.0007598652705009787,
+      "graft_radius": 2.1635030770803896e-05,
+      "global_radius": 3.560479233947063e-05
+    },
+    "model.layers.13.self_attn.k_proj.weight": {
+      "moment_norm": 0.01159812411965231,
+      "graft_radius": 0.0002919731018229587,
+      "global_radius": 0.0005434500257333372
+    },
+    "model.layers.13.self_attn.k_proj.bias": {
+      "moment_norm": 0.0004110581894152778,
+      "graft_radius": 8.214048128342054e-06,
+      "global_radius": 1.926083746914829e-05
+    },
+    "model.layers.13.self_attn.v_proj.weight": {
+      "moment_norm": 0.030639641078158857,
+      "graft_radius": 0.0003427165095704059,
+      "global_radius": 0.0014356730071694403
+    },
+    "model.layers.13.self_attn.v_proj.bias": {
+      "moment_norm": 0.004859080013749244,
+      "graft_radius": 9.890053577493164e-06,
+      "global_radius": 0.00022768053965191863
+    },
+    "model.layers.13.self_attn.o_proj.weight": {
+      "moment_norm": 0.017312008900676763,
+      "graft_radius": 0.0008579488358044951,
+      "global_radius": 0.0008111839109073607
+    },
+    "model.layers.13.mlp.gate_proj.weight": {
+      "moment_norm": 0.014970436163572513,
+      "graft_radius": 0.001839557170395782,
+      "global_radius": 0.0007014654985927723
+    },
+    "model.layers.13.mlp.up_proj.weight": {
+      "moment_norm": 0.01897797344369605,
+      "graft_radius": 0.0019223003836489313,
+      "global_radius": 0.0008892455409118688
+    },
+    "model.layers.13.mlp.down_proj.weight": {
+      "moment_norm": 0.015484690111170174,
+      "graft_radius": 0.0019835888586664505,
+      "global_radius": 0.0007255617505531969
+    },
+    "model.layers.13.input_layernorm.weight": {
+      "moment_norm": 0.0022803465076115985,
+      "graft_radius": 2.0424034776233477e-05,
+      "global_radius": 0.00010684955217392513
+    },
+    "model.layers.13.post_attention_layernorm.weight": {
+      "moment_norm": 0.006203284601820884,
+      "graft_radius": 1.8531765452407465e-05,
+      "global_radius": 0.0002906655543355088
+    },
+    "model.layers.14.self_attn.q_proj.weight": {
+      "moment_norm": 0.010110438115378057,
+      "graft_radius": 0.0005889261408834948,
+      "global_radius": 0.00047374194286017304
+    },
+    "model.layers.14.self_attn.q_proj.bias": {
+      "moment_norm": 0.0009139510632780905,
+      "graft_radius": 1.7588118544392644e-05,
+      "global_radius": 4.282474680676025e-05
+    },
+    "model.layers.14.self_attn.k_proj.weight": {
+      "moment_norm": 0.010735119442297388,
+      "graft_radius": 0.0002553303484510364,
+      "global_radius": 0.0005030124593408694
+    },
+    "model.layers.14.self_attn.k_proj.bias": {
+      "moment_norm": 0.0003500330907628336,
+      "graft_radius": 7.480237067940411e-06,
+      "global_radius": 1.6401401659450777e-05
+    },
+    "model.layers.14.self_attn.v_proj.weight": {
+      "moment_norm": 0.04184370978716177,
+      "graft_radius": 0.0003495364284751549,
+      "global_radius": 0.0019606588898354593
+    },
+    "model.layers.14.self_attn.v_proj.bias": {
+      "moment_norm": 0.005441761706598128,
+      "graft_radius": 9.536924058686697e-06,
+      "global_radius": 0.00025498309114268186
+    },
+    "model.layers.14.self_attn.o_proj.weight": {
+      "moment_norm": 0.018444086315871112,
+      "graft_radius": 0.0008936043184668702,
+      "global_radius": 0.0008642293425713515
+    },
+    "model.layers.14.mlp.gate_proj.weight": {
+      "moment_norm": 0.016371818019655596,
+      "graft_radius": 0.0019227849076316847,
+      "global_radius": 0.0007671296523726177
+    },
+    "model.layers.14.mlp.up_proj.weight": {
+      "moment_norm": 0.02328903770266833,
+      "graft_radius": 0.0020152392418179097,
+      "global_radius": 0.0010912478611411155
+    },
+    "model.layers.14.mlp.down_proj.weight": {
+      "moment_norm": 0.01700861310869534,
+      "graft_radius": 0.002060247054513971,
+      "global_radius": 0.000796967779983196
+    },
+    "model.layers.14.input_layernorm.weight": {
+      "moment_norm": 0.0018881203911215326,
+      "graft_radius": 1.9702790602909598e-05,
+      "global_radius": 8.847112382630686e-05
+    },
+    "model.layers.14.post_attention_layernorm.weight": {
+      "moment_norm": 0.005835675346713914,
+      "graft_radius": 2.1904914663142266e-05,
+      "global_radius": 0.00027344059130815295
+    },
+    "model.layers.15.self_attn.q_proj.weight": {
+      "moment_norm": 0.009637834343306905,
+      "graft_radius": 0.000749830994642499,
+      "global_radius": 0.0004515972814094005
+    },
+    "model.layers.15.self_attn.q_proj.bias": {
+      "moment_norm": 0.0010245760680472479,
+      "graft_radius": 2.2366796289047865e-05,
+      "global_radius": 4.8008271406801464e-05
+    },
+    "model.layers.15.self_attn.k_proj.weight": {
+      "moment_norm": 0.014658629269769727,
+      "graft_radius": 0.00032805250057657136,
+      "global_radius": 0.0006868552510464616
+    },
+    "model.layers.15.self_attn.k_proj.bias": {
+      "moment_norm": 0.0005325040438448658,
+      "graft_radius": 8.546533066677785e-06,
+      "global_radius": 2.4951391565145094e-05
+    },
+    "model.layers.15.self_attn.v_proj.weight": {
+      "moment_norm": 0.046480794043242915,
+      "graft_radius": 0.0003624422261898194,
+      "global_radius": 0.0021779374369778307
+    },
+    "model.layers.15.self_attn.v_proj.bias": {
+      "moment_norm": 0.00602397775435981,
+      "graft_radius": 9.979383879372662e-06,
+      "global_radius": 0.00028226382403312563
+    },
+    "model.layers.15.self_attn.o_proj.weight": {
+      "moment_norm": 0.02373594964230035,
+      "graft_radius": 0.0008960286120439227,
+      "global_radius": 0.001112188687656502
+    },
+    "model.layers.15.mlp.gate_proj.weight": {
+      "moment_norm": 0.018701269916264814,
+      "graft_radius": 0.0019437588882023078,
+      "global_radius": 0.0008762801218879241
+    },
+    "model.layers.15.mlp.up_proj.weight": {
+      "moment_norm": 0.024828992566424884,
+      "graft_radius": 0.0020494970619590507,
+      "global_radius": 0.0011634050911985712
+    },
+    "model.layers.15.mlp.down_proj.weight": {
+      "moment_norm": 0.019959449879765508,
+      "graft_radius": 0.0020972473818055073,
+      "global_radius": 0.0009352343050375108
+    },
+    "model.layers.15.input_layernorm.weight": {
+      "moment_norm": 0.0031697171237723186,
+      "graft_radius": 2.2982854363661938e-05,
+      "global_radius": 0.0001485225399133861
+    },
+    "model.layers.15.post_attention_layernorm.weight": {
+      "moment_norm": 0.011084684792381802,
+      "graft_radius": 2.2122416639982683e-05,
+      "global_radius": 0.000519391944207475
+    },
+    "model.layers.16.self_attn.q_proj.weight": {
+      "moment_norm": 0.013342616934807412,
+      "graft_radius": 0.0006942267722741977,
+      "global_radius": 0.0006251912328033029
+    },
+    "model.layers.16.self_attn.q_proj.bias": {
+      "moment_norm": 0.001216166162010581,
+      "graft_radius": 2.0597301588401926e-05,
+      "global_radius": 5.698555432087216e-05
+    },
+    "model.layers.16.self_attn.k_proj.weight": {
+      "moment_norm": 0.014884025339920282,
+      "graft_radius": 0.00030555390810184927,
+      "global_radius": 0.0006974165710375072
+    },
+    "model.layers.16.self_attn.k_proj.bias": {
+      "moment_norm": 0.00026128426184674505,
+      "graft_radius": 8.025600011681648e-06,
+      "global_radius": 1.2242922851957407e-05
+    },
+    "model.layers.16.self_attn.v_proj.weight": {
+      "moment_norm": 0.04848231485980618,
+      "graft_radius": 0.000377392147819744,
+      "global_radius": 0.002271722132506656
+    },
+    "model.layers.16.self_attn.v_proj.bias": {
+      "moment_norm": 0.005175733593484619,
+      "graft_radius": 1.0548944618872467e-05,
+      "global_radius": 0.0002425178869919212
+    },
+    "model.layers.16.self_attn.o_proj.weight": {
+      "moment_norm": 0.02472456279589466,
+      "graft_radius": 0.0008725685739080376,
+      "global_radius": 0.0011585118549392857
+    },
+    "model.layers.16.mlp.gate_proj.weight": {
+      "moment_norm": 0.018903903171770386,
+      "graft_radius": 0.0019408825563511788,
+      "global_radius": 0.0008857748511029996
+    },
+    "model.layers.16.mlp.up_proj.weight": {
+      "moment_norm": 0.030822479201346467,
+      "graft_radius": 0.002050835854409542,
+      "global_radius": 0.0014442402014610565
+    },
+    "model.layers.16.mlp.down_proj.weight": {
+      "moment_norm": 0.018707279973983366,
+      "graft_radius": 0.002120856733936054,
+      "global_radius": 0.0008765617334647715
+    },
+    "model.layers.16.input_layernorm.weight": {
+      "moment_norm": 0.003131713785571475,
+      "graft_radius": 2.3453632696459295e-05,
+      "global_radius": 0.0001467418282301747
+    },
+    "model.layers.16.post_attention_layernorm.weight": {
+      "moment_norm": 0.0090269434208908,
+      "graft_radius": 2.243091347796853e-05,
+      "global_radius": 0.00042297293801711345
+    },
+    "model.layers.17.self_attn.q_proj.weight": {
+      "moment_norm": 0.010283600195535267,
+      "graft_radius": 0.0007753854542927257,
+      "global_radius": 0.0004818557495367216
+    },
+    "model.layers.17.self_attn.q_proj.bias": {
+      "moment_norm": 0.001121459863541423,
+      "graft_radius": 2.474538221827003e-05,
+      "global_radius": 5.254792804534684e-05
+    },
+    "model.layers.17.self_attn.k_proj.weight": {
+      "moment_norm": 0.021410113355682745,
+      "graft_radius": 0.0003331521509843868,
+      "global_radius": 0.001003207633757265
+    },
+    "model.layers.17.self_attn.k_proj.bias": {
+      "moment_norm": 0.0006257030750338011,
+      "graft_radius": 1.1223905239558732e-05,
+      "global_radius": 2.9318392243481286e-05
+    },
+    "model.layers.17.self_attn.v_proj.weight": {
+      "moment_norm": 0.06291939002231765,
+      "graft_radius": 0.00037687486963315533,
+      "global_radius": 0.002948196085332071
+    },
+    "model.layers.17.self_attn.v_proj.bias": {
+      "moment_norm": 0.00892062400043434,
+      "graft_radius": 1.0121841172149657e-05,
+      "global_radius": 0.00041799115896500684
+    },
+    "model.layers.17.self_attn.o_proj.weight": {
+      "moment_norm": 0.017096317663527507,
+      "graft_radius": 0.0009665762937483395,
+      "global_radius": 0.0008010773275349168
+    },
+    "model.layers.17.mlp.gate_proj.weight": {
+      "moment_norm": 0.017643182312389875,
+      "graft_radius": 0.002048562673344637,
+      "global_radius": 0.0008267016099129033
+    },
+    "model.layers.17.mlp.up_proj.weight": {
+      "moment_norm": 0.026864879191829612,
+      "graft_radius": 0.00217240759462781,
+      "global_radius": 0.0012588000557249143
+    },
+    "model.layers.17.mlp.down_proj.weight": {
+      "moment_norm": 0.016684769925047898,
+      "graft_radius": 0.002202530132691369,
+      "global_radius": 0.0007817935514035449
+    },
+    "model.layers.17.input_layernorm.weight": {
+      "moment_norm": 0.005335071481506029,
+      "graft_radius": 2.3390265124265184e-05,
+      "global_radius": 0.0002499839374025049
+    },
+    "model.layers.17.post_attention_layernorm.weight": {
+      "moment_norm": 0.006292186385153343,
+      "graft_radius": 2.407218302781573e-05,
+      "global_radius": 0.0002948312000848848
+    },
+    "model.layers.18.self_attn.q_proj.weight": {
+      "moment_norm": 0.010491888051196135,
+      "graft_radius": 0.0008018870168973411,
+      "global_radius": 0.0004916154347540094
+    },
+    "model.layers.18.self_attn.q_proj.bias": {
+      "moment_norm": 0.0009703968673702249,
+      "graft_radius": 2.399735402599064e-05,
+      "global_radius": 4.54696119047662e-05
+    },
+    "model.layers.18.self_attn.k_proj.weight": {
+      "moment_norm": 0.014163376399995299,
+      "graft_radius": 0.00034091118640374845,
+      "global_radius": 0.0006636493272223346
+    },
+    "model.layers.18.self_attn.k_proj.bias": {
+      "moment_norm": 0.0005665693690924224,
+      "graft_radius": 1.0146196160065597e-05,
+      "global_radius": 2.6547580887781353e-05
+    },
+    "model.layers.18.self_attn.v_proj.weight": {
+      "moment_norm": 0.03256764069814758,
+      "graft_radius": 0.00038718055192956806,
+      "global_radius": 0.0015260127407580259
+    },
+    "model.layers.18.self_attn.v_proj.bias": {
+      "moment_norm": 0.0040637283761841055,
+      "graft_radius": 1.0388361628236121e-05,
+      "global_radius": 0.00019041297263481516
+    },
+    "model.layers.18.self_attn.o_proj.weight": {
+      "moment_norm": 0.018048790441974924,
+      "graft_radius": 0.0009635548597225416,
+      "global_radius": 0.0008457070754680739
+    },
+    "model.layers.18.mlp.gate_proj.weight": {
+      "moment_norm": 0.017014801830883827,
+      "graft_radius": 0.0021033591483233024,
+      "global_radius": 0.0007972577631906433
+    },
+    "model.layers.18.mlp.up_proj.weight": {
+      "moment_norm": 0.025382639487475465,
+      "graft_radius": 0.0021959275638515127,
+      "global_radius": 0.001189347168588681
+    },
+    "model.layers.18.mlp.down_proj.weight": {
+      "moment_norm": 0.01667273757488327,
+      "graft_radius": 0.0022317367614071715,
+      "global_radius": 0.0007812297549706787
+    },
+    "model.layers.18.input_layernorm.weight": {
+      "moment_norm": 0.004020535483506711,
+      "graft_radius": 2.370967077836697e-05,
+      "global_radius": 0.00018838909546339797
+    },
+    "model.layers.18.post_attention_layernorm.weight": {
+      "moment_norm": 0.003568084661190864,
+      "graft_radius": 2.4818974988119556e-05,
+      "global_radius": 0.00016718873508667287
+    },
+    "model.layers.19.self_attn.q_proj.weight": {
+      "moment_norm": 0.0067617491581339695,
+      "graft_radius": 0.0007710613719546127,
+      "global_radius": 0.0003168333703002686
+    },
+    "model.layers.19.self_attn.q_proj.bias": {
+      "moment_norm": 0.0006057509259318308,
+      "graft_radius": 2.4381959467920203e-05,
+      "global_radius": 2.838350002892666e-05
+    },
+    "model.layers.19.self_attn.k_proj.weight": {
+      "moment_norm": 0.014494218629118621,
+      "graft_radius": 0.0003344693766658333,
+      "global_radius": 0.000679151508098817
+    },
+    "model.layers.19.self_attn.k_proj.bias": {
+      "moment_norm": 0.0005715335350470546,
+      "graft_radius": 1.0224950669496901e-05,
+      "global_radius": 2.6780185409681424e-05
+    },
+    "model.layers.19.self_attn.v_proj.weight": {
+      "moment_norm": 0.04305131349654783,
+      "graft_radius": 0.0003992877523480354,
+      "global_radius": 0.0020172432357323544
+    },
+    "model.layers.19.self_attn.v_proj.bias": {
+      "moment_norm": 0.0049391563478561875,
+      "graft_radius": 1.0793692529723007e-05,
+      "global_radius": 0.00023143265381987376
+    },
+    "model.layers.19.self_attn.o_proj.weight": {
+      "moment_norm": 0.012672144190274263,
+      "graft_radius": 0.0009558942016939924,
+      "global_radius": 0.000593775080802253
+    },
+    "model.layers.19.mlp.gate_proj.weight": {
+      "moment_norm": 0.01509890494868698,
+      "graft_radius": 0.0020835213695147717,
+      "global_radius": 0.0007074851241680916
+    },
+    "model.layers.19.mlp.up_proj.weight": {
+      "moment_norm": 0.022709446815141313,
+      "graft_radius": 0.002178920617308335,
+      "global_radius": 0.0010640901346422541
+    },
+    "model.layers.19.mlp.down_proj.weight": {
+      "moment_norm": 0.015746719742498916,
+      "graft_radius": 0.0022070520351795946,
+      "global_radius": 0.0007378395989724264
+    },
+    "model.layers.19.input_layernorm.weight": {
+      "moment_norm": 0.002396888980295228,
+      "graft_radius": 2.4931225140960253e-05,
+      "global_radius": 0.00011231034989651787
+    },
+    "model.layers.19.post_attention_layernorm.weight": {
+      "moment_norm": 0.004934373399440628,
+      "graft_radius": 2.5282841939023765e-05,
+      "global_radius": 0.0002312085405570132
+    },
+    "model.layers.20.self_attn.q_proj.weight": {
+      "moment_norm": 0.005592479700554755,
+      "graft_radius": 0.0006765142518012843,
+      "global_radius": 0.0002620452416119477
+    },
+    "model.layers.20.self_attn.q_proj.bias": {
+      "moment_norm": 0.0004494801634538121,
+      "graft_radius": 1.9982224570326913e-05,
+      "global_radius": 2.1061165053553643e-05
+    },
+    "model.layers.20.self_attn.k_proj.weight": {
+      "moment_norm": 0.010033197987952257,
+      "graft_radius": 0.00030931833098174857,
+      "global_radius": 0.00047012272402752826
+    },
+    "model.layers.20.self_attn.k_proj.bias": {
+      "moment_norm": 0.00017525961173020974,
+      "graft_radius": 8.15290201952316e-06,
+      "global_radius": 8.21209012097143e-06
+    },
+    "model.layers.20.self_attn.v_proj.weight": {
+      "moment_norm": 0.023268109110649016,
+      "graft_radius": 0.00039174319626839873,
+      "global_radius": 0.0010902672160166002
+    },
+    "model.layers.20.self_attn.v_proj.bias": {
+      "moment_norm": 0.0029274638564634786,
+      "graft_radius": 1.1115365779693572e-05,
+      "global_radius": 0.00013717134699677496
+    },
+    "model.layers.20.self_attn.o_proj.weight": {
+      "moment_norm": 0.009020776303043092,
+      "graft_radius": 0.0008637190281105326,
+      "global_radius": 0.0004226839671181593
+    },
+    "model.layers.20.mlp.gate_proj.weight": {
+      "moment_norm": 0.012049041089596674,
+      "graft_radius": 0.0019837186315296265,
+      "global_radius": 0.0005645785148227616
+    },
+    "model.layers.20.mlp.up_proj.weight": {
+      "moment_norm": 0.01505675098321587,
+      "graft_radius": 0.0020852518834110494,
+      "global_radius": 0.0007055099277153119
+    },
+    "model.layers.20.mlp.down_proj.weight": {
+      "moment_norm": 0.014134807100564023,
+      "graft_radius": 0.002155880999666855,
+      "global_radius": 0.0006623106636289004
+    },
+    "model.layers.20.input_layernorm.weight": {
+      "moment_norm": 0.0031304709019559797,
+      "graft_radius": 2.5584666227208683e-05,
+      "global_radius": 0.0001466835907836828
+    },
+    "model.layers.20.post_attention_layernorm.weight": {
+      "moment_norm": 0.002025308798453176,
+      "graft_radius": 2.3312544137462674e-05,
+      "global_radius": 9.489932227681044e-05
+    },
+    "model.layers.21.self_attn.q_proj.weight": {
+      "moment_norm": 0.007053119927679799,
+      "graft_radius": 0.0007388427263734674,
+      "global_radius": 0.0003304860481448967
+    },
+    "model.layers.21.self_attn.q_proj.bias": {
+      "moment_norm": 0.0006877599905450866,
+      "graft_radius": 2.2667443957233367e-05,
+      "global_radius": 3.2226175604274516e-05
+    },
+    "model.layers.21.self_attn.k_proj.weight": {
+      "moment_norm": 0.017534406977242675,
+      "graft_radius": 0.00034930503797286764,
+      "global_radius": 0.0008216047547598589
+    },
+    "model.layers.21.self_attn.k_proj.bias": {
+      "moment_norm": 0.0003203926559722099,
+      "graft_radius": 1.0079663502640459e-05,
+      "global_radius": 1.5012548179048928e-05
+    },
+    "model.layers.21.self_attn.v_proj.weight": {
+      "moment_norm": 0.036144757206870146,
+      "graft_radius": 0.00040191020108148047,
+      "global_radius": 0.0016936246785732507
+    },
+    "model.layers.21.self_attn.v_proj.bias": {
+      "moment_norm": 0.0037512986857157803,
+      "graft_radius": 1.1275833562520582e-05,
+      "global_radius": 0.0001757735428810698
+    },
+    "model.layers.21.self_attn.o_proj.weight": {
+      "moment_norm": 0.012411058127972975,
+      "graft_radius": 0.0009299815353653563,
+      "global_radius": 0.0005815414449304113
+    },
+    "model.layers.21.mlp.gate_proj.weight": {
+      "moment_norm": 0.012725905532487264,
+      "graft_radius": 0.0019584360407171437,
+      "global_radius": 0.0005962941608282726
+    },
+    "model.layers.21.mlp.up_proj.weight": {
+      "moment_norm": 0.017832404269907374,
+      "graft_radius": 0.002098832121713577,
+      "global_radius": 0.0008355679297264629
+    },
+    "model.layers.21.mlp.down_proj.weight": {
+      "moment_norm": 0.013606484087227321,
+      "graft_radius": 0.002159085864720988,
+      "global_radius": 0.0006375551814292537
+    },
+    "model.layers.21.input_layernorm.weight": {
+      "moment_norm": 0.0027689260698881227,
+      "graft_radius": 2.5222055560510897e-05,
+      "global_radius": 0.00012974278671364306
+    },
+    "model.layers.21.post_attention_layernorm.weight": {
+      "moment_norm": 0.0017699466323381568,
+      "graft_radius": 2.381305304926171e-05,
+      "global_radius": 8.293388939173038e-05
+    },
+    "model.layers.22.self_attn.q_proj.weight": {
+      "moment_norm": 0.0045038221962785015,
+      "graft_radius": 0.0007336959775058559,
+      "global_radius": 0.0002110343244489525
+    },
+    "model.layers.22.self_attn.q_proj.bias": {
+      "moment_norm": 0.00044415419409573963,
+      "graft_radius": 2.4545804712419844e-05,
+      "global_radius": 2.081160761177777e-05
+    },
+    "model.layers.22.self_attn.k_proj.weight": {
+      "moment_norm": 0.006143563008668759,
+      "graft_radius": 0.00030501743151153043,
+      "global_radius": 0.00028786719651483644
+    },
+    "model.layers.22.self_attn.k_proj.bias": {
+      "moment_norm": 0.00025522126901185096,
+      "graft_radius": 9.94938449694266e-06,
+      "global_radius": 1.1958830909316339e-05
+    },
+    "model.layers.22.self_attn.v_proj.weight": {
+      "moment_norm": 0.013244171537772376,
+      "graft_radius": 0.0003755633140770099,
+      "global_radius": 0.0006205784046424656
+    },
+    "model.layers.22.self_attn.v_proj.bias": {
+      "moment_norm": 0.001666653231257368,
+      "graft_radius": 1.0633796624204853e-05,
+      "global_radius": 7.809389967474489e-05
+    },
+    "model.layers.22.self_attn.o_proj.weight": {
+      "moment_norm": 0.0058773347319579375,
+      "graft_radius": 0.0008955426680986847,
+      "global_radius": 0.00027539261335493705
+    },
+    "model.layers.22.mlp.gate_proj.weight": {
+      "moment_norm": 0.011825353887558449,
+      "graft_radius": 0.001999931943651873,
+      "global_radius": 0.0005540972667821487
+    },
+    "model.layers.22.mlp.up_proj.weight": {
+      "moment_norm": 0.01636305939289032,
+      "graft_radius": 0.002145171406044761,
+      "global_radius": 0.0007667192518723408
+    },
+    "model.layers.22.mlp.down_proj.weight": {
+      "moment_norm": 0.012965135260556083,
+      "graft_radius": 0.0021869486590566983,
+      "global_radius": 0.0006075036806207783
+    },
+    "model.layers.22.input_layernorm.weight": {
+      "moment_norm": 0.0023809131374816924,
+      "graft_radius": 2.2702358464297705e-05,
+      "global_radius": 0.00011156177434252665
+    },
+    "model.layers.22.post_attention_layernorm.weight": {
+      "moment_norm": 0.003936226307992716,
+      "graft_radius": 2.3123899343981026e-05,
+      "global_radius": 0.0001844386442412903
+    },
+    "model.layers.23.self_attn.q_proj.weight": {
+      "moment_norm": 0.004770911927497183,
+      "graft_radius": 0.0007530992146574513,
+      "global_radius": 0.00022354927253939028
+    },
+    "model.layers.23.self_attn.q_proj.bias": {
+      "moment_norm": 0.000406576607755396,
+      "graft_radius": 2.3361903349475344e-05,
+      "global_radius": 1.905084526323096e-05
+    },
+    "model.layers.23.self_attn.k_proj.weight": {
+      "moment_norm": 0.009480981305162995,
+      "graft_radius": 0.0003257468127540613,
+      "global_radius": 0.00044424766290762717
+    },
+    "model.layers.23.self_attn.k_proj.bias": {
+      "moment_norm": 0.00027808539358532873,
+      "graft_radius": 1.0121602480421367e-05,
+      "global_radius": 1.3030168735988885e-05
+    },
+    "model.layers.23.self_attn.v_proj.weight": {
+      "moment_norm": 0.014299673464650482,
+      "graft_radius": 0.00038297365330668836,
+      "global_radius": 0.0006700357602808263
+    },
+    "model.layers.23.self_attn.v_proj.bias": {
+      "moment_norm": 0.0014827600193180323,
+      "graft_radius": 1.0457751057242323e-05,
+      "global_radius": 6.947726738752171e-05
+    },
+    "model.layers.23.self_attn.o_proj.weight": {
+      "moment_norm": 0.007432348797284801,
+      "graft_radius": 0.0008971599764796059,
+      "global_radius": 0.00034825546816657523
+    },
+    "model.layers.23.mlp.gate_proj.weight": {
+      "moment_norm": 0.010312525201367238,
+      "graft_radius": 0.0019704939756523586,
+      "global_radius": 0.00048321108036449625
+    },
+    "model.layers.23.mlp.up_proj.weight": {
+      "moment_norm": 0.014205607424711917,
+      "graft_radius": 0.002147061115980871,
+      "global_radius": 0.000665628134418414
+    },
+    "model.layers.23.mlp.down_proj.weight": {
+      "moment_norm": 0.012052849213507699,
+      "graft_radius": 0.0021675961591350328,
+      "global_radius": 0.0005647569510091735
+    },
+    "model.layers.23.input_layernorm.weight": {
+      "moment_norm": 0.0012616857991743454,
+      "graft_radius": 2.3681748459793755e-05,
+      "global_radius": 5.911845510144783e-05
+    },
+    "model.layers.23.post_attention_layernorm.weight": {
+      "moment_norm": 0.0014624858751583164,
+      "graft_radius": 2.33884239337024e-05,
+      "global_radius": 6.852728754150077e-05
+    },
+    "model.layers.24.self_attn.q_proj.weight": {
+      "moment_norm": 0.004390553506093321,
+      "graft_radius": 0.0008364140210651932,
+      "global_radius": 0.00020572692542813887
+    },
+    "model.layers.24.self_attn.q_proj.bias": {
+      "moment_norm": 0.00040990648951333127,
+      "graft_radius": 2.6500638287083666e-05,
+      "global_radius": 1.920687259216535e-05
+    },
+    "model.layers.24.self_attn.k_proj.weight": {
+      "moment_norm": 0.007304322457420019,
+      "graft_radius": 0.0003440626549097791,
+      "global_radius": 0.0003422565741233421
+    },
+    "model.layers.24.self_attn.k_proj.bias": {
+      "moment_norm": 0.000337557261374831,
+      "graft_radius": 1.1449188017353256e-05,
+      "global_radius": 1.5816825245885204e-05
+    },
+    "model.layers.24.self_attn.v_proj.weight": {
+      "moment_norm": 0.011533331490735509,
+      "graft_radius": 0.0003900686981664488,
+      "global_radius": 0.0005404140558222633
+    },
+    "model.layers.24.self_attn.v_proj.bias": {
+      "moment_norm": 0.0013368335623617322,
+      "graft_radius": 1.06132754626781e-05,
+      "global_radius": 6.263963261400685e-05
+    },
+    "model.layers.24.self_attn.o_proj.weight": {
+      "moment_norm": 0.0066194071699394435,
+      "graft_radius": 0.0008936221611323006,
+      "global_radius": 0.00031016369196701344
+    },
+    "model.layers.24.mlp.gate_proj.weight": {
+      "moment_norm": 0.009682307799758526,
+      "graft_radius": 0.0019441302474409918,
+      "global_radius": 0.00045368116159586364
+    },
+    "model.layers.24.mlp.up_proj.weight": {
+      "moment_norm": 0.01340374498892486,
+      "graft_radius": 0.002104705489425814,
+      "global_radius": 0.0006280554927681421
+    },
+    "model.layers.24.mlp.down_proj.weight": {
+      "moment_norm": 0.01497367067250947,
+      "graft_radius": 0.0021590352738483937,
+      "global_radius": 0.0007016170570643741
+    },
+    "model.layers.24.input_layernorm.weight": {
+      "moment_norm": 0.001533093642960716,
+      "graft_radius": 2.4453449706374537e-05,
+      "global_radius": 7.183573577272541e-05
+    },
+    "model.layers.24.post_attention_layernorm.weight": {
+      "moment_norm": 0.0007981251035302546,
+      "graft_radius": 2.3025780380667714e-05,
+      "global_radius": 3.73975225284054e-05
+    },
+    "model.layers.25.self_attn.q_proj.weight": {
+      "moment_norm": 0.0064389181978327294,
+      "graft_radius": 0.0008074190189692133,
+      "global_radius": 0.0003017065711840262
+    },
+    "model.layers.25.self_attn.q_proj.bias": {
+      "moment_norm": 0.0005942119799245422,
+      "graft_radius": 2.592760256293315e-05,
+      "global_radius": 2.784282289528821e-05
+    },
+    "model.layers.25.self_attn.k_proj.weight": {
+      "moment_norm": 0.017874969130678414,
+      "graft_radius": 0.00033743728381436676,
+      "global_radius": 0.0008375623793842452
+    },
+    "model.layers.25.self_attn.k_proj.bias": {
+      "moment_norm": 0.0004660943757531961,
+      "graft_radius": 1.081453084086276e-05,
+      "global_radius": 2.1839652506221983e-05
+    },
+    "model.layers.25.self_attn.v_proj.weight": {
+      "moment_norm": 0.014155162236435297,
+      "graft_radius": 0.0003763803342951181,
+      "global_radius": 0.0006632644384806719
+    },
+    "model.layers.25.self_attn.v_proj.bias": {
+      "moment_norm": 0.001517662615341213,
+      "graft_radius": 9.847702798078578e-06,
+      "global_radius": 7.111268847038614e-05
+    },
+    "model.layers.25.self_attn.o_proj.weight": {
+      "moment_norm": 0.0050940420851875706,
+      "graft_radius": 0.0008835048976894346,
+      "global_radius": 0.00023869009106318123
+    },
+    "model.layers.25.mlp.gate_proj.weight": {
+      "moment_norm": 0.009467247066291986,
+      "graft_radius": 0.002007402042650437,
+      "global_radius": 0.00044360412155638134
+    },
+    "model.layers.25.mlp.up_proj.weight": {
+      "moment_norm": 0.013160158448872562,
+      "graft_radius": 0.0021149078287061524,
+      "global_radius": 0.0006166418270672025
+    },
+    "model.layers.25.mlp.down_proj.weight": {
+      "moment_norm": 0.011757872072713097,
+      "graft_radius": 0.002156996170708511,
+      "global_radius": 0.0005509352904456393
+    },
+    "model.layers.25.input_layernorm.weight": {
+      "moment_norm": 0.0020080334834239786,
+      "graft_radius": 2.3182916502316482e-05,
+      "global_radius": 9.408985772027401e-05
+    },
+    "model.layers.25.post_attention_layernorm.weight": {
+      "moment_norm": 0.0007708050474352448,
+      "graft_radius": 2.3357450113474237e-05,
+      "global_radius": 3.6117394377102745e-05
+    },
+    "model.layers.26.self_attn.q_proj.weight": {
+      "moment_norm": 0.004007969224334808,
+      "graft_radius": 0.0006749539016965302,
+      "global_radius": 0.00018780028180699203
+    },
+    "model.layers.26.self_attn.q_proj.bias": {
+      "moment_norm": 0.0003209002874416152,
+      "graft_radius": 2.1593931808715977e-05,
+      "global_radius": 1.5036334123419356e-05
+    },
+    "model.layers.26.self_attn.k_proj.weight": {
+      "moment_norm": 0.006382018119338574,
+      "graft_radius": 0.00029299478800903816,
+      "global_radius": 0.0002990404202786844
+    },
+    "model.layers.26.self_attn.k_proj.bias": {
+      "moment_norm": 0.00010895379702240584,
+      "graft_radius": 9.656154609450397e-06,
+      "global_radius": 5.105217290720483e-06
+    },
+    "model.layers.26.self_attn.v_proj.weight": {
+      "moment_norm": 0.006488330251898846,
+      "graft_radius": 0.0003751166655836782,
+      "global_radius": 0.00030402185784389794
+    },
+    "model.layers.26.self_attn.v_proj.bias": {
+      "moment_norm": 0.0006070078486551927,
+      "graft_radius": 1.0315298562143111e-05,
+      "global_radius": 2.8442395301930197e-05
+    },
+    "model.layers.26.self_attn.o_proj.weight": {
+      "moment_norm": 0.005239294537590761,
+      "graft_radius": 0.0008071272881272303,
+      "global_radius": 0.0002454961441957382
+    },
+    "model.layers.26.mlp.gate_proj.weight": {
+      "moment_norm": 0.013297411406271662,
+      "graft_radius": 0.002064896704959925,
+      "global_radius": 0.0006230730501219833
+    },
+    "model.layers.26.mlp.up_proj.weight": {
+      "moment_norm": 0.017130247998987727,
+      "graft_radius": 0.002121334857089374,
+      "global_radius": 0.0008026671916792187
+    },
+    "model.layers.26.mlp.down_proj.weight": {
+      "moment_norm": 0.018514340963826006,
+      "graft_radius": 0.0021395479587913205,
+      "global_radius": 0.0008675212447656278
+    },
+    "model.layers.26.input_layernorm.weight": {
+      "moment_norm": 0.0006838478492418881,
+      "graft_radius": 2.2888745903029472e-05,
+      "global_radius": 3.204286550429954e-05
+    },
+    "model.layers.26.post_attention_layernorm.weight": {
+      "moment_norm": 0.0010678511375867576,
+      "graft_radius": 2.2510047903004662e-05,
+      "global_radius": 5.003599911623415e-05
+    },
+    "model.layers.27.self_attn.q_proj.weight": {
+      "moment_norm": 0.005660550445506974,
+      "graft_radius": 0.0007455913438514125,
+      "global_radius": 0.0002652348132801185
+    },
+    "model.layers.27.self_attn.q_proj.bias": {
+      "moment_norm": 0.00035936172615653854,
+      "graft_radius": 2.3438253129706305e-05,
+      "global_radius": 1.6838510893018615e-05
+    },
+    "model.layers.27.self_attn.k_proj.weight": {
+      "moment_norm": 0.008161783494559826,
+      "graft_radius": 0.0003383581266010731,
+      "global_radius": 0.0003824343837321715
+    },
+    "model.layers.27.self_attn.k_proj.bias": {
+      "moment_norm": 0.00014281783933410094,
+      "graft_radius": 1.0872929046340376e-05,
+      "global_radius": 6.691975155687808e-06
+    },
+    "model.layers.27.self_attn.v_proj.weight": {
+      "moment_norm": 0.012416005792947094,
+      "graft_radius": 0.0003759541815444661,
+      "global_radius": 0.0005817732762705284
+    },
+    "model.layers.27.self_attn.v_proj.bias": {
+      "moment_norm": 0.0008165149210131494,
+      "graft_radius": 1.0037808998685729e-05,
+      "global_radius": 3.825920901159939e-05
+    },
+    "model.layers.27.self_attn.o_proj.weight": {
+      "moment_norm": 0.00947965826689085,
+      "graft_radius": 0.0008143793180165861,
+      "global_radius": 0.00044418566967703
+    },
+    "model.layers.27.mlp.gate_proj.weight": {
+      "moment_norm": 0.037067507011993156,
+      "graft_radius": 0.001882110879525635,
+      "global_radius": 0.0017368617055412432
+    },
+    "model.layers.27.mlp.up_proj.weight": {
+      "moment_norm": 0.060591821768514964,
+      "graft_radius": 0.0019122053470186791,
+      "global_radius": 0.002839133877135674
+    },
+    "model.layers.27.mlp.down_proj.weight": {
+      "moment_norm": 0.07380009809121214,
+      "graft_radius": 0.0018642525720684645,
+      "global_radius": 0.003458030349824742
+    },
+    "model.layers.27.input_layernorm.weight": {
+      "moment_norm": 0.0036397000349545545,
+      "graft_radius": 2.4141409955255925e-05,
+      "global_radius": 0.0001705443964258056
+    },
+    "model.layers.27.post_attention_layernorm.weight": {
+      "moment_norm": 0.0019736519154025015,
+      "graft_radius": 1.7819953034421315e-05,
+      "global_radius": 9.247885029930977e-05
+    },
+    "model.norm.weight": {
+      "moment_norm": 0.0024421551560263343,
+      "graft_radius": 1.8701580505824447e-05,
+      "global_radius": 0.00011443137430633915
+    },
+    "lm_head.weight": {
+      "moment_norm": 0.2180690417452653,
+      "graft_radius": 0.001627882807771079,
+      "global_radius": 0.010217999490736726
+    }
+  },
+  "archive_max_abs_error": 1.020526708581061e-06,
+  "snapshot_manifest_sha256": [
+    "54d51b60f99b72423cb9bce9721d54660d863f839426b0ec42a7ff6087799eeb",
+    "cc70ee36593a88bbb9ee4882447d4933908a3198fd736177b867ca81767a073e",
+    "7c6ea3f2b1c9e33c3ae2351aa6255cd300bb62e5e2cccba57de9ff2eac213bd7",
+    "a4c661628c749a45891023c42d719a029e46bd7a7b3be426e485a54bea1ddf67"
+  ]
+}
