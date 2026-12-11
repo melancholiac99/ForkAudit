@@ -1,0 +1,65 @@
+{
+  "train_response_cap": 2048,
+  "train_prompt_cap": 1024,
+  "train_seed": 42,
+  "gpus": 4,
+  "eval_response_cap": 38912,
+  "eval_cases_per_year": 30,
+  "eval_samples_per_case": 12,
+  "forkaudit_source_sha": "def8ff0297edd06698ab988fecf97403aa856487",
+  "verl_backend_sha": "f541df287e96486cbce10863ca75bdc010fca360",
+  "inputs_sha256": {
+    "train": "039f3afd689c846985bd2bf58e55a2210a8b08a1a9e1f60dbc07107a5f341925",
+    "aime2024": "dc3ae15e0236828eb95033a68aab60e19da7ea1afdaad80e26924e5f82d3d96f",
+    "aime2025": "14ee9a0e8d79cba76c62247bc5ebee1647e023eccf60e31994e279113777dad2",
+    "fixed_prefix_panel": "5c5b1bbc342cdf0d62ba4a46c8cf7253e491d23263aa7aeabaf549a7487d6f0b"
+  },
+  "arms": {
+    "adam": {
+      "resumed_from": "/root/data/forkaudit/runs/qwen3-grafting-gen1-nvlink-20261211-135026/adam-10/checkpoints/global_step_10",
+      "saved_checkpoint": "/root/data/forkaudit/runs/qwen3-grafting-gen1-nvlink-2048-step25/adam-25/checkpoints/global_step_25",
+      "new_updates": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "bf16_export_sha256": "b5ea1434edd9838b5372f305c5d00059d230c52bb75623931a770b6ae1d7c7b3",
+      "resolved_config_sha256": "3fac4ef5a46b7cfb04af5baf06802e47c6c7f1dc13fe5698c0854e5b8eb45f81"
+    },
+    "graft": {
+      "resumed_from": "/root/data/forkaudit/runs/qwen3-grafting-gen1-nvlink-20261211-135026/graft-10/checkpoints/global_step_10",
+      "saved_checkpoint": "/root/data/forkaudit/runs/qwen3-grafting-gen1-nvlink-2048-step25/graft-25/checkpoints/global_step_25",
+      "new_updates": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "bf16_export_sha256": "6e2a11a8817694b74c6d158165b65c47b2308b46e8d34f5a95dded254d6f02f0",
+      "resolved_config_sha256": "1444ff38f76b69e82ee358aa2d46f574327153bb247b782e3f830dfd79cabd27"
+    }
+  }
+}

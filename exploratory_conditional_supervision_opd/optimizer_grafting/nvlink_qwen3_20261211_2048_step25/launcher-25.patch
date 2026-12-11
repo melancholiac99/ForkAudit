@@ -1,0 +1,20 @@
+--- a/exploratory_conditional_supervision_opd/optimizer_grafting/preflight/train.py
++++ b/exploratory_conditional_supervision_opd/optimizer_grafting/preflight/train.py
+@@ -146,7 +146,7 @@
+     for name in ("reference", "student", "teacher", "data", "validation", "output"):
+         parser.add_argument(name, type=lambda raw: Path(raw).resolve())
+     parser.add_argument("--arm", choices=["adam", "graft"], required=True)
+-    parser.add_argument("--steps", type=int, choices=[1, 2, 10, 50], required=True)
++    parser.add_argument("--steps", type=int, choices=[1, 2, 10, 25, 50], required=True)
+     parser.add_argument("--configure-only", action="store_true")
+     parser.add_argument("--save-steps", nargs="+", type=int, default=(),
+                         help="Also save a full checkpoint at these absolute training steps")
+@@ -169,7 +169,7 @@
+             step = int(checkpoint.name.removeprefix("global_step_"))
+         except ValueError:
+             parser.error("--resume-from must point to a global_step_N checkpoint")
+-        if args.steps != 50 or step != 10 or not (checkpoint / "data.pt").is_file():
++        if args.steps not in (25, 50) or step != 10 or not (checkpoint / "data.pt").is_file():
+             parser.error("Continuation requires the complete ten-step checkpoint")
+         check_checkpoint(checkpoint, args.gpus)
+         previous = json.loads((checkpoint.parent.parent / "completed.json").read_text())
