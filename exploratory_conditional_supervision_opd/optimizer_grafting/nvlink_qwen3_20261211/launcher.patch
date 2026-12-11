@@ -1,0 +1,51 @@
+diff --git a/exploratory_conditional_supervision_opd/optimizer_grafting/preflight/train.py b/exploratory_conditional_supervision_opd/optimizer_grafting/preflight/train.py
+index 9a3e848..a62f6a6 100644
+--- a/exploratory_conditional_supervision_opd/optimizer_grafting/preflight/train.py
++++ b/exploratory_conditional_supervision_opd/optimizer_grafting/preflight/train.py
+@@ -78,6 +78,7 @@ def prepare(args):
+     opts = {item.split("=", 1)[0]: item.split("=", 1)[1] for item in historic}
+     opts.update({
+         "data.train_files": str(args.data), "data.val_files": json.dumps([str(args.validation)]),
++        "data.filter_overlong_prompts_workers": "8",
+         "+data.apply_chat_template_kwargs.enable_thinking": "False",
+         "actor_rollout_ref.model.path": str(args.student),
+         "reward_model.model.path": str(args.teacher),
+@@ -86,7 +87,7 @@ def prepare(args):
+         "actor_rollout_ref.rollout.max_model_len": "3072",
+         "+actor_rollout_ref.rollout.val_kwargs.max_tokens": "2048",
+         "actor_rollout_ref.rollout.gpu_memory_utilization": "0.45",
+-        "actor_rollout_ref.rollout.enforce_eager": "True",
++        "actor_rollout_ref.rollout.enforce_eager": str(not args.rollout_cuda_graph),
+         "trainer.experiment_name": f"qwen3-gen1-{args.arm}",
+         "trainer.n_gpus_per_node": str(args.gpus),
+         "trainer.validation_data_dir": str(out / "validation"),
+@@ -112,11 +113,13 @@ def prepare(args):
+                PYTHONPATH=os.pathsep.join((str(vendor), str(args.reference / "training/runtime"))),
+                OPD_OPTIMIZER_ARM=args.arm, OPD_OPTIMIZER_RUN=str(out),
+                VERL_FILE_LOGGER_PATH=str(out / "driver.jsonl"), HF_HUB_OFFLINE="1",
+-               TMPDIR=str(out / "tmp"), XDG_CACHE_HOME=str(out / "cache"), HF_HOME=str(out / "hf"),
++               TMPDIR=ray_dir, XDG_CACHE_HOME=str(out / "cache"), HF_HOME=os.environ.get("HF_HOME", str(out / "hf")),
+                WANDB_MODE="disabled", OMP_NUM_THREADS="2",
+                CPATH=os.pathsep.join(p for p in (str(include / "python3.12"), str(include),
+                                                  os.environ.get("CPATH")) if p),
+                OPD_MIN_FREE_GB="40")
++    if args.rollout_cuda_graph:
++        env["VLLM_CACHE_ROOT"] = str(out.parent / "vllm-cache")
+     argv = [str(python), str(args.reference / "training/runtime/train_entry.py"),
+             *(f"{k}={v}" for k, v in opts.items())]
+     (out / "argv.json").write_text(json.dumps(argv, indent=2) + "\n")
+@@ -133,12 +136,13 @@ def main():
+     for name in ("reference", "student", "teacher", "data", "validation", "output"):
+         parser.add_argument(name, type=lambda raw: Path(raw).resolve())
+     parser.add_argument("--arm", choices=["adam", "graft"], required=True)
+-    parser.add_argument("--steps", type=int, choices=[1, 10, 50], required=True)
++    parser.add_argument("--steps", type=int, choices=[1, 2, 10, 50], required=True)
+     parser.add_argument("--configure-only", action="store_true")
+     parser.add_argument("--resume-from", type=lambda raw: Path(raw).resolve())
+     parser.add_argument("--gpus", type=int, choices=[2, 4], default=4)
+     parser.add_argument("--actor-max-tokens-per-gpu", type=int, default=4096)
+     parser.add_argument("--disable-activation-offload", action="store_true")
++    parser.add_argument("--rollout-cuda-graph", action="store_true")
+     args = parser.parse_args()
+     if args.actor_max_tokens_per_gpu < 3072:
+         parser.error("Actor packing must fit one maximum-length sequence")
