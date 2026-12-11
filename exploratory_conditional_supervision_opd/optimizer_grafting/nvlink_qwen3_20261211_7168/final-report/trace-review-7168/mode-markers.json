@@ -1,0 +1,284 @@
+{
+  "ids": {
+    "<think>": [
+      151667
+    ],
+    "</think>": [
+      151668
+    ]
+  },
+  "template_assistant_prefix": {
+    "False": "\n<think>\n\n</think>\n\n",
+    "True": "\n"
+  },
+  "arms": {
+    "adam": {
+      "summary": {
+        "total": 720,
+        "correct": 115,
+        "with_open": 0,
+        "with_close": 0
+      },
+      "samples_with_close": []
+    },
+    "graft": {
+      "summary": {
+        "total": 720,
+        "correct": 225,
+        "with_open": 0,
+        "with_close": 14,
+        "close_correct": 0,
+        "close_capped": 0,
+        "close_before_first_box": 0,
+        "multiple_closes": 0,
+        "before_correct": 0,
+        "after_correct": 0,
+        "corrected_after_close": 0,
+        "spoiled_after_close": 0,
+        "with_box_both_sides": 14,
+        "median_close_pos": 19659.0,
+        "median_suffix": 1443.5
+      },
+      "samples_with_close": [
+        {
+          "key": [
+            2024,
+            10,
+            0
+          ],
+          "correct": false,
+          "capped": false,
+          "close_position": 14860,
+          "close_count": 1,
+          "suffix_tokens": 1262,
+          "length": 16122,
+          "box_before": true,
+          "box_after": true,
+          "before_correct": false,
+          "after_correct": false
+        },
+        {
+          "key": [
+            2024,
+            10,
+            2
+          ],
+          "correct": false,
+          "capped": false,
+          "close_position": 18987,
+          "close_count": 1,
+          "suffix_tokens": 942,
+          "length": 19929,
+          "box_before": true,
+          "box_after": true,
+          "before_correct": false,
+          "after_correct": false
+        },
+        {
+          "key": [
+            2024,
+            28,
+            0
+          ],
+          "correct": false,
+          "capped": false,
+          "close_position": 35803,
+          "close_count": 1,
+          "suffix_tokens": 694,
+          "length": 36497,
+          "box_before": true,
+          "box_after": true,
+          "before_correct": false,
+          "after_correct": false
+        },
+        {
+          "key": [
+            2025,
+            8,
+            0
+          ],
+          "correct": false,
+          "capped": false,
+          "close_position": 26933,
+          "close_count": 1,
+          "suffix_tokens": 1410,
+          "length": 28343,
+          "box_before": true,
+          "box_after": true,
+          "before_correct": false,
+          "after_correct": false
+        },
+        {
+          "key": [
+            2025,
+            10,
+            2
+          ],
+          "correct": false,
+          "capped": false,
+          "close_position": 20331,
+          "close_count": 1,
+          "suffix_tokens": 2618,
+          "length": 22949,
+          "box_before": true,
+          "box_after": true,
+          "before_correct": false,
+          "after_correct": false
+        },
+        {
+          "key": [
+            2025,
+            14,
+            0
+          ],
+          "correct": false,
+          "capped": false,
+          "close_position": 18489,
+          "close_count": 1,
+          "suffix_tokens": 1410,
+          "length": 19899,
+          "box_before": true,
+          "box_after": true,
+          "before_correct": false,
+          "after_correct": false
+        },
+        {
+          "key": [
+            2025,
+            24,
+            0
+          ],
+          "correct": false,
+          "capped": false,
+          "close_position": 9549,
+          "close_count": 1,
+          "suffix_tokens": 503,
+          "length": 10052,
+          "box_before": true,
+          "box_after": true,
+          "before_correct": false,
+          "after_correct": false
+        },
+        {
+          "key": [
+            2024,
+            9,
+            5
+          ],
+          "correct": false,
+          "capped": false,
+          "close_position": 27438,
+          "close_count": 1,
+          "suffix_tokens": 1787,
+          "length": 29225,
+          "box_before": true,
+          "box_after": true,
+          "before_correct": false,
+          "after_correct": false
+        },
+        {
+          "key": [
+            2024,
+            13,
+            5
+          ],
+          "correct": false,
+          "capped": false,
+          "close_position": 23106,
+          "close_count": 1,
+          "suffix_tokens": 2868,
+          "length": 25974,
+          "box_before": true,
+          "box_after": true,
+          "before_correct": false,
+          "after_correct": false
+        },
+        {
+          "key": [
+            2024,
+            13,
+            10
+          ],
+          "correct": false,
+          "capped": false,
+          "close_position": 16029,
+          "close_count": 1,
+          "suffix_tokens": 1550,
+          "length": 17579,
+          "box_before": true,
+          "box_after": true,
+          "before_correct": false,
+          "after_correct": false
+        },
+        {
+          "key": [
+            2024,
+            17,
+            10
+          ],
+          "correct": false,
+          "capped": false,
+          "close_position": 15208,
+          "close_count": 1,
+          "suffix_tokens": 1477,
+          "length": 16685,
+          "box_before": true,
+          "box_after": true,
+          "before_correct": false,
+          "after_correct": false
+        },
+        {
+          "key": [
+            2024,
+            25,
+            6
+          ],
+          "correct": false,
+          "capped": false,
+          "close_position": 20450,
+          "close_count": 1,
+          "suffix_tokens": 3032,
+          "length": 23482,
+          "box_before": true,
+          "box_after": true,
+          "before_correct": false,
+          "after_correct": false
+        },
+        {
+          "key": [
+            2025,
+            7,
+            2
+          ],
+          "correct": false,
+          "capped": false,
+          "close_position": 26676,
+          "close_count": 1,
+          "suffix_tokens": 1391,
+          "length": 28067,
+          "box_before": true,
+          "box_after": true,
+          "before_correct": false,
+          "after_correct": false
+        },
+        {
+          "key": [
+            2025,
+            7,
+            10
+          ],
+          "correct": false,
+          "capped": false,
+          "close_position": 18928,
+          "close_count": 1,
+          "suffix_tokens": 2102,
+          "length": 21030,
+          "box_before": true,
+          "box_after": true,
+          "before_correct": false,
+          "after_correct": false
+        }
+      ]
+    }
+  }
+}

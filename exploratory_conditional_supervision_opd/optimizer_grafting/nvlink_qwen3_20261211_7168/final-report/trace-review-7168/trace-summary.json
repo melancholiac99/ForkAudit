@@ -1,0 +1,249 @@
+{
+  "summary": {
+    "adam": {
+      "all": {
+        "n": 720,
+        "median_tokens": 3134.5,
+        "median_repeat_16gram": 0.07036902050113895,
+        "median_tail_repeat_16gram": 0.077392578125,
+        "tail_majority_repeated": 22,
+        "length_capped": 13,
+        "missing_box": 11,
+        "with_marker": {
+          "correction": 375,
+          "check": 124,
+          "restart": 145
+        }
+      },
+      "correct": {
+        "n": 115,
+        "median_tokens": 1603.0,
+        "median_repeat_16gram": 0.0345086271567892,
+        "median_tail_repeat_16gram": 0.03466796875,
+        "tail_majority_repeated": 0,
+        "length_capped": 0,
+        "missing_box": 0,
+        "with_marker": {
+          "correction": 22,
+          "check": 11,
+          "restart": 6
+        }
+      },
+      "incorrect": {
+        "n": 605,
+        "median_tokens": 3569.0,
+        "median_repeat_16gram": 0.08126293995859213,
+        "median_tail_repeat_16gram": 0.0888671875,
+        "tail_majority_repeated": 22,
+        "length_capped": 13,
+        "missing_box": 11,
+        "with_marker": {
+          "correction": 353,
+          "check": 113,
+          "restart": 139
+        }
+      },
+      "capped": {
+        "n": 13,
+        "median_tokens": 38912.0,
+        "median_repeat_16gram": 0.854384656914415,
+        "median_tail_repeat_16gram": 1.0,
+        "tail_majority_repeated": 10,
+        "length_capped": 13,
+        "missing_box": 11,
+        "with_marker": {
+          "correction": 7,
+          "restart": 3,
+          "check": 3
+        }
+      },
+      "4k_to_8k": {
+        "n": 211,
+        "median_tokens": 5347.0,
+        "median_repeat_16gram": 0.1256728778467909,
+        "median_tail_repeat_16gram": 0.1748046875,
+        "tail_majority_repeated": 6,
+        "length_capped": 0,
+        "missing_box": 0,
+        "with_marker": {
+          "check": 44,
+          "restart": 84,
+          "correction": 152
+        }
+      },
+      "8k_to_16k": {
+        "n": 36,
+        "median_tokens": 9659.0,
+        "median_repeat_16gram": 0.13878011978344698,
+        "median_tail_repeat_16gram": 0.18798828125,
+        "tail_majority_repeated": 2,
+        "length_capped": 0,
+        "missing_box": 0,
+        "with_marker": {
+          "correction": 30,
+          "restart": 17,
+          "check": 7
+        }
+      },
+      "16k_to_32k": {
+        "n": 6,
+        "median_tokens": 24225.5,
+        "median_repeat_16gram": 0.20191464485023036,
+        "median_tail_repeat_16gram": 0.249267578125,
+        "tail_majority_repeated": 2,
+        "length_capped": 0,
+        "missing_box": 0,
+        "with_marker": {
+          "correction": 4,
+          "check": 4
+        }
+      }
+    },
+    "graft": {
+      "all": {
+        "n": 720,
+        "median_tokens": 11392.5,
+        "median_repeat_16gram": 0.07624575257467846,
+        "median_tail_repeat_16gram": 0.10400390625,
+        "tail_majority_repeated": 25,
+        "length_capped": 12,
+        "missing_box": 11,
+        "with_marker": {
+          "correction": 688,
+          "check": 620,
+          "restart": 531,
+          "budget_language": 9
+        }
+      },
+      "correct": {
+        "n": 225,
+        "median_tokens": 4280.0,
+        "median_repeat_16gram": 0.04219506571362693,
+        "median_tail_repeat_16gram": 0.04541015625,
+        "tail_majority_repeated": 0,
+        "length_capped": 0,
+        "missing_box": 0,
+        "with_marker": {
+          "correction": 194,
+          "check": 182,
+          "restart": 89
+        }
+      },
+      "incorrect": {
+        "n": 495,
+        "median_tokens": 14048.0,
+        "median_repeat_16gram": 0.09233597285067874,
+        "median_tail_repeat_16gram": 0.1357421875,
+        "tail_majority_repeated": 25,
+        "length_capped": 12,
+        "missing_box": 11,
+        "with_marker": {
+          "check": 438,
+          "restart": 442,
+          "correction": 494,
+          "budget_language": 9
+        }
+      },
+      "capped": {
+        "n": 12,
+        "median_tokens": 38912.0,
+        "median_repeat_16gram": 0.6160500809831093,
+        "median_tail_repeat_16gram": 1.0,
+        "tail_majority_repeated": 9,
+        "length_capped": 12,
+        "missing_box": 11,
+        "with_marker": {
+          "check": 10,
+          "correction": 12,
+          "restart": 10
+        }
+      },
+      "4k_to_8k": {
+        "n": 133,
+        "median_tokens": 6037.0,
+        "median_repeat_16gram": 0.053265400648448355,
+        "median_tail_repeat_16gram": 0.07275390625,
+        "tail_majority_repeated": 0,
+        "length_capped": 0,
+        "missing_box": 0,
+        "with_marker": {
+          "check": 127,
+          "correction": 133,
+          "restart": 87
+        }
+      },
+      "8k_to_16k": {
+        "n": 294,
+        "median_tokens": 12207.0,
+        "median_repeat_16gram": 0.08199508265616433,
+        "median_tail_repeat_16gram": 0.114501953125,
+        "tail_majority_repeated": 0,
+        "length_capped": 0,
+        "missing_box": 0,
+        "with_marker": {
+          "check": 258,
+          "correction": 294,
+          "restart": 259,
+          "budget_language": 4
+        }
+      },
+      "16k_to_32k": {
+        "n": 161,
+        "median_tokens": 19673.0,
+        "median_repeat_16gram": 0.1366751001475859,
+        "median_tail_repeat_16gram": 0.23828125,
+        "tail_majority_repeated": 16,
+        "length_capped": 0,
+        "missing_box": 0,
+        "with_marker": {
+          "check": 149,
+          "restart": 156,
+          "correction": 161,
+          "budget_language": 5
+        }
+      }
+    }
+  },
+  "length_bins": {
+    "adam": {
+      "0-4096": {
+        "total": 452,
+        "correct": 107
+      },
+      "4097-8192": {
+        "total": 211,
+        "correct": 7
+      },
+      "8193-38912": {
+        "total": 57,
+        "correct": 1
+      }
+    },
+    "graft": {
+      "0-4096": {
+        "total": 114,
+        "correct": 109
+      },
+      "4097-8192": {
+        "total": 133,
+        "correct": 68
+      },
+      "8193-38912": {
+        "total": 473,
+        "correct": 48
+      }
+    }
+  },
+  "common_mixed_questions": {
+    "adam": {
+      "questions": 13,
+      "incorrect_longer": 10,
+      "median_incorrect_minus_correct_tokens": 598.5
+    },
+    "graft": {
+      "questions": 13,
+      "incorrect_longer": 10,
+      "median_incorrect_minus_correct_tokens": 6957.0
+    }
+  }
+}
