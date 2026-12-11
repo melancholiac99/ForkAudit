@@ -1,0 +1,467 @@
+{
+  "tokens": 44686,
+  "questions": 32,
+  "missing_checkpoints": [
+    5
+  ],
+  "base": {
+    "fixed_loss": {
+      "mean": 0.26484848901795194,
+      "ci95": [
+        0.23191672832164048,
+        0.3009856212695637
+      ]
+    },
+    "fixed_kl_to_base": {
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "fixed_entropy": {
+      "mean": 0.2465210134674827,
+      "ci95": [
+        0.19869660774109232,
+        0.2978381973000656
+      ]
+    }
+  },
+  "checkpoints": {
+    "10": {
+      "adam": {
+        "update_path": 0.30521042767654033,
+        "fixed_loss": {
+          "mean": 0.23758738480903147,
+          "ci95": [
+            0.20749841770040028,
+            0.2712497174101378
+          ]
+        },
+        "resources": {
+          "response_tokens_cumulative": 1164144,
+          "nonpadding_input_tokens_cumulative": 1257179,
+          "step_counted_gpu_hours": 0.5660433342964906,
+          "grad_clipped_fraction": 1.0,
+          "allocated_gpu_hours_to_save": 0.6888888888888889,
+          "train_max_allocated_gib": 40.13478231430054,
+          "train_max_reserved_gib": 60.12109375
+        },
+        "loss_gain_per_million_response_tokens": {
+          "mean": 0.02341729563432052,
+          "ci95": [
+            0.019866840067548897,
+            0.027051827065228518
+          ]
+        },
+        "loss_gain_per_allocated_gpu_hour": {
+          "mean": 0.03957257062585223,
+          "ci95": [
+            0.03357270386651126,
+            0.045714516048904925
+          ]
+        },
+        "fixed_kl_to_base": {
+          "mean": 0.12993561616204558,
+          "ci95": [
+            0.11238018887311801,
+            0.1493227884647541
+          ]
+        },
+        "improvement": {
+          "mean": 0.02726110420892043,
+          "ci95": [
+            0.023127862663596645,
+            0.03149222216702339
+          ]
+        },
+        "cumulative_efficiency": {
+          "mean": 0.08931904593316038,
+          "ci95": [
+            0.07577677748319718,
+            0.10318199940533684
+          ]
+        },
+        "fixed_entropy": {
+          "mean": 0.2053103715749639,
+          "ci95": [
+            0.16500522359034167,
+            0.24789827051314214
+          ]
+        }
+      },
+      "graft": {
+        "update_path": 0.2183217272359627,
+        "fixed_loss": {
+          "mean": 0.23002232442989048,
+          "ci95": [
+            0.20086940712904683,
+            0.2626112161457593
+          ]
+        },
+        "resources": {
+          "response_tokens_cumulative": 3267515,
+          "nonpadding_input_tokens_cumulative": 3360550,
+          "step_counted_gpu_hours": 0.9990147830666198,
+          "grad_clipped_fraction": 1.0,
+          "allocated_gpu_hours_to_save": 1.1233333333333333,
+          "train_max_allocated_gib": 41.255099296569824,
+          "train_max_reserved_gib": 62.880859375
+        },
+        "loss_gain_per_million_response_tokens": {
+          "mean": 0.010658302896256468,
+          "ci95": [
+            0.009182282102233484,
+            0.012216699054697197
+          ]
+        },
+        "loss_gain_per_allocated_gpu_hour": {
+          "mean": 0.031002520404802482,
+          "ci95": [
+            0.02670911973585707,
+            0.03553553182051238
+          ]
+        },
+        "fixed_kl_to_base": {
+          "mean": 0.2256279766104756,
+          "ci95": [
+            0.19533287851419115,
+            0.2591471303250572
+          ]
+        },
+        "improvement": {
+          "mean": 0.03482616458806145,
+          "ci95": [
+            0.030003244503279444,
+            0.039918247411708914
+          ]
+        },
+        "cumulative_efficiency": {
+          "mean": 0.15951763037501643,
+          "ci95": [
+            0.13742674576246758,
+            0.18284138696175284
+          ]
+        },
+        "fixed_entropy": {
+          "mean": 0.23707877675483996,
+          "ci95": [
+            0.19278801292560185,
+            0.28417340341717423
+          ]
+        }
+      },
+      "grafting_minus_adam_efficiency": {
+        "mean": 0.07019858444185605,
+        "ci95": [
+          0.06054395724060504,
+          0.0804302409915929
+        ]
+      },
+      "grafting_minus_adam_fixed_loss": {
+        "mean": -0.0075650603791410235,
+        "ci95": [
+          -0.00893677284433907,
+          -0.00631164339272175
+        ]
+      },
+      "grafting_minus_adam_fixed_entropy": {
+        "mean": 0.031768405179876044,
+        "ci95": [
+          0.0259348494733601,
+          0.038524016229195907
+        ]
+      }
+    },
+    "25": {
+      "adam": {
+        "update_path": 0.6775947132669834,
+        "fixed_loss": {
+          "mean": 0.231020734410859,
+          "ci95": [
+            0.2018375820740276,
+            0.2640919001402022
+          ]
+        },
+        "resources": {
+          "response_tokens_cumulative": 4834114,
+          "nonpadding_input_tokens_cumulative": 5068752,
+          "step_counted_gpu_hours": 1.8322331762166382,
+          "grad_clipped_fraction": 1.0,
+          "allocated_gpu_hours_to_save": 2.08,
+          "train_max_allocated_gib": 40.482887268066406,
+          "train_max_reserved_gib": 63.958984375
+        },
+        "loss_gain_per_million_response_tokens": {
+          "mean": 0.0069977155290696395,
+          "ci95": [
+            0.005957770908536305,
+            0.008092721832279916
+          ]
+        },
+        "loss_gain_per_allocated_gpu_hour": {
+          "mean": 0.01626334356110238,
+          "ci95": [
+            0.013846415268148107,
+            0.018808240340158648
+          ]
+        },
+        "fixed_kl_to_base": {
+          "mean": 0.6953950616395252,
+          "ci95": [
+            0.6160716688901047,
+            0.7829971811282774
+          ]
+        },
+        "improvement": {
+          "mean": 0.03382775460709295,
+          "ci95": [
+            0.028800543757748064,
+            0.039121139907529995
+          ]
+        },
+        "cumulative_efficiency": {
+          "mean": 0.04992328591820678,
+          "ci95": [
+            0.04250408569288849,
+            0.057735308646240324
+          ]
+        },
+        "fixed_entropy": {
+          "mean": 0.23369049295562933,
+          "ci95": [
+            0.19254236507263983,
+            0.2769731536630289
+          ]
+        }
+      },
+      "graft": {
+        "update_path": 0.40389953502155196,
+        "fixed_loss": {
+          "mean": 0.22889047920777636,
+          "ci95": [
+            0.19971678489273964,
+            0.2613303630704545
+          ]
+        },
+        "resources": {
+          "response_tokens_cumulative": 8599741,
+          "nonpadding_input_tokens_cumulative": 8834379,
+          "step_counted_gpu_hours": 2.5793521633300562,
+          "grad_clipped_fraction": 0.6,
+          "allocated_gpu_hours_to_save": 2.8577777777777778,
+          "train_max_allocated_gib": 41.255099296569824,
+          "train_max_reserved_gib": 64.623046875
+        },
+        "loss_gain_per_million_response_tokens": {
+          "mean": 0.004181289856307948,
+          "ci95": [
+            0.0036094189104766477,
+            0.004779541965764165
+          ]
+        },
+        "loss_gain_per_allocated_gpu_hour": {
+          "mean": 0.012582507320823487,
+          "ci95": [
+            0.010861610035591454,
+            0.014382791875498607
+          ]
+        },
+        "fixed_kl_to_base": {
+          "mean": 0.23551952919628513,
+          "ci95": [
+            0.20495502135117138,
+            0.2676422205518622
+          ]
+        },
+        "improvement": {
+          "mean": 0.035958009810175565,
+          "ci95": [
+            0.031040067790601356,
+            0.041102823004202683
+          ]
+        },
+        "cumulative_efficiency": {
+          "mean": 0.08902711365651078,
+          "ci95": [
+            0.0768509619327615,
+            0.10176496737489298
+          ]
+        },
+        "fixed_entropy": {
+          "mean": 0.21927986018255458,
+          "ci95": [
+            0.1773117401069519,
+            0.26325239544525525
+          ]
+        }
+      },
+      "grafting_minus_adam_efficiency": {
+        "mean": 0.03910382773830401,
+        "ci95": [
+          0.033610019807937146,
+          0.04464478067134259
+        ]
+      },
+      "grafting_minus_adam_fixed_loss": {
+        "mean": -0.0021302552030826143,
+        "ci95": [
+          -0.003442780800566696,
+          -0.0007081205465389944
+        ]
+      },
+      "grafting_minus_adam_fixed_entropy": {
+        "mean": -0.014410632773074784,
+        "ci95": [
+          -0.019341728659296353,
+          -0.00965284761491887
+        ]
+      }
+    },
+    "50": {
+      "adam": {
+        "update_path": 1.097764794464297,
+        "fixed_loss": {
+          "mean": 0.22898885266498084,
+          "ci95": [
+            0.19990325216375107,
+            0.2617920839817809
+          ]
+        },
+        "resources": {
+          "response_tokens_cumulative": 14077442,
+          "nonpadding_input_tokens_cumulative": 14549652,
+          "step_counted_gpu_hours": 4.545643671266733,
+          "grad_clipped_fraction": 0.82,
+          "allocated_gpu_hours_to_save": 4.832222222222223,
+          "train_max_allocated_gib": 41.275424003601074,
+          "train_max_reserved_gib": 64.775390625
+        },
+        "loss_gain_per_million_response_tokens": {
+          "mean": 0.002547311958590992,
+          "ci95": [
+            0.0021815033346607327,
+            0.0029284663486842085
+          ]
+        },
+        "loss_gain_per_allocated_gpu_hour": {
+          "mean": 0.007420941070975852,
+          "ci95": [
+            0.006355251322107094,
+            0.008531336779788078
+          ]
+        },
+        "fixed_kl_to_base": {
+          "mean": 0.5661690646322128,
+          "ci95": [
+            0.501358338738709,
+            0.6361751333307859
+          ]
+        },
+        "improvement": {
+          "mean": 0.0358596363529711,
+          "ci95": [
+            0.030709986666493053,
+            0.04122531517255372
+          ]
+        },
+        "cumulative_efficiency": {
+          "mean": 0.03266604698365318,
+          "ci95": [
+            0.027975015068213552,
+            0.03755386889836582
+          ]
+        },
+        "fixed_entropy": {
+          "mean": 0.22536467912117564,
+          "ci95": [
+            0.18530147003648517,
+            0.2672858609448163
+          ]
+        }
+      },
+      "graft": {
+        "update_path": 0.643510577370429,
+        "fixed_loss": {
+          "mean": 0.22714186933977162,
+          "ci95": [
+            0.19831022241676882,
+            0.25918304974291023
+          ]
+        },
+        "resources": {
+          "response_tokens_cumulative": 17629515,
+          "nonpadding_input_tokens_cumulative": 18101725,
+          "step_counted_gpu_hours": 5.202473292098791,
+          "grad_clipped_fraction": 0.3,
+          "allocated_gpu_hours_to_save": 5.516666666666667,
+          "train_max_allocated_gib": 41.255099296569824,
+          "train_max_reserved_gib": 64.623046875
+        },
+        "loss_gain_per_million_response_tokens": {
+          "mean": 0.0021388347710178247,
+          "ci95": [
+            0.0018601822253438197,
+            0.0024317878468863214
+          ]
+        },
+        "loss_gain_per_allocated_gpu_hour": {
+          "mean": 0.006835036799670146,
+          "ci95": [
+            0.005944551742193155,
+            0.007771221810906363
+          ]
+        },
+        "fixed_kl_to_base": {
+          "mean": 0.24326384972916432,
+          "ci95": [
+            0.2127434923547378,
+            0.2753515102922724
+          ]
+        },
+        "improvement": {
+          "mean": 0.0377066196781803,
+          "ci95": [
+            0.03279411044443225,
+            0.04287124032350011
+          ]
+        },
+        "cumulative_efficiency": {
+          "mean": 0.058595182432370406,
+          "ci95": [
+            0.050961260929755815,
+            0.06662087902064398
+          ]
+        },
+        "fixed_entropy": {
+          "mean": 0.22393445648324875,
+          "ci95": [
+            0.1806008216311137,
+            0.26960412259788197
+          ]
+        }
+      },
+      "grafting_minus_adam_efficiency": {
+        "mean": 0.025929135448717232,
+        "ci95": [
+          0.022646325626613423,
+          0.02942235402584108
+        ]
+      },
+      "grafting_minus_adam_fixed_loss": {
+        "mean": -0.0018469833252092072,
+        "ci95": [
+          -0.0031841504553805806,
+          -0.0007262949391657915
+        ]
+      },
+      "grafting_minus_adam_fixed_entropy": {
+        "mean": -0.001430222637926873,
+        "ci95": [
+          -0.006695133064808786,
+          0.004143063154698647
+        ]
+      }
+    }
+  }
+}
