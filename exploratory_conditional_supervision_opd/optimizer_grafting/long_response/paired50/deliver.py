@@ -27,7 +27,7 @@ def git(*args,env=None):
 def main(training_only=False):
     raw=ROOT/'batch-scale-v1'
     if not training_only:
-        while not ((ROOT/'rank-publication.json').is_file() and (ROOT/'paired50-status').read_text()=='complete' and (DYN/'checkpoint_summary.json').is_file() and (raw/'results.json').is_file() and (raw/'rank_transfer.json').is_file()):
+        while not ((BATCH/'batch_curve.json').is_file() and (ROOT/'rank-publication.json').is_file() and (ROOT/'paired50-status').read_text()=='complete' and (DYN/'checkpoint_summary.json').is_file() and (raw/'results.json').is_file() and (raw/'rank_transfer.json').is_file()):
             time.sleep(60)
         x=read(raw/'results.json')
         lengths=np.array(x['held_lengths'])
@@ -113,6 +113,15 @@ def main(training_only=False):
         lines+=['','## Frozen batch-size replay','',f"Batch64 Graft minus Adam: {x['batch64']}; batch128: {x['batch128']}.",
                 f"Interaction (128 minus 64): {x['interaction']}. {verdict} on this Base draw; CIs resample held-out questions only.",'',
                 'See [online dynamics](dynamics/online.png), [compute and checkpoint efficiency](dynamics/efficiency.png) and [checkpoint measurements](dynamics/checkpoint_summary.json).']
+        curve=read(BATCH/'batch_curve.json')
+        np.testing.assert_allclose(curve['128-64'],x['interaction'])
+        lines+=['','## Matched 32 / 64 / 128 trajectories','',
+                '| Source size | AdamW gain | Grafting gain | Gap |','|---|---:|---:|---:|']
+        for size in ('32','64','128'):
+            v=curve[size]
+            lines.append(f"| {size} | {v['adam'][0]:.6f} | {v['graft'][0]:.6f} | {v['gap'][0]:.6f} |")
+        lines+=['',f"Change in gap, 64 minus 32: {curve['64-32']}; 128 minus 64: {curve['128-64']}.",
+                'Nested-split diagnostic; question bootstrap is conditional on this single trajectory bank.']
         rank_summary=rank['contrasts']['mean']
         lines+=['','## Cross-batch magnitude ranking','',
                 f"Borrowed minus random (estimate and paired 95% interval): {rank_summary['borrow_minus_random']}.",
