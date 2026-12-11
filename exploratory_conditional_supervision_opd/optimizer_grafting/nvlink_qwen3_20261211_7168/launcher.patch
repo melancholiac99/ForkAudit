@@ -1,0 +1,76 @@
+diff --git a/exploratory_conditional_supervision_opd/optimizer_grafting/preflight/train.py b/exploratory_conditional_supervision_opd/optimizer_grafting/preflight/train.py
+index 9a3e848..eb0f256 100644
+--- a/exploratory_conditional_supervision_opd/optimizer_grafting/preflight/train.py
++++ b/exploratory_conditional_supervision_opd/optimizer_grafting/preflight/train.py
+@@ -76,17 +76,20 @@ def prepare(args):
+     ray_dir = tempfile.mkdtemp(prefix="fa-qg-", dir="/tmp")
+     historic = json.loads((HERE.parent / "training/formal_argv.json").read_text())[2:]
+     opts = {item.split("=", 1)[0]: item.split("=", 1)[1] for item in historic}
++    context_length = int(opts["data.max_prompt_length"]) + args.max_response_length
+     opts.update({
++        "data.max_response_length": str(args.max_response_length),
+         "data.train_files": str(args.data), "data.val_files": json.dumps([str(args.validation)]),
++        "data.filter_overlong_prompts_workers": "8",
+         "+data.apply_chat_template_kwargs.enable_thinking": "False",
+         "actor_rollout_ref.model.path": str(args.student),
+         "reward_model.model.path": str(args.teacher),
+         "actor_rollout_ref.actor.ppo_max_token_len_per_gpu": str(args.actor_max_tokens_per_gpu),
+         "actor_rollout_ref.rollout.max_num_batched_tokens": "8192",
+-        "actor_rollout_ref.rollout.max_model_len": "3072",
+-        "+actor_rollout_ref.rollout.val_kwargs.max_tokens": "2048",
++        "actor_rollout_ref.rollout.max_model_len": str(context_length),
++        "+actor_rollout_ref.rollout.val_kwargs.max_tokens": str(args.max_response_length),
+         "actor_rollout_ref.rollout.gpu_memory_utilization": "0.45",
+-        "actor_rollout_ref.rollout.enforce_eager": "True",
++        "actor_rollout_ref.rollout.enforce_eager": str(not args.rollout_cuda_graph),
+         "trainer.experiment_name": f"qwen3-gen1-{args.arm}",
+         "trainer.n_gpus_per_node": str(args.gpus),
+         "trainer.validation_data_dir": str(out / "validation"),
+@@ -98,6 +101,9 @@ def prepare(args):
+         "ray_kwargs.ray_init.num_gpus": str(args.gpus),
+         "hydra.run.dir": str(out / "hydra"),
+     })
++    if context_length > 4096:
++        opts["actor_rollout_ref.rollout.log_prob_max_token_len_per_gpu"] = str(context_length)
++        opts["actor_rollout_ref.ref.log_prob_max_token_len_per_gpu"] = str(context_length)
+     if args.disable_activation_offload:
+         opts["actor_rollout_ref.model.enable_activation_offload"] = "False"
+     if args.resume_from:
+@@ -112,11 +118,13 @@ def prepare(args):
+                PYTHONPATH=os.pathsep.join((str(vendor), str(args.reference / "training/runtime"))),
+                OPD_OPTIMIZER_ARM=args.arm, OPD_OPTIMIZER_RUN=str(out),
+                VERL_FILE_LOGGER_PATH=str(out / "driver.jsonl"), HF_HUB_OFFLINE="1",
+-               TMPDIR=str(out / "tmp"), XDG_CACHE_HOME=str(out / "cache"), HF_HOME=str(out / "hf"),
++               TMPDIR=ray_dir, XDG_CACHE_HOME=str(out / "cache"), HF_HOME=os.environ.get("HF_HOME", str(out / "hf")),
+                WANDB_MODE="disabled", OMP_NUM_THREADS="2",
+                CPATH=os.pathsep.join(p for p in (str(include / "python3.12"), str(include),
+                                                  os.environ.get("CPATH")) if p),
+                OPD_MIN_FREE_GB="40")
++    if args.rollout_cuda_graph:
++        env["VLLM_CACHE_ROOT"] = str(out.parent / "vllm-cache")
+     argv = [str(python), str(args.reference / "training/runtime/train_entry.py"),
+             *(f"{k}={v}" for k, v in opts.items())]
+     (out / "argv.json").write_text(json.dumps(argv, indent=2) + "\n")
+@@ -133,14 +141,19 @@ def main():
+     for name in ("reference", "student", "teacher", "data", "validation", "output"):
+         parser.add_argument(name, type=lambda raw: Path(raw).resolve())
+     parser.add_argument("--arm", choices=["adam", "graft"], required=True)
+-    parser.add_argument("--steps", type=int, choices=[1, 10, 50], required=True)
++    parser.add_argument("--steps", type=int, choices=[1, 2, 10, 50], required=True)
+     parser.add_argument("--configure-only", action="store_true")
+     parser.add_argument("--resume-from", type=lambda raw: Path(raw).resolve())
+     parser.add_argument("--gpus", type=int, choices=[2, 4], default=4)
+-    parser.add_argument("--actor-max-tokens-per-gpu", type=int, default=4096)
++    parser.add_argument("--max-response-length", type=int, choices=[2048, 7168], default=2048)
++    parser.add_argument("--actor-max-tokens-per-gpu", type=int)
+     parser.add_argument("--disable-activation-offload", action="store_true")
++    parser.add_argument("--rollout-cuda-graph", action="store_true")
+     args = parser.parse_args()
+-    if args.actor_max_tokens_per_gpu < 3072:
++    context_length = 1024 + args.max_response_length
++    if args.actor_max_tokens_per_gpu is None:
++        args.actor_max_tokens_per_gpu = max(4096, context_length)
++    if args.actor_max_tokens_per_gpu < context_length:
+         parser.error("Actor packing must fit one maximum-length sequence")
+     first = 1
+     if args.resume_from:
