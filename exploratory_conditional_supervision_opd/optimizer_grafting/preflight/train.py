@@ -60,6 +60,14 @@ def prepare(args):
                  'reward_tensor = batch.batch["rm_scores"].detach()\n                            reward_extra_infos_dict = {}')
     replace_once(driver, 'batch.batch["true_reward_score"] = reward_tensor',
                  'batch.batch["true_reward_score"] = torch.zeros_like(batch.batch["responses"], dtype=torch.float32)')
+    source = driver.read_text()
+    first = "                        # --- C_align diagnostic:"
+    last = "                        # --- Top-K Metrics Analysis (Chunked) ---"
+    if source.count(first) != 1 or source.count(last) != 1:
+        raise ValueError("Backend differs at the archived covariance diagnostics")
+    start = source.index(first)
+    end = source.index(last, start)
+    driver.write_text(source[:start] + source[end:])
     for path in (actor, workers, driver, rollout_config):
         compile(path.read_text(), str(path), "exec")
     (out / "tmp").mkdir()
