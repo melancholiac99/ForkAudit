@@ -1,0 +1,48 @@
+{
+  "forkaudit_base": "24b2856b3c2bacdc400681722491a947e5329774",
+  "student_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "teacher_revision": "05d82d02780d4a6f8295b2909dbbd89e8a8b5aaa",
+  "training_data_sha256": "039f3afd689c846985bd2bf58e55a2210a8b08a1a9e1f60dbc07107a5f341925",
+  "world_size": 4,
+  "seed": 42,
+  "max_prompt_tokens": 1024,
+  "max_response_tokens": 2048,
+  "student_tied": true,
+  "teacher_tied": true,
+  "global_response_tokens": 86521,
+  "capture_sha256": {
+    "rank-0.json": "4c77359ddb0947c7687af541c2e80a78bbbc023b284f808c8fc5104b9b6c9fba",
+    "rank-1.json": "04ee8eed11adbc1d4407e8606636ae4d6353fe053087462c45aa209dd2aa8b1d",
+    "rank-2.json": "a7ecb0598b41730b390c8b5487e9c2f4b7989caa4993666620dab99e746dbd48",
+    "rank-3.json": "152dbd031053934ca15ae2518307f591b34a62698e9081fc4c346005775a6a78"
+  },
+  "raw_local_report_sha256": "5ff5d4a003ce2e0261ed3f2d6041530000dcdbacdc40971c201bdf8dd8f134d8",
+  "folds": [
+    {
+      "source_fold": 0,
+      "source_grad_norm": 4.189128875732422,
+      "adam_gain": 0.020078671732628988,
+      "graft_gain": 0.02490214087010608,
+      "graft_minus_adam": 0.004823469137477091,
+      "paired_ci": [
+        0.003345283028644108,
+        0.006281403853679196
+      ],
+      "holdout_questions": 32,
+      "maximum_tensor_relative_norm_error": 6.648930604372849e-08
+    },
+    {
+      "source_fold": 1,
+      "source_grad_norm": 4.146740436553955,
+      "adam_gain": 0.020010722778448547,
+      "graft_gain": 0.025950780462432738,
+      "graft_minus_adam": 0.005940057683984188,
+      "paired_ci": [
+        0.004642646899840738,
+        0.007356687886015364
+      ],
+      "holdout_questions": 32,
+      "maximum_tensor_relative_norm_error": 7.805459718228225e-08
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+"""Stage the historical complete-A veRL trainer for a fresh matched run."""
+import argparse
+import json
+import math
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[2]
+sys.path.insert(0, str(REPO / "exploratory_selfrl_opd"))
+from chunked_head import adapt
+
+
+def replace_once(path, old, new):
+    text = path.read_text()
+    if text.count(old) != 1:
+        raise ValueError(f"Backend differs at expected hook in {path}")
+    path.write_text(text.replace(old, new))
+
+
+def check_checkpoint(checkpoint):
+    expected = [checkpoint / "data.pt"]
+    expected.extend(checkpoint / "actor" / f"{kind}_world_size_4_rank_{rank}.pt"
+                    for rank in range(4) for kind in ("model", "optim", "extra_state"))
+    if any(not path.is_file() or path.stat().st_size == 0 for path in expected):
+        raise ValueError(f"Incomplete four-rank checkpoint at {checkpoint}")
+
+
+def prepare(args):
+    out = args.output.resolve()
+    if out.exists():
+        raise FileExistsError(out)
+    out.mkdir(parents=True)
+    sys.path.insert(0, str(args.reference))
+    from opd.backends import backend_path
+
+    vendor = out / "backend"
+    shutil.copytree(backend_path("verl-full"), vendor,
+                    ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+    actor = vendor / "verl/workers/actor/dp_actor.py"
+    workers = vendor / "verl/workers/fsdp_workers.py"
+    rollout_config = vendor / "verl/workers/config/rollout.py"
+    replace_once(rollout_config, '    mode: str = "sync"\n',
+                 '    mode: str = "sync"\n    seed: int = 0\n')
+    adapt(actor, workers)
+    shutil.copyfile(REPO / "exploratory_selfrl_opd/chunked_head.py", vendor / "selfrl_chunked_head.py")
+    shutil.copyfile(HERE / "optimizer.py", vendor / "qwen_grafting_optimizer.py")
+    replace_once(actor, "            self.actor_optimizer.step()",
+                 "            from qwen_grafting_optimizer import step\n            step(self)")
+    replace_once(actor,
+                 "            self.actor_optimizer.zero_grad()\n        else:\n            from qwen_grafting_optimizer",
+                 "            raise FloatingPointError('Nonfinite actor gradient')\n        else:\n            from qwen_grafting_optimizer")
+    driver = vendor / "verl/trainer/ppo/ray_trainer.py"
+    replace_once(driver,
+                 "reward_tensor, reward_extra_infos_dict = compute_reward(batch, self.reward_fn)",
+                 'reward_tensor = batch.batch["rm_scores"].detach()\n                            reward_extra_infos_dict = {}')
+    replace_once(driver, 'batch.batch["true_reward_score"] = reward_tensor',
+                 'batch.batch["true_reward_score"] = torch.zeros_like(batch.batch["responses"], dtype=torch.float32)')
+    for path in (actor, workers, driver, rollout_config):
+        compile(path.read_text(), str(path), "exec")
+    (out / "tmp").mkdir()
+    (out / "cache").mkdir()
+    (out / "hf").mkdir()
+    ray_dir = tempfile.mkdtemp(prefix="fa-qg-", dir="/tmp")
+    historic = json.loads((HERE.parent / "training/formal_argv.json").read_text())[2:]
+    opts = {item.split("=", 1)[0]: item.split("=", 1)[1] for item in historic}
+    opts.update({
+        "data.train_files": str(args.data), "data.val_files": json.dumps([str(args.validation)]),
+        "+data.apply_chat_template_kwargs.enable_thinking": "False",
+        "actor_rollout_ref.model.path": str(args.student),
+        "reward_model.model.path": str(args.teacher),
+        "actor_rollout_ref.actor.ppo_max_token_len_per_gpu": "4096",
+        "actor_rollout_ref.rollout.max_num_batched_tokens": "8192",
+        "actor_rollout_ref.rollout.max_model_len": "3072",
+        "+actor_rollout_ref.rollout.val_kwargs.max_tokens": "2048",
+        "actor_rollout_ref.rollout.gpu_memory_utilization": "0.45",
+        "actor_rollout_ref.rollout.enforce_eager": "True",
+        "trainer.experiment_name": f"qwen3-gen1-{args.arm}",
+        "trainer.validation_data_dir": str(out / "validation"),
+        "trainer.default_local_dir": str(out / "checkpoints"),
+        "trainer.total_training_steps": str(args.steps),
+        "trainer.save_freq": str(args.steps if args.steps > 1 else -1),
+        "actor_rollout_ref.actor.checkpoint.save_contents": "[model,optimizer,extra]",
+        "+ray_kwargs.ray_init._temp_dir": ray_dir,
+        "hydra.run.dir": str(out / "hydra"),
+    })
+    if args.resume_from:
+        opts.update({"trainer.resume_mode": "resume_path",
+                     "trainer.resume_from_path": str(args.resume_from)})
+    student_config = json.loads((args.student / "config.json").read_text())
+    if not student_config.get("tie_word_embeddings"):
+        raise ValueError("Qwen3 first-generation run expects tied embeddings")
+    python = Path(sys.executable)
+    include = python.parent.parent / "python-dev/usr/include"
+    env = dict(os.environ, PATH=str(python.parent) + os.pathsep + os.environ["PATH"],
+               PYTHONPATH=os.pathsep.join((str(vendor), str(args.reference / "training/runtime"))),
+               OPD_OPTIMIZER_ARM=args.arm, OPD_OPTIMIZER_RUN=str(out),
+               VERL_FILE_LOGGER_PATH=str(out / "driver.jsonl"), HF_HUB_OFFLINE="1",
+               TMPDIR=str(out / "tmp"), XDG_CACHE_HOME=str(out / "cache"), HF_HOME=str(out / "hf"),
+               WANDB_MODE="disabled", OMP_NUM_THREADS="2",
+               CPATH=os.pathsep.join(p for p in (str(include / "python3.12"), str(include),
+                                                 os.environ.get("CPATH")) if p),
+               OPD_MIN_FREE_GB="40")
+    argv = [str(python), str(args.reference / "training/runtime/train_entry.py"),
+            *(f"{k}={v}" for k, v in opts.items())]
+    (out / "argv.json").write_text(json.dumps(argv, indent=2) + "\n")
+    return argv, env
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("reference", "student", "teacher", "data", "validation", "output"):
+        parser.add_argument(name, type=lambda raw: Path(raw).resolve())
+    parser.add_argument("--arm", choices=["adam", "graft"], required=True)
+    parser.add_argument("--steps", type=int, choices=[1, 10, 50], required=True)
+    parser.add_argument("--configure-only", action="store_true")
+    parser.add_argument("--resume-from", type=lambda raw: Path(raw).resolve())
+    args = parser.parse_args()
+    first = 1
+    if args.resume_from:
+        checkpoint = args.resume_from
+        try:
+            step = int(checkpoint.name.removeprefix("global_step_"))
+        except ValueError:
+            parser.error("--resume-from must point to a global_step_N checkpoint")
+        if args.steps != 50 or step != 10 or not (checkpoint / "data.pt").is_file():
+            parser.error("Continuation requires the complete ten-step checkpoint")
+        check_checkpoint(checkpoint)
+        previous = json.loads((checkpoint.parent.parent / "completed.json").read_text())
+        if previous != {"arm": args.arm, "steps": step}:
+            parser.error("Resume only the completed arm with its own optimizer state")
+        first = step + 1
+    argv, env = prepare(args)
+    with (args.output / "resolved.yaml").open("w") as log:
+        subprocess.run([*argv, "--cfg", "job", "--resolve"], env=env, stdout=log, check=True)
+    if args.configure_only:
+        return
+    with (args.output / "launch.log").open("w") as log:
+        subprocess.run(argv, env=env, cwd=args.reference, stdout=log, stderr=subprocess.STDOUT, check=True)
+    receipts = [json.loads(line) for line in (args.output / "optimizer.jsonl").read_text().splitlines()]
+    expected_steps = list(range(first, args.steps + 1))
+    if [r["step"] for r in receipts] != expected_steps:
+        raise ValueError("Incomplete optimizer updates")
+    if any(r["update_norm"] <= 0 for r in receipts):
+        raise ValueError("Unexpected zero parameter movement")
+    metrics = [json.loads(line) for line in (args.output / "driver.jsonl").read_text().splitlines()]
+    metrics = [row for row in metrics if "actor/grad_norm" in row["data"]]
+    if [row["step"] for row in metrics] != expected_steps:
+        raise ValueError("Incomplete training metrics")
+    for row in metrics:
+        for key in ("actor/grad_norm", "critic/advantages/mean_sum_over_k"):
+            if not math.isfinite(row["data"][key]):
+                raise ValueError(f"Nonfinite {key} at step {row['step']}")
+        if row["data"]["actor/grad_norm"] <= 0:
+            raise ValueError(f"Zero actor gradient at step {row['step']}")
+    if args.steps > 1:
+        check_checkpoint(args.output / "checkpoints" / f"global_step_{args.steps}")
+    (args.output / "completed.json").write_text(json.dumps(dict(arm=args.arm, steps=args.steps)) + "\n")
+
+
+if __name__ == "__main__":
+    main()
