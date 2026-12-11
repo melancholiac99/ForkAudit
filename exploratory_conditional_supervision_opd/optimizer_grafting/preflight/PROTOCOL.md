@@ -51,3 +51,11 @@ done
 ```
 
 A continuation uses `--steps 50 --resume-from "$run/$arm-10/checkpoints/global_step_10"` with a new run directory and the same arm. The constant learning rate and restored optimizer and dataloader state preserve the schedule and batch order across the boundary. The vLLM process starts a new sampling stream when it restarts.
+
+On the measured host the PCIe path involving GPU 2 or 3 was slow. To reproduce the matched fast-pair runs, set `CUDA_VISIBLE_DEVICES=0,1` and `NCCL_P2P_LEVEL=PHB` and add the following options to every `train.py` call, including a continuation.
+
+```text
+--gpus 2 --actor-max-tokens-per-gpu 8192 --disable-activation-offload
+```
+
+The launcher keeps gradient checkpointing enabled and records the selected transport overrides alongside the resolved config and receipts.

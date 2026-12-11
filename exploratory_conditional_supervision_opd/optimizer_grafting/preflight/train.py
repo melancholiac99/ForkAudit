@@ -22,12 +22,12 @@ def replace_once(path, old, new):
     path.write_text(text.replace(old, new))
 
 
-def check_checkpoint(checkpoint):
+def check_checkpoint(checkpoint, gpus):
     expected = [checkpoint / "data.pt"]
-    expected.extend(checkpoint / "actor" / f"{kind}_world_size_4_rank_{rank}.pt"
-                    for rank in range(4) for kind in ("model", "optim", "extra_state"))
+    expected.extend(checkpoint / "actor" / f"{kind}_world_size_{gpus}_rank_{rank}.pt"
+                    for rank in range(gpus) for kind in ("model", "optim", "extra_state"))
     if any(not path.is_file() or path.stat().st_size == 0 for path in expected):
-        raise ValueError(f"Incomplete four-rank checkpoint at {checkpoint}")
+        raise ValueError(f"Incomplete {gpus}-rank checkpoint at {checkpoint}")
 
 
 def prepare(args):
@@ -81,21 +81,25 @@ def prepare(args):
         "+data.apply_chat_template_kwargs.enable_thinking": "False",
         "actor_rollout_ref.model.path": str(args.student),
         "reward_model.model.path": str(args.teacher),
-        "actor_rollout_ref.actor.ppo_max_token_len_per_gpu": "4096",
+        "actor_rollout_ref.actor.ppo_max_token_len_per_gpu": str(args.actor_max_tokens_per_gpu),
         "actor_rollout_ref.rollout.max_num_batched_tokens": "8192",
         "actor_rollout_ref.rollout.max_model_len": "3072",
         "+actor_rollout_ref.rollout.val_kwargs.max_tokens": "2048",
         "actor_rollout_ref.rollout.gpu_memory_utilization": "0.45",
         "actor_rollout_ref.rollout.enforce_eager": "True",
         "trainer.experiment_name": f"qwen3-gen1-{args.arm}",
+        "trainer.n_gpus_per_node": str(args.gpus),
         "trainer.validation_data_dir": str(out / "validation"),
         "trainer.default_local_dir": str(out / "checkpoints"),
         "trainer.total_training_steps": str(args.steps),
         "trainer.save_freq": str(args.steps if args.steps > 1 else -1),
         "actor_rollout_ref.actor.checkpoint.save_contents": "[model,optimizer,extra]",
         "+ray_kwargs.ray_init._temp_dir": ray_dir,
+        "ray_kwargs.ray_init.num_gpus": str(args.gpus),
         "hydra.run.dir": str(out / "hydra"),
     })
+    if args.disable_activation_offload:
+        opts["actor_rollout_ref.model.enable_activation_offload"] = "False"
     if args.resume_from:
         opts.update({"trainer.resume_mode": "resume_path",
                      "trainer.resume_from_path": str(args.resume_from)})
@@ -116,6 +120,11 @@ def prepare(args):
     argv = [str(python), str(args.reference / "training/runtime/train_entry.py"),
             *(f"{k}={v}" for k, v in opts.items())]
     (out / "argv.json").write_text(json.dumps(argv, indent=2) + "\n")
+    transport_keys = ("NCCL_P2P_LEVEL", "NCCL_SHM_USE_CUDA_MEMCPY",
+                      "NCCL_P2P_USE_CUDA_MEMCPY", "NCCL_MIN_NCHANNELS",
+                      "NCCL_ALGO", "NCCL_PROTO")
+    transport = {key: env[key] for key in transport_keys if key in env}
+    (out / "transport.json").write_text(json.dumps(transport, indent=2) + "\n")
     return argv, env
 
 
@@ -127,7 +136,12 @@ def main():
     parser.add_argument("--steps", type=int, choices=[1, 10, 50], required=True)
     parser.add_argument("--configure-only", action="store_true")
     parser.add_argument("--resume-from", type=lambda raw: Path(raw).resolve())
+    parser.add_argument("--gpus", type=int, choices=[2, 4], default=4)
+    parser.add_argument("--actor-max-tokens-per-gpu", type=int, default=4096)
+    parser.add_argument("--disable-activation-offload", action="store_true")
     args = parser.parse_args()
+    if args.actor_max_tokens_per_gpu < 3072:
+        parser.error("Actor packing must fit one maximum-length sequence")
     first = 1
     if args.resume_from:
         checkpoint = args.resume_from
@@ -137,7 +151,7 @@ def main():
             parser.error("--resume-from must point to a global_step_N checkpoint")
         if args.steps != 50 or step != 10 or not (checkpoint / "data.pt").is_file():
             parser.error("Continuation requires the complete ten-step checkpoint")
-        check_checkpoint(checkpoint)
+        check_checkpoint(checkpoint, args.gpus)
         previous = json.loads((checkpoint.parent.parent / "completed.json").read_text())
         if previous != {"arm": args.arm, "steps": step}:
             parser.error("Resume only the completed arm with its own optimizer state")
@@ -166,7 +180,7 @@ def main():
         if row["data"]["actor/grad_norm"] <= 0:
             raise ValueError(f"Zero actor gradient at step {row['step']}")
     if args.steps > 1:
-        check_checkpoint(args.output / "checkpoints" / f"global_step_{args.steps}")
+        check_checkpoint(args.output / "checkpoints" / f"global_step_{args.steps}", args.gpus)
     (args.output / "completed.json").write_text(json.dumps(dict(arm=args.arm, steps=args.steps)) + "\n")
 
 
