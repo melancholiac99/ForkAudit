@@ -1,0 +1,740 @@
+{
+  "graft_2048": {
+    "all": {
+      "n": 720,
+      "correct": 263,
+      "mean_tokens": 15864.030555555555,
+      "q10_median_q90_tokens": [
+        3152.7000000000003,
+        14914.5,
+        28570.3
+      ],
+      "finish_reasons": {
+        "stop": 696,
+        "length": 24
+      },
+      "missing_box": 22,
+      "median_repeat_16gram": 0.09101619488624238,
+      "median_tail_repeat_16gram": 0.126953125
+    },
+    "2024": {
+      "n": 360,
+      "correct": 156,
+      "mean_tokens": 16311.7,
+      "q10_median_q90_tokens": [
+        3152.6,
+        14428.5,
+        31504.900000000005
+      ],
+      "finish_reasons": {
+        "stop": 340,
+        "length": 20
+      },
+      "missing_box": 18,
+      "median_repeat_16gram": 0.0929368969087061,
+      "median_tail_repeat_16gram": 0.121337890625
+    },
+    "2025": {
+      "n": 360,
+      "correct": 107,
+      "mean_tokens": 15416.361111111111,
+      "q10_median_q90_tokens": [
+        3591.899999999999,
+        15620.0,
+        26136.800000000007
+      ],
+      "finish_reasons": {
+        "stop": 356,
+        "length": 4
+      },
+      "missing_box": 4,
+      "median_repeat_16gram": 0.08808703487081213,
+      "median_tail_repeat_16gram": 0.130859375
+    },
+    "correct": {
+      "n": 263,
+      "correct": 263,
+      "mean_tokens": 8222.954372623573,
+      "q10_median_q90_tokens": [
+        1529.6000000000001,
+        7035.0,
+        17798.200000000004
+      ],
+      "finish_reasons": {
+        "stop": 263
+      },
+      "missing_box": 0,
+      "median_repeat_16gram": 0.05097706032285471,
+      "median_tail_repeat_16gram": 0.068359375
+    },
+    "incorrect": {
+      "n": 457,
+      "correct": 0,
+      "mean_tokens": 20261.4113785558,
+      "q10_median_q90_tokens": [
+        10873.4,
+        19145.0,
+        32059.00000000001
+      ],
+      "finish_reasons": {
+        "length": 24,
+        "stop": 433
+      },
+      "missing_box": 22,
+      "median_repeat_16gram": 0.10889622196780928,
+      "median_tail_repeat_16gram": 0.16796875
+    },
+    "length_bins": {
+      "1-4096": {
+        "n": 86,
+        "correct": 86,
+        "median_repeat_16gram": 0.025025348416469514
+      },
+      "4097-8192": {
+        "n": 82,
+        "correct": 69,
+        "median_repeat_16gram": 0.05570386305989648
+      },
+      "8193-16384": {
+        "n": 223,
+        "correct": 76,
+        "median_repeat_16gram": 0.07384435342305441
+      },
+      "16385-24576": {
+        "n": 204,
+        "correct": 24,
+        "median_repeat_16gram": 0.11305722976406873
+      },
+      "24577-38912": {
+        "n": 125,
+        "correct": 8,
+        "median_repeat_16gram": 0.14833516282473472
+      }
+    }
+  },
+  "graft_7168": {
+    "all": {
+      "n": 720,
+      "correct": 225,
+      "mean_tokens": 11956.891666666666,
+      "q10_median_q90_tokens": [
+        2698.6000000000004,
+        11392.5,
+        21020.1
+      ],
+      "finish_reasons": {
+        "stop": 708,
+        "length": 12
+      },
+      "missing_box": 11,
+      "median_repeat_16gram": 0.07624575257467846,
+      "median_tail_repeat_16gram": 0.10400390625
+    },
+    "2024": {
+      "n": 360,
+      "correct": 124,
+      "mean_tokens": 12999.591666666667,
+      "q10_median_q90_tokens": [
+        3073.5,
+        12234.0,
+        22679.2
+      ],
+      "finish_reasons": {
+        "stop": 349,
+        "length": 11
+      },
+      "missing_box": 10,
+      "median_repeat_16gram": 0.08701136344251983,
+      "median_tail_repeat_16gram": 0.118408203125
+    },
+    "2025": {
+      "n": 360,
+      "correct": 101,
+      "mean_tokens": 10914.191666666668,
+      "q10_median_q90_tokens": [
+        2281.2,
+        11139.0,
+        19019.5
+      ],
+      "finish_reasons": {
+        "stop": 359,
+        "length": 1
+      },
+      "missing_box": 1,
+      "median_repeat_16gram": 0.07151123326984844,
+      "median_tail_repeat_16gram": 0.096435546875
+    },
+    "correct": {
+      "n": 225,
+      "correct": 225,
+      "mean_tokens": 5341.071111111111,
+      "q10_median_q90_tokens": [
+        1581.4,
+        4280.0,
+        11716.8
+      ],
+      "finish_reasons": {
+        "stop": 225
+      },
+      "missing_box": 0,
+      "median_repeat_16gram": 0.04219506571362693,
+      "median_tail_repeat_16gram": 0.04541015625
+    },
+    "incorrect": {
+      "n": 495,
+      "correct": 0,
+      "mean_tokens": 14964.082828282828,
+      "q10_median_q90_tokens": [
+        7059.6,
+        14048.0,
+        22755.6
+      ],
+      "finish_reasons": {
+        "stop": 483,
+        "length": 12
+      },
+      "missing_box": 11,
+      "median_repeat_16gram": 0.09233597285067874,
+      "median_tail_repeat_16gram": 0.1357421875
+    },
+    "length_bins": {
+      "1-4096": {
+        "n": 114,
+        "correct": 109,
+        "median_repeat_16gram": 0.026549615259292676
+      },
+      "4097-8192": {
+        "n": 133,
+        "correct": 68,
+        "median_repeat_16gram": 0.053265400648448355
+      },
+      "8193-16384": {
+        "n": 294,
+        "correct": 45,
+        "median_repeat_16gram": 0.08199508265616433
+      },
+      "16385-24576": {
+        "n": 150,
+        "correct": 3,
+        "median_repeat_16gram": 0.13669379291457187
+      },
+      "24577-38912": {
+        "n": 29,
+        "correct": 0,
+        "median_repeat_16gram": 0.20232052211747642
+      }
+    }
+  },
+  "paired": {
+    "length_delta": {
+      "mean": -3907.1388888888896,
+      "ci95": [
+        -4756.795972222221,
+        -3075.606076388889
+      ]
+    },
+    "accuracy_delta": {
+      "mean": -0.05277777777777778,
+      "ci95": [
+        -0.09166666666666666,
+        -0.016666666666666663
+      ]
+    },
+    "cap_delta": {
+      "mean": -0.016666666666666666,
+      "ci95": [
+        -0.03611111111111111,
+        -6.505213034913027e-19
+      ]
+    },
+    "missing_delta": {
+      "mean": -0.015277777777777776,
+      "ci95": [
+        -0.03333333333333333,
+        0.0
+      ]
+    },
+    "by_question": [
+      {
+        "year": 2024,
+        "question": 0,
+        "correct_2048": 12,
+        "correct_7168": 12,
+        "mean_tokens_2048": 1795.8333333333333,
+        "mean_tokens_7168": 1961.0
+      },
+      {
+        "year": 2024,
+        "question": 1,
+        "correct_2048": 12,
+        "correct_7168": 12,
+        "mean_tokens_2048": 2594.25,
+        "mean_tokens_7168": 5345.083333333333
+      },
+      {
+        "year": 2024,
+        "question": 2,
+        "correct_2048": 11,
+        "correct_7168": 5,
+        "mean_tokens_2048": 12332.25,
+        "mean_tokens_7168": 15667.833333333334
+      },
+      {
+        "year": 2024,
+        "question": 3,
+        "correct_2048": 12,
+        "correct_7168": 12,
+        "mean_tokens_2048": 7582.416666666667,
+        "mean_tokens_7168": 5274.583333333333
+      },
+      {
+        "year": 2024,
+        "question": 4,
+        "correct_2048": 9,
+        "correct_7168": 11,
+        "mean_tokens_2048": 7803.416666666667,
+        "mean_tokens_7168": 6023.75
+      },
+      {
+        "year": 2024,
+        "question": 5,
+        "correct_2048": 8,
+        "correct_7168": 10,
+        "mean_tokens_2048": 10642.666666666666,
+        "mean_tokens_7168": 5280.5
+      },
+      {
+        "year": 2024,
+        "question": 6,
+        "correct_2048": 12,
+        "correct_7168": 11,
+        "mean_tokens_2048": 10765.833333333334,
+        "mean_tokens_7168": 3544.6666666666665
+      },
+      {
+        "year": 2024,
+        "question": 7,
+        "correct_2048": 0,
+        "correct_7168": 0,
+        "mean_tokens_2048": 15811.5,
+        "mean_tokens_7168": 14632.5
+      },
+      {
+        "year": 2024,
+        "question": 8,
+        "correct_2048": 3,
+        "correct_7168": 1,
+        "mean_tokens_2048": 20037.916666666668,
+        "mean_tokens_7168": 12648.25
+      },
+      {
+        "year": 2024,
+        "question": 9,
+        "correct_2048": 7,
+        "correct_7168": 0,
+        "mean_tokens_2048": 23189.333333333332,
+        "mean_tokens_7168": 19264.5
+      },
+      {
+        "year": 2024,
+        "question": 10,
+        "correct_2048": 0,
+        "correct_7168": 0,
+        "mean_tokens_2048": 24428.416666666668,
+        "mean_tokens_7168": 20303.083333333332
+      },
+      {
+        "year": 2024,
+        "question": 11,
+        "correct_2048": 0,
+        "correct_7168": 0,
+        "mean_tokens_2048": 12538.0,
+        "mean_tokens_7168": 9813.25
+      },
+      {
+        "year": 2024,
+        "question": 12,
+        "correct_2048": 5,
+        "correct_7168": 1,
+        "mean_tokens_2048": 14229.666666666666,
+        "mean_tokens_7168": 12978.5
+      },
+      {
+        "year": 2024,
+        "question": 13,
+        "correct_2048": 0,
+        "correct_7168": 0,
+        "mean_tokens_2048": 26810.166666666668,
+        "mean_tokens_7168": 19716.5
+      },
+      {
+        "year": 2024,
+        "question": 14,
+        "correct_2048": 10,
+        "correct_7168": 11,
+        "mean_tokens_2048": 14306.5,
+        "mean_tokens_7168": 9253.083333333334
+      },
+      {
+        "year": 2024,
+        "question": 15,
+        "correct_2048": 5,
+        "correct_7168": 4,
+        "mean_tokens_2048": 13063.666666666666,
+        "mean_tokens_7168": 11843.666666666666
+      },
+      {
+        "year": 2024,
+        "question": 16,
+        "correct_2048": 8,
+        "correct_7168": 4,
+        "mean_tokens_2048": 11507.666666666666,
+        "mean_tokens_7168": 11420.083333333334
+      },
+      {
+        "year": 2024,
+        "question": 17,
+        "correct_2048": 4,
+        "correct_7168": 5,
+        "mean_tokens_2048": 24741.166666666668,
+        "mean_tokens_7168": 12050.083333333334
+      },
+      {
+        "year": 2024,
+        "question": 18,
+        "correct_2048": 12,
+        "correct_7168": 11,
+        "mean_tokens_2048": 2461.25,
+        "mean_tokens_7168": 2636.1666666666665
+      },
+      {
+        "year": 2024,
+        "question": 19,
+        "correct_2048": 0,
+        "correct_7168": 0,
+        "mean_tokens_2048": 19601.416666666668,
+        "mean_tokens_7168": 17148.25
+      },
+      {
+        "year": 2024,
+        "question": 20,
+        "correct_2048": 9,
+        "correct_7168": 5,
+        "mean_tokens_2048": 14521.25,
+        "mean_tokens_7168": 15083.916666666666
+      },
+      {
+        "year": 2024,
+        "question": 21,
+        "correct_2048": 4,
+        "correct_7168": 1,
+        "mean_tokens_2048": 26849.166666666668,
+        "mean_tokens_7168": 23059.416666666668
+      },
+      {
+        "year": 2024,
+        "question": 22,
+        "correct_2048": 0,
+        "correct_7168": 0,
+        "mean_tokens_2048": 28503.25,
+        "mean_tokens_7168": 18903.166666666668
+      },
+      {
+        "year": 2024,
+        "question": 23,
+        "correct_2048": 0,
+        "correct_7168": 0,
+        "mean_tokens_2048": 14567.333333333334,
+        "mean_tokens_7168": 9297.333333333334
+      },
+      {
+        "year": 2024,
+        "question": 24,
+        "correct_2048": 7,
+        "correct_7168": 6,
+        "mean_tokens_2048": 11691.333333333334,
+        "mean_tokens_7168": 13418.166666666666
+      },
+      {
+        "year": 2024,
+        "question": 25,
+        "correct_2048": 0,
+        "correct_7168": 0,
+        "mean_tokens_2048": 27399.0,
+        "mean_tokens_7168": 17420.583333333332
+      },
+      {
+        "year": 2024,
+        "question": 26,
+        "correct_2048": 0,
+        "correct_7168": 0,
+        "mean_tokens_2048": 27034.25,
+        "mean_tokens_7168": 18146.0
+      },
+      {
+        "year": 2024,
+        "question": 27,
+        "correct_2048": 6,
+        "correct_7168": 2,
+        "mean_tokens_2048": 19962.0,
+        "mean_tokens_7168": 15793.833333333334
+      },
+      {
+        "year": 2024,
+        "question": 28,
+        "correct_2048": 0,
+        "correct_7168": 0,
+        "mean_tokens_2048": 31513.666666666668,
+        "mean_tokens_7168": 31865.583333333332
+      },
+      {
+        "year": 2024,
+        "question": 29,
+        "correct_2048": 0,
+        "correct_7168": 0,
+        "mean_tokens_2048": 11066.416666666666,
+        "mean_tokens_7168": 10194.416666666666
+      },
+      {
+        "year": 2025,
+        "question": 0,
+        "correct_2048": 12,
+        "correct_7168": 12,
+        "mean_tokens_2048": 2063.0833333333335,
+        "mean_tokens_7168": 1764.75
+      },
+      {
+        "year": 2025,
+        "question": 1,
+        "correct_2048": 4,
+        "correct_7168": 4,
+        "mean_tokens_2048": 14667.333333333334,
+        "mean_tokens_7168": 10842.416666666666
+      },
+      {
+        "year": 2025,
+        "question": 2,
+        "correct_2048": 10,
+        "correct_7168": 9,
+        "mean_tokens_2048": 5508.083333333333,
+        "mean_tokens_7168": 4061.25
+      },
+      {
+        "year": 2025,
+        "question": 3,
+        "correct_2048": 10,
+        "correct_7168": 9,
+        "mean_tokens_2048": 11356.25,
+        "mean_tokens_7168": 8704.333333333334
+      },
+      {
+        "year": 2025,
+        "question": 4,
+        "correct_2048": 4,
+        "correct_7168": 5,
+        "mean_tokens_2048": 14068.916666666666,
+        "mean_tokens_7168": 9222.75
+      },
+      {
+        "year": 2025,
+        "question": 5,
+        "correct_2048": 12,
+        "correct_7168": 11,
+        "mean_tokens_2048": 1759.0,
+        "mean_tokens_7168": 1870.5833333333333
+      },
+      {
+        "year": 2025,
+        "question": 6,
+        "correct_2048": 0,
+        "correct_7168": 0,
+        "mean_tokens_2048": 18461.583333333332,
+        "mean_tokens_7168": 11634.583333333334
+      },
+      {
+        "year": 2025,
+        "question": 7,
+        "correct_2048": 3,
+        "correct_7168": 1,
+        "mean_tokens_2048": 16920.583333333332,
+        "mean_tokens_7168": 10464.416666666666
+      },
+      {
+        "year": 2025,
+        "question": 8,
+        "correct_2048": 0,
+        "correct_7168": 0,
+        "mean_tokens_2048": 33784.166666666664,
+        "mean_tokens_7168": 24539.333333333332
+      },
+      {
+        "year": 2025,
+        "question": 9,
+        "correct_2048": 3,
+        "correct_7168": 2,
+        "mean_tokens_2048": 15595.583333333334,
+        "mean_tokens_7168": 10491.666666666666
+      },
+      {
+        "year": 2025,
+        "question": 10,
+        "correct_2048": 0,
+        "correct_7168": 0,
+        "mean_tokens_2048": 25802.083333333332,
+        "mean_tokens_7168": 17734.5
+      },
+      {
+        "year": 2025,
+        "question": 11,
+        "correct_2048": 0,
+        "correct_7168": 0,
+        "mean_tokens_2048": 22783.083333333332,
+        "mean_tokens_7168": 16818.583333333332
+      },
+      {
+        "year": 2025,
+        "question": 12,
+        "correct_2048": 0,
+        "correct_7168": 0,
+        "mean_tokens_2048": 12745.75,
+        "mean_tokens_7168": 7954.166666666667
+      },
+      {
+        "year": 2025,
+        "question": 13,
+        "correct_2048": 0,
+        "correct_7168": 0,
+        "mean_tokens_2048": 15453.333333333334,
+        "mean_tokens_7168": 13658.166666666666
+      },
+      {
+        "year": 2025,
+        "question": 14,
+        "correct_2048": 0,
+        "correct_7168": 0,
+        "mean_tokens_2048": 17333.75,
+        "mean_tokens_7168": 13922.5
+      },
+      {
+        "year": 2025,
+        "question": 15,
+        "correct_2048": 12,
+        "correct_7168": 12,
+        "mean_tokens_2048": 4201.75,
+        "mean_tokens_7168": 2588.9166666666665
+      },
+      {
+        "year": 2025,
+        "question": 16,
+        "correct_2048": 12,
+        "correct_7168": 12,
+        "mean_tokens_2048": 2511.0,
+        "mean_tokens_7168": 2158.25
+      },
+      {
+        "year": 2025,
+        "question": 17,
+        "correct_2048": 0,
+        "correct_7168": 0,
+        "mean_tokens_2048": 22748.333333333332,
+        "mean_tokens_7168": 16668.666666666668
+      },
+      {
+        "year": 2025,
+        "question": 18,
+        "correct_2048": 11,
+        "correct_7168": 12,
+        "mean_tokens_2048": 7099.083333333333,
+        "mean_tokens_7168": 4353.333333333333
+      },
+      {
+        "year": 2025,
+        "question": 19,
+        "correct_2048": 0,
+        "correct_7168": 1,
+        "mean_tokens_2048": 17770.0,
+        "mean_tokens_7168": 13014.166666666666
+      },
+      {
+        "year": 2025,
+        "question": 20,
+        "correct_2048": 2,
+        "correct_7168": 5,
+        "mean_tokens_2048": 24733.5,
+        "mean_tokens_7168": 14442.333333333334
+      },
+      {
+        "year": 2025,
+        "question": 21,
+        "correct_2048": 1,
+        "correct_7168": 1,
+        "mean_tokens_2048": 13842.916666666666,
+        "mean_tokens_7168": 8323.083333333334
+      },
+      {
+        "year": 2025,
+        "question": 22,
+        "correct_2048": 0,
+        "correct_7168": 0,
+        "mean_tokens_2048": 15510.166666666666,
+        "mean_tokens_7168": 11898.416666666666
+      },
+      {
+        "year": 2025,
+        "question": 23,
+        "correct_2048": 4,
+        "correct_7168": 0,
+        "mean_tokens_2048": 17816.166666666668,
+        "mean_tokens_7168": 10254.583333333334
+      },
+      {
+        "year": 2025,
+        "question": 24,
+        "correct_2048": 0,
+        "correct_7168": 1,
+        "mean_tokens_2048": 12640.416666666666,
+        "mean_tokens_7168": 8417.416666666666
+      },
+      {
+        "year": 2025,
+        "question": 25,
+        "correct_2048": 1,
+        "correct_7168": 0,
+        "mean_tokens_2048": 15169.916666666666,
+        "mean_tokens_7168": 9686.5
+      },
+      {
+        "year": 2025,
+        "question": 26,
+        "correct_2048": 0,
+        "correct_7168": 1,
+        "mean_tokens_2048": 24168.916666666668,
+        "mean_tokens_7168": 21082.25
+      },
+      {
+        "year": 2025,
+        "question": 27,
+        "correct_2048": 0,
+        "correct_7168": 0,
+        "mean_tokens_2048": 22447.166666666668,
+        "mean_tokens_7168": 12733.25
+      },
+      {
+        "year": 2025,
+        "question": 28,
+        "correct_2048": 6,
+        "correct_7168": 3,
+        "mean_tokens_2048": 18212.916666666668,
+        "mean_tokens_7168": 14569.916666666666
+      },
+      {
+        "year": 2025,
+        "question": 29,
+        "correct_2048": 0,
+        "correct_7168": 0,
+        "mean_tokens_2048": 15316.0,
+        "mean_tokens_7168": 13550.666666666666
+      }
+    ]
+  }
+}
