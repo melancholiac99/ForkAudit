@@ -144,6 +144,11 @@ def main(fold):
             assert item["question"]==panel[i]["qid"]
             gain=scores["base"][i]-scores[method][i]
             assert abs((gain-item[method])/item["tokens"])<2e-6
+    finite_path = ROOT / f"behavior/finite-fold{fold}.json"
+    finite_tmp = finite_path.with_suffix(".tmp")
+    finite_tmp.write_text(json.dumps(dict(fold=fold, moves=move, rows=reports,
+        probes_sha256=hashlib.sha256(probes_file.read_bytes()).hexdigest()), allow_nan=False) + "\n")
+    finite_tmp.replace(finite_path)
     with torch.no_grad():
         for (_,p),orig in zip(params,initial,strict=True):p.copy_(orig)
     for metric in ("stop","continuation","content"):
