@@ -1,0 +1,81 @@
+{
+  "checkpoint_step": 10,
+  "idle_results": [
+    {
+      "transport": "default",
+      "measurements": [
+        {
+          "operation": "all_gather",
+          "shard_mib": 8,
+          "median_ms": 20.61516761779785
+        },
+        {
+          "operation": "reduce_scatter",
+          "shard_mib": 8,
+          "median_ms": 19.87071990966797
+        },
+        {
+          "operation": "all_gather",
+          "shard_mib": 32,
+          "median_ms": 82.80166625976562
+        },
+        {
+          "operation": "reduce_scatter",
+          "shard_mib": 32,
+          "median_ms": 81.12537384033203
+        }
+      ]
+    },
+    {
+      "transport": "shm-copy",
+      "measurements": [
+        {
+          "operation": "all_gather",
+          "shard_mib": 8,
+          "median_ms": 27.31007957458496
+        },
+        {
+          "operation": "reduce_scatter",
+          "shard_mib": 8,
+          "median_ms": 17.707008361816406
+        },
+        {
+          "operation": "all_gather",
+          "shard_mib": 32,
+          "median_ms": 70.98982238769531
+        },
+        {
+          "operation": "reduce_scatter",
+          "shard_mib": 32,
+          "median_ms": 72.42546844482422
+        }
+      ]
+    },
+    {
+      "transport": "pcie",
+      "measurements": [
+        {
+          "operation": "all_gather",
+          "shard_mib": 8,
+          "median_ms": 14.77017593383789
+        },
+        {
+          "operation": "reduce_scatter",
+          "shard_mib": 8,
+          "median_ms": 14.825471878051758
+        },
+        {
+          "operation": "all_gather",
+          "shard_mib": 32,
+          "median_ms": 59.11040115356445
+        },
+        {
+          "operation": "reduce_scatter",
+          "shard_mib": 32,
+          "median_ms": 58.74892807006836
+        }
+      ]
+    }
+  ],
+  "chosen": "pcie"
+}

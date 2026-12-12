@@ -1,0 +1,72 @@
+{
+  "transport": "pcie",
+  "resume_step": 10,
+  "rank_checks": {
+    "0": {
+      "checkpoint_rng_scheduler_model_optimizer_loaded": true,
+      "rollout_rng_and_requests_restored": true,
+      "worker_log": "worker-f1086471c87e55ae252f5e7c824395bbb2c26e2aa6523632286bb7de-01000000-21490.out"
+    },
+    "1": {
+      "checkpoint_rng_scheduler_model_optimizer_loaded": true,
+      "rollout_rng_and_requests_restored": true,
+      "worker_log": "worker-edf6cc668b7648da52ca94183ab1462c0812d357521cb94c86d4e44e-01000000-21491.out"
+    }
+  },
+  "rollout_rng_sha256": "52dbd8953f0ee6c0dc36562bc6110cda49274cb1df69efab648eb75c96e756c1",
+  "optimizer_step_and_momentum_continuity_verified": true,
+  "timing_before_steps": [
+    8,
+    9,
+    10
+  ],
+  "timing_after_steps": [
+    11,
+    12
+  ],
+  "timing_before_median_seconds": 159.85884101300053,
+  "timing_after_median_seconds": 139.65793304949966,
+  "time_reduction_pct": 12.636716139996306,
+  "step_timings": [
+    {
+      "step": 8,
+      "step_seconds": 180.207921575,
+      "student_update_seconds": 67.05696872099998,
+      "weight_sync_seconds": 9.280416488647461,
+      "reward_scoring_seconds": 40.6747357940003,
+      "total_tokens": 136819
+    },
+    {
+      "step": 9,
+      "step_seconds": 159.78271902400047,
+      "student_update_seconds": 67.00483953499952,
+      "weight_sync_seconds": 9.16964340209961,
+      "reward_scoring_seconds": 38.586800903999574,
+      "total_tokens": 139475
+    },
+    {
+      "step": 10,
+      "step_seconds": 159.85884101300053,
+      "student_update_seconds": 67.21091570999943,
+      "weight_sync_seconds": 9.214757919311523,
+      "reward_scoring_seconds": 38.48436508699979,
+      "total_tokens": 137847
+    },
+    {
+      "step": 11,
+      "step_seconds": 145.42814485299914,
+      "student_update_seconds": 57.71835816299972,
+      "weight_sync_seconds": 6.574520587921143,
+      "reward_scoring_seconds": 41.98008236700025,
+      "total_tokens": 137507
+    },
+    {
+      "step": 12,
+      "step_seconds": 133.88772124600018,
+      "student_update_seconds": 56.12350467900069,
+      "weight_sync_seconds": 6.591514587402344,
+      "reward_scoring_seconds": 32.66309166599967,
+      "total_tokens": 138054
+    }
+  ]
+}

@@ -73,9 +73,10 @@ def training():
         stream.write((ROOT / "driver.jsonl").read_bytes())
     shutil.copyfile(ROOT / "config.json", HERE / "config.json")
     resumed_launches = [json.loads(p.read_text()) for p in sorted(ROOT.glob("launch-from-*.json"))]
-    benchmark = ROOT / "transport_benchmark.json"
-    if benchmark.is_file():
-        shutil.copyfile(benchmark, HERE / benchmark.name)
+    for name in ("transport_benchmark.json", "transport-verified.json"):
+        artifact = ROOT / name
+        if artifact.is_file():
+            shutil.copyfile(artifact, HERE / name)
     save("training_verification.json", dict(base_fixed_prefix_loss=base, panel_sha256=sha(PANEL),
          frozen_probe_sha256=sha(ROOT/"fixed.pt"), checkpoint_receipts={
              s: json.loads((ROOT/f"evaluated-{s}.json").read_text()) for s in STEPS},
@@ -173,6 +174,10 @@ def report(dynamics, stats):
     for launch in runtime:
         restoration = "已恢复" if launch["rollout_rng_restored"] else "未恢复"
         lines.extend(["", f"从第 {launch['start_step']} 步完整模型和优化器状态续训，通信路径为 {launch['transport']}，rollout 随机状态{restoration}。"])
+    transport_check = HERE / "transport-verified.json"
+    if transport_check.is_file():
+        speed = json.loads(transport_check.read_text())
+        lines.extend(["", f"切换前第 8–10 步的中位耗时为 {speed['timing_before_median_seconds']:.1f} 秒，切换后第 11–12 步为 {speed['timing_after_median_seconds']:.1f} 秒。两段使用同一轨迹上的不同训练批次。 [通信与续训核验](transport-verified.json)"])
     lines.extend(["", "[训练逐步表](training_metrics.csv) · [逐题成绩](aime_per_question.csv) · [配对汇总](aime_summary.json) · [评测回执](aime_receipts.json) · [协议](PROTOCOL.md)"])
     (HERE / "REPORT.md").write_text("\n".join(lines) + "\n")
 
