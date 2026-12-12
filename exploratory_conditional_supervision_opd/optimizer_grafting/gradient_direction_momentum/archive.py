@@ -25,7 +25,7 @@ FIELDS = {
     "target_update_l2": "optimizer/target_update_l2",
     "adaptive_update_l2": "optimizer/adaptive_update_l2",
     "actual_parameter_move_l2": "selfrl/parameter_move_l2",
-    "peak_allocated_bytes": "selfrl/peak_allocated_bytes",
+    "peak_allocated_gib": "perf/max_memory_allocated_gb",
     "response_tokens": "selfrl/response_tokens",
     "step_seconds": "timing_s/step",
     "fixed_prefix_seconds": "timing_s/fixed_prefix",
@@ -159,7 +159,7 @@ def report(dynamics, stats):
         l24, l25 = row["mean_response_tokens"]
         lines.append(f"| {row['step']} | {a}/360 | {b}/360 | {new:.2f}% | {old:.2f}% | {graft:.2f}% | {d:+.2f} [{lo:+.2f}, {hi:+.2f}] | {l24:,.0f} / {l25:,.0f} |")
     end = dynamics[-1]
-    peak = max(r["peak_allocated_bytes"] for r in dynamics) / 2**30
+    peak = max(r["peak_allocated_gib"] for r in dynamics)
     lines += [
         "", f"两张 A100 共计 {end['cumulative_gpu_hours']:.2f} 训练 GPU 小时，生成 {end['cumulative_response_tokens']:,} 个训练回答 token，训练记录的峰值 PyTorch 显存为 {peak:.2f} GiB。训练计时含固定前缀监测，评测单独运行。",
         "", "逐步表记录裁剪前后梯度、旧与新动量、衰减前目标和实际更新长度、最终参数移动、固定前缀与在线 loss。第 1 步使用同一梯度复现原 Momentum 原生更新。历史对照使用四卡，这次使用两卡。区间以单条训练轨迹为条件。",
