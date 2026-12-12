@@ -39,6 +39,14 @@ lines=['# R1 2048 Global Momentum 当前策略跨题回放','',
 for label,x in report.items():
     d=x['mean'];lo,hi=x['ci95']
     lines.append(f"| {label} | {d['M']:.6f} | {d['G']:.6f} | {d['delta']:+.6f} [{lo:+.6f}, {hi:+.6f}] | {d['T']:+.6f} | {d['normalized_T']:+.6f} |")
+lines+=['','按折核对方向与实际步长。M 为历史动量方向，G 为当前源折的裁剪梯度方向。两臂使用原 Momentum 步的全模型半径及相同的解耦衰减。','',
+        '| 步 | 源折 → 留出折 | 旧动量与当前梯度余弦 | 一阶差 T | 实际差 Δ | 半径 r | M 实际 FP32 位移 | G 实际 FP32 位移 |',
+        '|---:|---|---:|---:|---:|---:|---:|---:|']
+for step in (10,25):
+    run=json.loads((HERE/f'step{step}.json').read_text())
+    for fold,stat in zip(run['folds'],report[str(step)]['folds'],strict=True):
+        split='A → B' if fold['source']=='A' else 'B → A'
+        lines.append(f"| {step} | {split} | {fold['old_cos']:.5f} | {fold['T']:+.6f} | {stat['delta']:+.6f} | {fold['r']:.8f} | {fold['M_actual_move']:.8f} | {fold['G_actual_move']:.8f} |")
 lines+=['','区间以此训练轨迹、源批更新及生成回答为条件。Qwen3 的有限步预测与跨模型一阶次序均待 Qwen3 同口径数据。','',
         '[第 10 步逐题结果](step10.json) · [第 25 步逐题结果](step25.json) · [分折统计](results.json) · [题号和分组](panel_ids.json) · [事前协议](PROTOCOL.md)']
 (HERE/'REPORT.md').write_text('\n'.join(lines)+'\n')
