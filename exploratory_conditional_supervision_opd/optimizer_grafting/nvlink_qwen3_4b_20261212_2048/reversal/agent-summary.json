@@ -1,0 +1,376 @@
+{
+  "all": {
+    "year_breakdown": {
+      "2024": {
+        "questions": 30,
+        "correct": {
+          "adam10": 138,
+          "momentum10": 189,
+          "adam25": 239,
+          "momentum25": 211
+        },
+        "adam25_wins_ties_losses": [
+          11,
+          15,
+          4
+        ],
+        "lead_swing_votes": 79,
+        "by_budget": {
+          "4096": {
+            "adam25": 49,
+            "momentum25": 58
+          },
+          "8192": {
+            "adam25": 122,
+            "momentum25": 134
+          },
+          "16384": {
+            "adam25": 219,
+            "momentum25": 195
+          },
+          "24576": {
+            "adam25": 236,
+            "momentum25": 209
+          },
+          "38912": {
+            "adam25": 239,
+            "momentum25": 211
+          }
+        }
+      },
+      "2025": {
+        "questions": 30,
+        "correct": {
+          "adam10": 98,
+          "momentum10": 181,
+          "adam25": 204,
+          "momentum25": 203
+        },
+        "adam25_wins_ties_losses": [
+          9,
+          13,
+          8
+        ],
+        "lead_swing_votes": 84,
+        "by_budget": {
+          "4096": {
+            "adam25": 36,
+            "momentum25": 49
+          },
+          "8192": {
+            "adam25": 88,
+            "momentum25": 114
+          },
+          "16384": {
+            "adam25": 166,
+            "momentum25": 182
+          },
+          "24576": {
+            "adam25": 203,
+            "momentum25": 200
+          },
+          "38912": {
+            "adam25": 204,
+            "momentum25": 203
+          }
+        }
+      }
+    },
+    "paired": {
+      "adam_lead10": {
+        "difference_pp": -18.61111111111111,
+        "ci95_pp": [
+          -25.27777777777778,
+          -12.222222222222223
+        ]
+      },
+      "adam_lead25": {
+        "difference_pp": 4.027777777777778,
+        "ci95_pp": [
+          0.13888888888888945,
+          8.055555555555555
+        ]
+      },
+      "lead_swing": {
+        "difference_pp": 22.638888888888886,
+        "ci95_pp": [
+          15.138888888888888,
+          30.138888888888886
+        ]
+      },
+      "adam_gain": {
+        "difference_pp": 28.749999999999996,
+        "ci95_pp": [
+          21.38888888888889,
+          36.38888888888888
+        ]
+      },
+      "momentum_gain": {
+        "difference_pp": 6.111111111111112,
+        "ci95_pp": [
+          2.0798611111111134,
+          10.559027777777729
+        ]
+      },
+      "adam25_lead_by_4096": {
+        "difference_pp": -3.055555555555556,
+        "ci95_pp": [
+          -5.555555555555555,
+          -0.9722222222222222
+        ]
+      },
+      "adam25_lead_by_8192": {
+        "difference_pp": -5.277777777777777,
+        "ci95_pp": [
+          -9.166666666666666,
+          -1.6666666666666667
+        ]
+      },
+      "adam25_lead_by_16384": {
+        "difference_pp": 1.1111111111111116,
+        "ci95_pp": [
+          -2.5000000000000013,
+          4.861111111111112
+        ]
+      },
+      "adam25_lead_by_24576": {
+        "difference_pp": 4.166666666666666,
+        "ci95_pp": [
+          -0.1388888888888888,
+          8.472222222222223
+        ]
+      },
+      "adam25_lead_by_38912": {
+        "difference_pp": 4.027777777777778,
+        "ci95_pp": [
+          0.13888888888888945,
+          8.055555555555555
+        ]
+      }
+    },
+    "question_weighted_final": {
+      "difference_pp": 4.027777777777778,
+      "ci95_pp": [
+        0.13888888888888934,
+        8.055555555555555
+      ]
+    },
+    "failures": {
+      "adam10": {
+        "correct": 236,
+        "capped": 44,
+        "missing": 40,
+        "wrong_box_normal": 440,
+        "wrong_box_cap": 4
+      },
+      "momentum10": {
+        "correct": 370,
+        "capped": 30,
+        "missing": 23,
+        "wrong_box_normal": 320,
+        "wrong_box_cap": 7
+      },
+      "adam25": {
+        "correct": 443,
+        "capped": 17,
+        "missing": 14,
+        "wrong_box_normal": 260,
+        "wrong_box_cap": 3
+      },
+      "momentum25": {
+        "correct": 414,
+        "capped": 19,
+        "missing": 16,
+        "wrong_box_normal": 287,
+        "wrong_box_cap": 3
+      }
+    }
+  },
+  "adam25_concurrency64": {
+    "year_breakdown": {
+      "2024": {
+        "questions": 16,
+        "correct": {
+          "adam10": 29,
+          "momentum10": 63,
+          "adam25": 95,
+          "momentum25": 78
+        },
+        "adam25_wins_ties_losses": [
+          8,
+          5,
+          3
+        ],
+        "lead_swing_votes": 51,
+        "by_budget": {
+          "4096": {
+            "adam25": 0,
+            "momentum25": 2
+          },
+          "8192": {
+            "adam25": 25,
+            "momentum25": 28
+          },
+          "16384": {
+            "adam25": 78,
+            "momentum25": 63
+          },
+          "24576": {
+            "adam25": 92,
+            "momentum25": 76
+          },
+          "38912": {
+            "adam25": 95,
+            "momentum25": 78
+          }
+        }
+      },
+      "2025": {
+        "questions": 30,
+        "correct": {
+          "adam10": 98,
+          "momentum10": 181,
+          "adam25": 204,
+          "momentum25": 203
+        },
+        "adam25_wins_ties_losses": [
+          9,
+          13,
+          8
+        ],
+        "lead_swing_votes": 84,
+        "by_budget": {
+          "4096": {
+            "adam25": 36,
+            "momentum25": 49
+          },
+          "8192": {
+            "adam25": 88,
+            "momentum25": 114
+          },
+          "16384": {
+            "adam25": 166,
+            "momentum25": 182
+          },
+          "24576": {
+            "adam25": 203,
+            "momentum25": 200
+          },
+          "38912": {
+            "adam25": 204,
+            "momentum25": 203
+          }
+        }
+      }
+    },
+    "paired": {
+      "adam_lead10": {
+        "difference_pp": -20.381944444444446,
+        "ci95_pp": [
+          -29.115451388888886,
+          -12.222222222222223
+        ]
+      },
+      "adam_lead25": {
+        "difference_pp": 4.565972222222222,
+        "ci95_pp": [
+          -0.7638888888888887,
+          9.947916666666666
+        ]
+      },
+      "lead_swing": {
+        "difference_pp": 24.947916666666664,
+        "ci95_pp": [
+          14.826388888888891,
+          35.364583333333336
+        ]
+      },
+      "adam_gain": {
+        "difference_pp": 31.90972222222222,
+        "ci95_pp": [
+          22.673611111111114,
+          41.40625
+        ]
+      },
+      "momentum_gain": {
+        "difference_pp": 6.961805555555555,
+        "ci95_pp": [
+          1.5625,
+          12.674045138888882
+        ]
+      },
+      "adam25_lead_by_4096": {
+        "difference_pp": -2.326388888888889,
+        "ci95_pp": [
+          -4.270833333333334,
+          -0.8159722222222221
+        ]
+      },
+      "adam25_lead_by_8192": {
+        "difference_pp": -4.392361111111111,
+        "ci95_pp": [
+          -9.027777777777777,
+          0.0347222222222221
+        ]
+      },
+      "adam25_lead_by_16384": {
+        "difference_pp": 1.6840277777777783,
+        "ci95_pp": [
+          -3.333767361111111,
+          6.666666666666667
+        ]
+      },
+      "adam25_lead_by_24576": {
+        "difference_pp": 4.583333333333332,
+        "ci95_pp": [
+          -1.719184027777778,
+          10.590711805555548
+        ]
+      },
+      "adam25_lead_by_38912": {
+        "difference_pp": 4.565972222222222,
+        "ci95_pp": [
+          -0.7638888888888887,
+          9.947916666666666
+        ]
+      }
+    },
+    "question_weighted_final": {
+      "difference_pp": 3.2608695652173907,
+      "ci95_pp": [
+        -1.0869565217391302,
+        7.608695652173912
+      ]
+    },
+    "failures": {
+      "adam10": {
+        "correct": 127,
+        "capped": 41,
+        "missing": 37,
+        "wrong_box_normal": 384,
+        "wrong_box_cap": 4
+      },
+      "momentum10": {
+        "correct": 244,
+        "capped": 28,
+        "missing": 21,
+        "wrong_box_normal": 280,
+        "wrong_box_cap": 7
+      },
+      "adam25": {
+        "correct": 299,
+        "capped": 17,
+        "missing": 14,
+        "wrong_box_normal": 236,
+        "wrong_box_cap": 3
+      },
+      "momentum25": {
+        "correct": 281,
+        "capped": 19,
+        "missing": 16,
+        "wrong_box_normal": 252,
+        "wrong_box_cap": 3
+      }
+    }
+  }
+}
