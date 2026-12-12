@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 1094" width="1100" height="1094" font-family="Arial,sans-serif"><rect width="100%" height="100%" fill="white"/>
+<text x="30" y="40" fill="#293549" text-anchor="start" font-size="25" font-weight="700">Qwen3-4B   /   Checkpoint efficiency</text>
+<text x="30" y="66" fill="#566779" text-anchor="start" font-size="15" font-weight="400">Measured at Base, step 10 and step 25. Lines connect observed points only.</text>
+<text x="30" y="97" fill="#3069bd" text-anchor="start" font-size="16" font-weight="700">━ AdamW</text>
+<text x="175" y="97" fill="#008471" text-anchor="start" font-size="16" font-weight="700">━ Momentum</text>
+<text x="320" y="97" fill="#c45618" text-anchor="start" font-size="16" font-weight="700">━ Grafting</text>
+<text x="34" y="134" fill="#293549" text-anchor="start" font-size="17" font-weight="700">AIME 2024/25 macro (%)</text>
+<text x="90" y="370.0" fill="#293549" text-anchor="end" font-size="12" font-weight="400">18.29</text>
+<path d="M100,366.0 h420" stroke="#dce4ee"/>
+<text x="90" y="317.5" fill="#293549" text-anchor="end" font-size="12" font-weight="400">30.08</text>
+<path d="M100,313.5 h420" stroke="#dce4ee"/>
+<text x="90" y="265.0" fill="#293549" text-anchor="end" font-size="12" font-weight="400">41.88</text>
+<path d="M100,261.0 h420" stroke="#dce4ee"/>
+<text x="90" y="212.5" fill="#293549" text-anchor="end" font-size="12" font-weight="400">53.67</text>
+<path d="M100,208.5 h420" stroke="#dce4ee"/>
+<text x="90" y="160.0" fill="#293549" text-anchor="end" font-size="12" font-weight="400">65.46</text>
+<path d="M100,156.0 h420" stroke="#dce4ee"/>
+<text x="100.0" y="388" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">0</text>
+<text x="184.0" y="388" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">5</text>
+<text x="268.0" y="388" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">10</text>
+<text x="352.0" y="388" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">15</text>
+<text x="436.0" y="388" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">20</text>
+<text x="520.0" y="388" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">25</text>
+<text x="310" y="410" fill="#293549" text-anchor="middle" font-size="13" font-weight="400">Step</text>
+<polyline points="100.00,348.50 268.00,301.50 520.00,173.50" fill="none" stroke="#3069bd" stroke-width="2.5"/>
+<circle cx="100.0" cy="348.5" r="4" fill="#3069bd"><title>AdamW (0, 22.2222)</title></circle>
+<circle cx="268.0" cy="301.5035335689046" r="4" fill="#3069bd"><title>AdamW (10, 32.7778)</title></circle>
+<circle cx="520.0" cy="173.49999999999997" r="4" fill="#3069bd"><title>AdamW (25, 61.5278)</title></circle>
+<polyline points="100.00,348.50 268.00,218.64 520.00,191.43" fill="none" stroke="#008471" stroke-width="2.5"/>
+<circle cx="100.0" cy="348.5" r="4" fill="#008471"><title>Momentum (0, 22.2222)</title></circle>
+<circle cx="268.0" cy="218.64134275618375" r="4" fill="#008471"><title>Momentum (10, 51.3889)</title></circle>
+<circle cx="520.0" cy="191.43286219081273" r="4" fill="#008471"><title>Momentum (25, 57.5)</title></circle>
+<polyline points="100.00,348.50 268.00,208.75 520.00,192.05" fill="none" stroke="#c45618" stroke-width="2.5"/>
+<circle cx="100.0" cy="348.5" r="4" fill="#c45618"><title>Grafting (0, 22.2222)</title></circle>
+<circle cx="268.0" cy="208.74734982332154" r="4" fill="#c45618"><title>Grafting (10, 53.6111)</title></circle>
+<circle cx="520.0" cy="192.0512367491166" r="4" fill="#c45618"><title>Grafting (25, 57.3611)</title></circle>
+<text x="569" y="134" fill="#293549" text-anchor="start" font-size="17" font-weight="700">AIME 2024/25 macro (%)</text>
+<text x="625" y="370.0" fill="#293549" text-anchor="end" font-size="12" font-weight="400">18.29</text>
+<path d="M635,366.0 h420" stroke="#dce4ee"/>
+<text x="625" y="317.5" fill="#293549" text-anchor="end" font-size="12" font-weight="400">30.08</text>
+<path d="M635,313.5 h420" stroke="#dce4ee"/>
+<text x="625" y="265.0" fill="#293549" text-anchor="end" font-size="12" font-weight="400">41.88</text>
+<path d="M635,261.0 h420" stroke="#dce4ee"/>
+<text x="625" y="212.5" fill="#293549" text-anchor="end" font-size="12" font-weight="400">53.67</text>
+<path d="M635,208.5 h420" stroke="#dce4ee"/>
+<text x="625" y="160.0" fill="#293549" text-anchor="end" font-size="12" font-weight="400">65.46</text>
+<path d="M635,156.0 h420" stroke="#dce4ee"/>
+<text x="635.0" y="388" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">0</text>
+<text x="740.0" y="388" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">0.769</text>
+<text x="845.0" y="388" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">1.54</text>
+<text x="950.0" y="388" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">2.31</text>
+<text x="1055.0" y="388" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">3.08</text>
+<text x="845" y="410" fill="#293549" text-anchor="middle" font-size="13" font-weight="400">Training answer tokens (millions)</text>
+<polyline points="635.00,348.50 772.69,301.50 1019.46,173.50" fill="none" stroke="#3069bd" stroke-width="2.5"/>
+<circle cx="635.0" cy="348.5" r="4" fill="#3069bd"><title>AdamW (0, 22.2222)</title></circle>
+<circle cx="772.6905707105656" cy="301.5035335689046" r="4" fill="#3069bd"><title>AdamW (1.00815, 32.7778)</title></circle>
+<circle cx="1019.4611119204575" cy="173.49999999999997" r="4" fill="#3069bd"><title>AdamW (2.81497, 61.5278)</title></circle>
+<polyline points="635.00,348.50 801.77,218.64 1055.00,191.43" fill="none" stroke="#008471" stroke-width="2.5"/>
+<circle cx="635.0" cy="348.5" r="4" fill="#008471"><title>Momentum (0, 22.2222)</title></circle>
+<circle cx="801.767445460174" cy="218.64134275618375" r="4" fill="#008471"><title>Momentum (1.22105, 51.3889)</title></circle>
+<circle cx="1055.0" cy="191.43286219081273" r="4" fill="#008471"><title>Momentum (3.07518, 57.5)</title></circle>
+<polyline points="635.00,348.50 800.25,208.75 1054.17,192.05" fill="none" stroke="#c45618" stroke-width="2.5"/>
+<circle cx="635.0" cy="348.5" r="4" fill="#c45618"><title>Grafting (0, 22.2222)</title></circle>
+<circle cx="800.2465218341406" cy="208.74734982332154" r="4" fill="#c45618"><title>Grafting (1.20991, 53.6111)</title></circle>
+<circle cx="1054.1715227446552" cy="192.0512367491166" r="4" fill="#c45618"><title>Grafting (3.06912, 57.3611)</title></circle>
+<text x="34" y="452" fill="#293549" text-anchor="start" font-size="17" font-weight="700">AIME 2024/25 macro (%)</text>
+<text x="90" y="688.0" fill="#293549" text-anchor="end" font-size="12" font-weight="400">18.29</text>
+<path d="M100,684.0 h420" stroke="#dce4ee"/>
+<text x="90" y="635.5" fill="#293549" text-anchor="end" font-size="12" font-weight="400">30.08</text>
+<path d="M100,631.5 h420" stroke="#dce4ee"/>
+<text x="90" y="583.0" fill="#293549" text-anchor="end" font-size="12" font-weight="400">41.88</text>
+<path d="M100,579.0 h420" stroke="#dce4ee"/>
+<text x="90" y="530.5" fill="#293549" text-anchor="end" font-size="12" font-weight="400">53.67</text>
+<path d="M100,526.5 h420" stroke="#dce4ee"/>
+<text x="90" y="478.0" fill="#293549" text-anchor="end" font-size="12" font-weight="400">65.46</text>
+<path d="M100,474.0 h420" stroke="#dce4ee"/>
+<text x="100.0" y="706" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">0</text>
+<text x="205.0" y="706" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">0.3</text>
+<text x="310.0" y="706" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">0.601</text>
+<text x="415.0" y="706" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">0.901</text>
+<text x="520.0" y="706" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">1.2</text>
+<text x="310" y="728" fill="#293549" text-anchor="middle" font-size="13" font-weight="400">Training GPU-hours (steps only)</text>
+<polyline points="100.00,666.50 252.50,619.50 497.86,491.50" fill="none" stroke="#3069bd" stroke-width="2.5"/>
+<circle cx="100.0" cy="666.5" r="4" fill="#3069bd"><title>AdamW (0, 22.2222)</title></circle>
+<circle cx="252.49988033039725" cy="619.5035335689046" r="4" fill="#3069bd"><title>AdamW (0.436133, 32.7778)</title></circle>
+<circle cx="497.8622650333459" cy="491.5" r="4" fill="#3069bd"><title>AdamW (1.13784, 61.5278)</title></circle>
+<polyline points="100.00,666.50 262.45,536.64 505.49,509.43" fill="none" stroke="#008471" stroke-width="2.5"/>
+<circle cx="100.0" cy="666.5" r="4" fill="#008471"><title>Momentum (0, 22.2222)</title></circle>
+<circle cx="262.454787113096" cy="536.6413427561837" r="4" fill="#008471"><title>Momentum (0.464603, 51.3889)</title></circle>
+<circle cx="505.4908612934661" cy="509.4328621908127" r="4" fill="#008471"><title>Momentum (1.15966, 57.5)</title></circle>
+<polyline points="100.00,666.50 270.02,526.75 520.00,510.05" fill="none" stroke="#c45618" stroke-width="2.5"/>
+<circle cx="100.0" cy="666.5" r="4" fill="#c45618"><title>Grafting (0, 22.2222)</title></circle>
+<circle cx="270.02006540101115" cy="526.7473498233215" r="4" fill="#c45618"><title>Grafting (0.486239, 53.6111)</title></circle>
+<circle cx="520.0" cy="510.0512367491166" r="4" fill="#c45618"><title>Grafting (1.20115, 57.3611)</title></circle>
+<text x="569" y="452" fill="#293549" text-anchor="start" font-size="17" font-weight="700">Fixed-prefix OPD loss</text>
+<text x="625" y="688.0" fill="#293549" text-anchor="end" font-size="12" font-weight="400">0.09032</text>
+<path d="M635,684.0 h420" stroke="#dce4ee"/>
+<text x="625" y="635.5" fill="#293549" text-anchor="end" font-size="12" font-weight="400">0.103</text>
+<path d="M635,631.5 h420" stroke="#dce4ee"/>
+<text x="625" y="583.0" fill="#293549" text-anchor="end" font-size="12" font-weight="400">0.1156</text>
+<path d="M635,579.0 h420" stroke="#dce4ee"/>
+<text x="625" y="530.5" fill="#293549" text-anchor="end" font-size="12" font-weight="400">0.1283</text>
+<path d="M635,526.5 h420" stroke="#dce4ee"/>
+<text x="625" y="478.0" fill="#293549" text-anchor="end" font-size="12" font-weight="400">0.1409</text>
+<path d="M635,474.0 h420" stroke="#dce4ee"/>
+<text x="635.0" y="706" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">0</text>
+<text x="719.0" y="706" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">5</text>
+<text x="803.0" y="706" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">10</text>
+<text x="887.0" y="706" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">15</text>
+<text x="971.0" y="706" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">20</text>
+<text x="1055.0" y="706" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">25</text>
+<text x="845" y="728" fill="#293549" text-anchor="middle" font-size="13" font-weight="400">Step</text>
+<polyline points="635.00,491.50 803.00,655.40 1055.00,654.84" fill="none" stroke="#3069bd" stroke-width="2.5"/>
+<circle cx="635.0" cy="491.5" r="4" fill="#3069bd"><title>AdamW (0, 0.136682)</title></circle>
+<circle cx="803.0" cy="655.3984530578863" r="4" fill="#3069bd"><title>AdamW (10, 0.0972062)</title></circle>
+<circle cx="1055.0" cy="654.8421218959021" r="4" fill="#3069bd"><title>AdamW (25, 0.0973402)</title></circle>
+<polyline points="635.00,491.50 803.00,660.54 1055.00,665.08" fill="none" stroke="#008471" stroke-width="2.5"/>
+<circle cx="635.0" cy="491.5" r="4" fill="#008471"><title>Momentum (0, 0.136682)</title></circle>
+<circle cx="803.0" cy="660.538204366419" r="4" fill="#008471"><title>Momentum (10, 0.0959683)</title></circle>
+<circle cx="1055.0" cy="665.0820960320419" r="4" fill="#008471"><title>Momentum (25, 0.0948739)</title></circle>
+<polyline points="635.00,491.50 803.00,663.40 1055.00,666.50" fill="none" stroke="#c45618" stroke-width="2.5"/>
+<circle cx="635.0" cy="491.5" r="4" fill="#c45618"><title>Grafting (0, 0.136682)</title></circle>
+<circle cx="803.0" cy="663.3997527265835" r="4" fill="#c45618"><title>Grafting (10, 0.0952791)</title></circle>
+<circle cx="1055.0" cy="666.5" r="4" fill="#c45618"><title>Grafting (25, 0.0945323)</title></circle>
+<text x="34" y="770" fill="#293549" text-anchor="start" font-size="17" font-weight="700">Fixed-prefix OPD loss</text>
+<text x="90" y="1006.0" fill="#293549" text-anchor="end" font-size="12" font-weight="400">0.09032</text>
+<path d="M100,1002.0 h420" stroke="#dce4ee"/>
+<text x="90" y="953.5" fill="#293549" text-anchor="end" font-size="12" font-weight="400">0.103</text>
+<path d="M100,949.5 h420" stroke="#dce4ee"/>
+<text x="90" y="901.0" fill="#293549" text-anchor="end" font-size="12" font-weight="400">0.1156</text>
+<path d="M100,897.0 h420" stroke="#dce4ee"/>
+<text x="90" y="848.5" fill="#293549" text-anchor="end" font-size="12" font-weight="400">0.1283</text>
+<path d="M100,844.5 h420" stroke="#dce4ee"/>
+<text x="90" y="796.0" fill="#293549" text-anchor="end" font-size="12" font-weight="400">0.1409</text>
+<path d="M100,792.0 h420" stroke="#dce4ee"/>
+<text x="100.0" y="1024" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">0</text>
+<text x="205.0" y="1024" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">0.769</text>
+<text x="310.0" y="1024" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">1.54</text>
+<text x="415.0" y="1024" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">2.31</text>
+<text x="520.0" y="1024" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">3.08</text>
+<text x="310" y="1046" fill="#293549" text-anchor="middle" font-size="13" font-weight="400">Training answer tokens (millions)</text>
+<polyline points="100.00,809.50 237.69,973.40 484.46,972.84" fill="none" stroke="#3069bd" stroke-width="2.5"/>
+<circle cx="100.0" cy="809.5" r="4" fill="#3069bd"><title>AdamW (0, 0.136682)</title></circle>
+<circle cx="237.6905707105656" cy="973.3984530578863" r="4" fill="#3069bd"><title>AdamW (1.00815, 0.0972062)</title></circle>
+<circle cx="484.4611119204575" cy="972.8421218959021" r="4" fill="#3069bd"><title>AdamW (2.81497, 0.0973402)</title></circle>
+<polyline points="100.00,809.50 266.77,978.54 520.00,983.08" fill="none" stroke="#008471" stroke-width="2.5"/>
+<circle cx="100.0" cy="809.5" r="4" fill="#008471"><title>Momentum (0, 0.136682)</title></circle>
+<circle cx="266.7674454601741" cy="978.538204366419" r="4" fill="#008471"><title>Momentum (1.22105, 0.0959683)</title></circle>
+<circle cx="520.0" cy="983.0820960320419" r="4" fill="#008471"><title>Momentum (3.07518, 0.0948739)</title></circle>
+<polyline points="100.00,809.50 265.25,981.40 519.17,984.50" fill="none" stroke="#c45618" stroke-width="2.5"/>
+<circle cx="100.0" cy="809.5" r="4" fill="#c45618"><title>Grafting (0, 0.136682)</title></circle>
+<circle cx="265.24652183414065" cy="981.3997527265835" r="4" fill="#c45618"><title>Grafting (1.20991, 0.0952791)</title></circle>
+<circle cx="519.1715227446552" cy="984.5" r="4" fill="#c45618"><title>Grafting (3.06912, 0.0945323)</title></circle>
+<text x="569" y="770" fill="#293549" text-anchor="start" font-size="17" font-weight="700">Fixed-prefix OPD loss</text>
+<text x="625" y="1006.0" fill="#293549" text-anchor="end" font-size="12" font-weight="400">0.09032</text>
+<path d="M635,1002.0 h420" stroke="#dce4ee"/>
+<text x="625" y="953.5" fill="#293549" text-anchor="end" font-size="12" font-weight="400">0.103</text>
+<path d="M635,949.5 h420" stroke="#dce4ee"/>
+<text x="625" y="901.0" fill="#293549" text-anchor="end" font-size="12" font-weight="400">0.1156</text>
+<path d="M635,897.0 h420" stroke="#dce4ee"/>
+<text x="625" y="848.5" fill="#293549" text-anchor="end" font-size="12" font-weight="400">0.1283</text>
+<path d="M635,844.5 h420" stroke="#dce4ee"/>
+<text x="625" y="796.0" fill="#293549" text-anchor="end" font-size="12" font-weight="400">0.1409</text>
+<path d="M635,792.0 h420" stroke="#dce4ee"/>
+<text x="635.0" y="1024" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">0</text>
+<text x="740.0" y="1024" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">0.3</text>
+<text x="845.0" y="1024" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">0.601</text>
+<text x="950.0" y="1024" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">0.901</text>
+<text x="1055.0" y="1024" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">1.2</text>
+<text x="845" y="1046" fill="#293549" text-anchor="middle" font-size="13" font-weight="400">Training GPU-hours (steps only)</text>
+<polyline points="635.00,809.50 787.50,973.40 1032.86,972.84" fill="none" stroke="#3069bd" stroke-width="2.5"/>
+<circle cx="635.0" cy="809.5" r="4" fill="#3069bd"><title>AdamW (0, 0.136682)</title></circle>
+<circle cx="787.4998803303972" cy="973.3984530578863" r="4" fill="#3069bd"><title>AdamW (0.436133, 0.0972062)</title></circle>
+<circle cx="1032.862265033346" cy="972.8421218959021" r="4" fill="#3069bd"><title>AdamW (1.13784, 0.0973402)</title></circle>
+<polyline points="635.00,809.50 797.45,978.54 1040.49,983.08" fill="none" stroke="#008471" stroke-width="2.5"/>
+<circle cx="635.0" cy="809.5" r="4" fill="#008471"><title>Momentum (0, 0.136682)</title></circle>
+<circle cx="797.454787113096" cy="978.538204366419" r="4" fill="#008471"><title>Momentum (0.464603, 0.0959683)</title></circle>
+<circle cx="1040.490861293466" cy="983.0820960320419" r="4" fill="#008471"><title>Momentum (1.15966, 0.0948739)</title></circle>
+<polyline points="635.00,809.50 805.02,981.40 1055.00,984.50" fill="none" stroke="#c45618" stroke-width="2.5"/>
+<circle cx="635.0" cy="809.5" r="4" fill="#c45618"><title>Grafting (0, 0.136682)</title></circle>
+<circle cx="805.0200654010112" cy="981.3997527265835" r="4" fill="#c45618"><title>Grafting (0.486239, 0.0952791)</title></circle>
+<circle cx="1055.0" cy="984.5" r="4" fill="#c45618"><title>Grafting (1.20115, 0.0945323)</title></circle>
+</svg>
