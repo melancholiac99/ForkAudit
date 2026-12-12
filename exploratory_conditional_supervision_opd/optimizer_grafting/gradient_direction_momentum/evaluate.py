@@ -9,7 +9,12 @@ import torch
 from train import HERE, ROOT
 
 sys.path.insert(0, str(HERE.parent / "long_response/paired50"))
-from run import checkpoint, evaluate, records
+# The legacy evaluator imports its sibling training launcher by the same bare name.
+current_train = sys.modules.pop("train")
+try:
+    from run import checkpoint, evaluate, records
+finally:
+    sys.modules["train"] = current_train
 
 
 EVALUATION_ORDER = (25, 10, 50)
