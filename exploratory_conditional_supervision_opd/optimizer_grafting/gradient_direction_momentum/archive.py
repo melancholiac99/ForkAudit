@@ -63,9 +63,10 @@ def archived_interruptions():
     return records
 
 
-def training():
+def training(last_step=50):
+    assert last_step in (25, 50)
     logs = [json.loads(line) for line in (ROOT / "driver.jsonl").read_text().splitlines()]
-    assert [row["step"] for row in logs] == list(range(1, 51))
+    assert [row["step"] for row in logs] == list(range(1, last_step + 1))
     base = logs[0]["data"]["opd/fixed_prefix_base"]
     hours, tokens = 0.0, 0
     rows = []
@@ -101,7 +102,7 @@ def training():
             shutil.copyfile(artifact, HERE / name)
     save("training_verification.json", dict(base_fixed_prefix_loss=base, panel_sha256=sha(PANEL),
          frozen_probe_sha256=sha(ROOT/"fixed.pt"), checkpoint_receipts={
-             s: json.loads((ROOT/f"evaluated-{s}.json").read_text()) for s in STEPS},
+             s: json.loads((ROOT/f"evaluated-{s}.json").read_text()) for s in STEPS if s <= last_step},
          resumed_launches=resumed_launches, interruptions=archived_interruptions()))
     return rows
 

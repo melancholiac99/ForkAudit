@@ -19,9 +19,13 @@ def inspect_rollout(worker):
 
 
 def capture(step):
+    import sys
+    from train import ROOT
+
+    # Ray resolves remote worker signatures using the training backend.
+    sys.path.insert(0, str(ROOT / "backend"))
     import ray
     from ray.core.generated.gcs_pb2 import ActorTableData
-    from train import ROOT
 
     session = ROOT / "ray/session_latest"
     node = json.loads((session / "node_ip_address.json").read_text())["node_ip_address"]
