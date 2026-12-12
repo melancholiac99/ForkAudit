@@ -1,5 +1,6 @@
 """Verify the three native checkpoints, then reuse the archived AIME evaluator."""
 
+import argparse
 import json
 import sys
 
@@ -33,9 +34,16 @@ def verify_states(step):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--only", type=int, choices=EVALUATION_ORDER)
+    options = parser.parse_args()
     torch.set_num_threads(4)
-    assert records(ROOT) == list(range(1, 51))
-    for step in EVALUATION_ORDER:
+    completed = records(ROOT)
+    if options.only is None:
+        assert completed == list(range(1, 51))
+    else:
+        assert completed[:options.only] == list(range(1, options.only + 1))
+    for step in (options.only,) if options.only is not None else EVALUATION_ORDER:
         receipt = ROOT / f"evaluated-{step}.json"
         if receipt.exists():
             continue

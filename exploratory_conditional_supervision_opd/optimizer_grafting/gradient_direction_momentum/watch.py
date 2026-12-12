@@ -18,6 +18,10 @@ def active(name):
 def reason():
     if (HERE / "REPORT.md").exists() and (HERE / "training_verification.json").exists():
         return "R1 轻量版50步和第10、25、50步AIME评测已完成。请核验第25步主指标、配对区间与每步训练记录，归档并上传 GitHub。"
+    if (ROOT / "paused-after-20.json").is_file() and (HERE / "step10-aime_summary.json").is_file():
+        if (ROOT / "step10-reported.json").is_file():
+            return
+        return "R1 轻量版已按用户要求停在第20步，第10步的 AIME24/25 已齐。请核验相对同一步 Momentum 的分差和配对区间，向用户报告。训练按要求保持暂停，完成报告后记下回执。"
     if (ROOT / "evaluated-25.json").is_file() and not (HERE / "primary-aime_summary.json").is_file():
         return "R1 轻量版第25步 AIME 主评测的8个分片已完成。请用同一配对协议核验主指标并告知用户，同时继续等待第10、50步评测。先把单步结果写入 primary-aime_summary.json，完整报告留待三步齐备。"
     fast = active("opd-r1gd-fast")
@@ -35,7 +39,7 @@ def reason():
         timeout = 900
     elif active("opd-r1gd-handoff"):
         return
-    elif active("opd-r1gd-eval") or active("opd-r1gd-eval-fast"):
+    elif active("opd-r1gd-eval") or active("opd-r1gd-eval-fast") or active("opd-r1gd-aime10"):
         files = [ROOT / "driver.jsonl", *ROOT.glob("*-aime*-*.log")]
         state = max((p for p in files if p.is_file()), key=lambda p: p.stat().st_mtime)
         timeout = 2100
