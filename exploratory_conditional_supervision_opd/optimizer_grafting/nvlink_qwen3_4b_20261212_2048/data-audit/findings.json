@@ -1,0 +1,1665 @@
+{
+  "sha256": {
+    "/root/data/forkaudit/src/Rethinking-OPD/datasets/dapo-math-17k.parquet": "039f3afd689c846985bd2bf58e55a2210a8b08a1a9e1f60dbc07107a5f341925",
+    "/root/data/forkaudit/src/Rethinking-OPD/datasets/test_data/AIME24/test.parquet": "dc3ae15e0236828eb95033a68aab60e19da7ea1afdaad80e26924e5f82d3d96f",
+    "/root/data/forkaudit/runs/qwen3-4b-scale-2048/aime25.parquet": "14ee9a0e8d79cba76c62247bc5ebee1647e023eccf60e31994e279113777dad2"
+  },
+  "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+  "raw": 17917,
+  "usable": 17908,
+  "counts": {
+    "adam": {
+      "10": 640,
+      "25": 1600
+    },
+    "momentum": {
+      "10": 640,
+      "25": 1600
+    },
+    "graft": {
+      "10": 640,
+      "25": 1600
+    }
+  },
+  "training_bounds": [
+    {
+      "row": 0,
+      "id": "9a9b6eb4-a1cb-49d1-8c1e-62eaf2f74079",
+      "step": 1
+    },
+    {
+      "row": 639,
+      "id": "55e15ac5-cdd1-46a4-b2ef-ff7e319e4344",
+      "step": 10
+    },
+    {
+      "row": 1599,
+      "id": "887abb96-7fcc-46f3-b00c-bd504b8f45a7",
+      "step": 25
+    }
+  ],
+  "exact": [
+    {
+      "year": 2024,
+      "question": 1,
+      "rows": [],
+      "all": {
+        "row": 15456,
+        "train_step": null,
+        "id": "2f04043a-5735-4b8f-931a-65d2ed908d22",
+        "answer": "28",
+        "scores": [
+          0.1139,
+          0.2755,
+          0.0204
+        ]
+      },
+      "consumed": {
+        "row": 497,
+        "train_step": 8,
+        "id": "3907833b-2b68-470e-be4b-fb3570601be8",
+        "answer": "35",
+        "scores": [
+          0.1243,
+          0.2152,
+          0.0387
+        ]
+      }
+    },
+    {
+      "year": 2024,
+      "question": 2,
+      "rows": [],
+      "all": {
+        "row": 16114,
+        "train_step": null,
+        "id": "e8baed0c-b2b7-457a-8c56-d81e257c5a25",
+        "answer": "6",
+        "scores": [
+          0.1911,
+          0.6417,
+          0.0867
+        ]
+      },
+      "consumed": {
+        "row": 1022,
+        "train_step": 16,
+        "id": "2f6584c4-a9e1-40a8-9932-99f139411bbd",
+        "answer": "528",
+        "scores": [
+          0.1109,
+          0.5046,
+          0
+        ]
+      }
+    },
+    {
+      "year": 2024,
+      "question": 3,
+      "rows": [],
+      "all": {
+        "row": 1164,
+        "train_step": 19,
+        "id": "c186ae66-257f-4dbc-bea9-665f34b7a981",
+        "answer": "131070",
+        "scores": [
+          0.1156,
+          0.3523,
+          0
+        ]
+      },
+      "consumed": {
+        "row": 1164,
+        "train_step": 19,
+        "id": "c186ae66-257f-4dbc-bea9-665f34b7a981",
+        "answer": "131070",
+        "scores": [
+          0.1156,
+          0.3523,
+          0
+        ]
+      }
+    },
+    {
+      "year": 2024,
+      "question": 4,
+      "rows": [],
+      "all": {
+        "row": 5853,
+        "train_step": null,
+        "id": "17051c97-34b2-43e8-8f67-80ab35c16c74",
+        "answer": "200",
+        "scores": [
+          0.2006,
+          0.3101,
+          0.0949
+        ]
+      },
+      "consumed": {
+        "row": 526,
+        "train_step": 9,
+        "id": "78cb00bf-3f21-4218-95a2-198e0cd52701",
+        "answer": "1136",
+        "scores": [
+          0.1521,
+          0.3107,
+          0.0871
+        ]
+      }
+    },
+    {
+      "year": 2024,
+      "question": 5,
+      "rows": [],
+      "all": {
+        "row": 10665,
+        "train_step": null,
+        "id": "22542717-07ba-482d-930f-7d085eb87bb7",
+        "answer": "15",
+        "scores": [
+          0.2173,
+          0.2382,
+          0.2613
+        ]
+      },
+      "consumed": {
+        "row": 436,
+        "train_step": 7,
+        "id": "d9a021c6-c3d9-4a09-9904-de29b5ef4acb",
+        "answer": "239",
+        "scores": [
+          0.0255,
+          0.2421,
+          0.0646
+        ]
+      }
+    },
+    {
+      "year": 2024,
+      "question": 6,
+      "rows": [],
+      "all": {
+        "row": 10657,
+        "train_step": null,
+        "id": "594623d1-5884-47f3-bb8a-b1df86b75c9f",
+        "answer": "8",
+        "scores": [
+          0.1298,
+          0.316,
+          0.0844
+        ]
+      },
+      "consumed": {
+        "row": 1512,
+        "train_step": 24,
+        "id": "ffc51916-256f-44c0-8b53-5f1bebdbfcf9",
+        "answer": "25",
+        "scores": [
+          0.0686,
+          0.2235,
+          0.0675
+        ]
+      }
+    },
+    {
+      "year": 2024,
+      "question": 7,
+      "rows": [],
+      "all": {
+        "row": 13915,
+        "train_step": null,
+        "id": "c0cf6828-8996-470b-879f-51f5457364ae",
+        "answer": "13",
+        "scores": [
+          0.2561,
+          0.2169,
+          0.2506
+        ]
+      },
+      "consumed": {
+        "row": 894,
+        "train_step": 14,
+        "id": "39dff675-ec1a-41d8-9495-4c30a0a71fab",
+        "answer": "8",
+        "scores": [
+          0.0998,
+          0.3484,
+          0.0151
+        ]
+      }
+    },
+    {
+      "year": 2024,
+      "question": 8,
+      "rows": [],
+      "all": {
+        "row": 6350,
+        "train_step": null,
+        "id": "bdbfca32-2d70-4a7f-a484-767725d8dfe0",
+        "answer": "150",
+        "scores": [
+          0.2294,
+          0.4081,
+          0.2785
+        ]
+      },
+      "consumed": {
+        "row": 1217,
+        "train_step": 20,
+        "id": "e300ad2b-89fc-4cdc-81f3-f96220ea4103",
+        "answer": "7",
+        "scores": [
+          0.1407,
+          0.2785,
+          0.0937
+        ]
+      }
+    },
+    {
+      "year": 2024,
+      "question": 9,
+      "rows": [],
+      "all": {
+        "row": 16796,
+        "train_step": null,
+        "id": "95279b0a-e5b5-4928-9e50-7c51940479b7",
+        "answer": "2",
+        "scores": [
+          0.1354,
+          0.249,
+          0.0855
+        ]
+      },
+      "consumed": {
+        "row": 45,
+        "train_step": 1,
+        "id": "45ce7234-05f9-4aca-8552-b5853d2b18f0",
+        "answer": "31",
+        "scores": [
+          0.1189,
+          0.149,
+          0.0543
+        ]
+      }
+    },
+    {
+      "year": 2024,
+      "question": 10,
+      "rows": [],
+      "all": {
+        "row": 5230,
+        "train_step": null,
+        "id": "66b0ca9d-a8fc-4561-8fcc-95f44ee348fa",
+        "answer": "919",
+        "scores": [
+          0.3104,
+          0.5993,
+          0.2526
+        ]
+      },
+      "consumed": {
+        "row": 317,
+        "train_step": 5,
+        "id": "7b2484ba-94d5-45d5-a589-cdc75661fede",
+        "answer": "1763",
+        "scores": [
+          0.2544,
+          0.4818,
+          0.1557
+        ]
+      }
+    },
+    {
+      "year": 2024,
+      "question": 11,
+      "rows": [],
+      "all": {
+        "row": 15498,
+        "train_step": null,
+        "id": "283f8e78-10d3-489a-aa51-3e93e94061d5",
+        "answer": "39",
+        "scores": [
+          0.3042,
+          0.3909,
+          0.1862
+        ]
+      },
+      "consumed": {
+        "row": 1267,
+        "train_step": 20,
+        "id": "306aa073-617c-4a53-941e-167c6238d821",
+        "answer": "5",
+        "scores": [
+          0.1857,
+          0.3368,
+          0.1164
+        ]
+      }
+    },
+    {
+      "year": 2024,
+      "question": 12,
+      "rows": [],
+      "all": {
+        "row": 7618,
+        "train_step": null,
+        "id": "ed2546ff-5223-4494-bca3-ce1cbc648798",
+        "answer": "2",
+        "scores": [
+          0.1032,
+          0.1516,
+          0.0904
+        ]
+      },
+      "consumed": {
+        "row": 1480,
+        "train_step": 24,
+        "id": "dfe36d88-91cb-46c4-8591-7ad6e936db19",
+        "answer": "5",
+        "scores": [
+          0.0884,
+          0.1748,
+          0.0717
+        ]
+      }
+    },
+    {
+      "year": 2024,
+      "question": 13,
+      "rows": [],
+      "all": {
+        "row": 13509,
+        "train_step": null,
+        "id": "af97b851-2307-4504-b9ca-337b2e48f4da",
+        "answer": "9",
+        "scores": [
+          0.3109,
+          0.7113,
+          0.1806
+        ]
+      },
+      "consumed": {
+        "row": 961,
+        "train_step": 16,
+        "id": "01109e3e-d9e4-4af6-8ce1-221a7b9b37ad",
+        "answer": "2014",
+        "scores": [
+          0.2598,
+          0.647,
+          0.1328
+        ]
+      }
+    },
+    {
+      "year": 2024,
+      "question": 14,
+      "rows": [],
+      "all": {
+        "row": 6141,
+        "train_step": null,
+        "id": "4882444c-a04d-4d33-a363-77afbb6680fa",
+        "answer": "113",
+        "scores": [
+          0.3114,
+          0.4445,
+          0.2595
+        ]
+      },
+      "consumed": {
+        "row": 1040,
+        "train_step": 17,
+        "id": "13d4a50b-0a9a-4443-938a-a53603d091a3",
+        "answer": "12",
+        "scores": [
+          0.2533,
+          0.3508,
+          0.1751
+        ]
+      }
+    },
+    {
+      "year": 2024,
+      "question": 15,
+      "rows": [],
+      "all": {
+        "row": 6366,
+        "train_step": null,
+        "id": "578d78cc-147e-4951-9cdf-81c1be76d80e",
+        "answer": "719",
+        "scores": [
+          0.2575,
+          0.3687,
+          0.1631
+        ]
+      },
+      "consumed": {
+        "row": 825,
+        "train_step": 13,
+        "id": "6f7112a8-8477-4050-9e65-95def35413e4",
+        "answer": "5",
+        "scores": [
+          0.215,
+          0.3394,
+          0.117
+        ]
+      }
+    },
+    {
+      "year": 2024,
+      "question": 16,
+      "rows": [],
+      "all": {
+        "row": 443,
+        "train_step": 7,
+        "id": "5b0266ba-2b02-43c4-98e6-b5d6b5394c3e",
+        "answer": "9",
+        "scores": [
+          0.0845,
+          0.1215,
+          0.0294
+        ]
+      },
+      "consumed": {
+        "row": 443,
+        "train_step": 7,
+        "id": "5b0266ba-2b02-43c4-98e6-b5d6b5394c3e",
+        "answer": "9",
+        "scores": [
+          0.0845,
+          0.1215,
+          0.0294
+        ]
+      }
+    },
+    {
+      "year": 2024,
+      "question": 17,
+      "rows": [],
+      "all": {
+        "row": 9123,
+        "train_step": null,
+        "id": "e1579fbc-c150-43ad-97ca-0b61b6e3d619",
+        "answer": "15",
+        "scores": [
+          0.3224,
+          0.5205,
+          0.0836
+        ]
+      },
+      "consumed": {
+        "row": 1426,
+        "train_step": 23,
+        "id": "7095a10e-68f1-4017-82b2-28c04e3e5aa6",
+        "answer": "10",
+        "scores": [
+          0.1307,
+          0.2679,
+          0
+        ]
+      }
+    },
+    {
+      "year": 2024,
+      "question": 18,
+      "rows": [],
+      "all": {
+        "row": 6374,
+        "train_step": null,
+        "id": "e5a58e17-4740-4c51-8942-4bebde08591b",
+        "answer": "144",
+        "scores": [
+          0.1928,
+          0.3807,
+          0.2527
+        ]
+      },
+      "consumed": {
+        "row": 136,
+        "train_step": 3,
+        "id": "839381ab-1133-42f1-bc42-592c39c72066",
+        "answer": "17007",
+        "scores": [
+          0.1564,
+          0.2555,
+          0.2138
+        ]
+      }
+    },
+    {
+      "year": 2024,
+      "question": 19,
+      "rows": [],
+      "all": {
+        "row": 6358,
+        "train_step": null,
+        "id": "1c6c1a85-c145-465f-aa29-3c291928ac47",
+        "answer": "33",
+        "scores": [
+          0.2633,
+          0.6757,
+          0.1528
+        ]
+      },
+      "consumed": {
+        "row": 296,
+        "train_step": 5,
+        "id": "f00a19e2-3662-476e-80b4-7ce84bac7ef1",
+        "answer": "69",
+        "scores": [
+          0.2419,
+          0.6621,
+          0.1158
+        ]
+      }
+    },
+    {
+      "year": 2024,
+      "question": 20,
+      "rows": [],
+      "all": {
+        "row": 5917,
+        "train_step": null,
+        "id": "1fad0198-f997-4357-9e4f-626373b786c4",
+        "answer": "51",
+        "scores": [
+          0.2407,
+          0.3118,
+          0.0926
+        ]
+      },
+      "consumed": {
+        "row": 834,
+        "train_step": 14,
+        "id": "5648a62e-399f-4a72-9c49-8e265301f8be",
+        "answer": "67",
+        "scores": [
+          0.1439,
+          0.34,
+          0
+        ]
+      }
+    },
+    {
+      "year": 2024,
+      "question": 21,
+      "rows": [],
+      "all": {
+        "row": 5321,
+        "train_step": null,
+        "id": "a97f8c88-352f-4df1-be1d-e95755f437e3",
+        "answer": "11",
+        "scores": [
+          0.1851,
+          0.2788,
+          0.039
+        ]
+      },
+      "consumed": {
+        "row": 407,
+        "train_step": 7,
+        "id": "86e134eb-9407-485a-a69e-59acd805acab",
+        "answer": "9089",
+        "scores": [
+          0.1109,
+          0.2479,
+          0.0313
+        ]
+      }
+    },
+    {
+      "year": 2024,
+      "question": 22,
+      "rows": [],
+      "all": {
+        "row": 17623,
+        "train_step": null,
+        "id": "6374b0bd-8674-4beb-9bf9-513dc680f49f",
+        "answer": "8181",
+        "scores": [
+          0.3702,
+          0.3974,
+          0.2668
+        ]
+      },
+      "consumed": {
+        "row": 1377,
+        "train_step": 22,
+        "id": "4b4a9413-69f4-42c9-8aab-966ef506e3d3",
+        "answer": "67384",
+        "scores": [
+          0.1693,
+          0.3499,
+          0.0181
+        ]
+      }
+    },
+    {
+      "year": 2024,
+      "question": 23,
+      "rows": [],
+      "all": {
+        "row": 10871,
+        "train_step": null,
+        "id": "59074253-b866-4664-a332-5180caa2e67b",
+        "answer": "32",
+        "scores": [
+          0.121,
+          0.3143,
+          0.1057
+        ]
+      },
+      "consumed": {
+        "row": 1270,
+        "train_step": 20,
+        "id": "4d4ea0ff-7e43-4206-bd55-f6f8ec71cb1d",
+        "answer": "7",
+        "scores": [
+          0.0925,
+          0.2144,
+          0.0689
+        ]
+      }
+    },
+    {
+      "year": 2024,
+      "question": 24,
+      "rows": [],
+      "all": {
+        "row": 939,
+        "train_step": 15,
+        "id": "4180cbec-a762-4723-a196-465d98a414ac",
+        "answer": "1018081",
+        "scores": [
+          0.1906,
+          0.4132,
+          0.0569
+        ]
+      },
+      "consumed": {
+        "row": 939,
+        "train_step": 15,
+        "id": "4180cbec-a762-4723-a196-465d98a414ac",
+        "answer": "1018081",
+        "scores": [
+          0.1906,
+          0.4132,
+          0.0569
+        ]
+      }
+    },
+    {
+      "year": 2024,
+      "question": 25,
+      "rows": [],
+      "all": {
+        "row": 2192,
+        "train_step": null,
+        "id": "245ab90d-537e-41d1-8a31-cb1766a50408",
+        "answer": "30",
+        "scores": [
+          0.247,
+          0.3751,
+          0.0413
+        ]
+      },
+      "consumed": {
+        "row": 1453,
+        "train_step": 23,
+        "id": "c3701617-a7f0-4aac-b292-829b0c26bc3f",
+        "answer": "20",
+        "scores": [
+          0.1833,
+          0.4773,
+          0.0194
+        ]
+      }
+    },
+    {
+      "year": 2024,
+      "question": 26,
+      "rows": [],
+      "all": {
+        "row": 17733,
+        "train_step": null,
+        "id": "8460d7b8-ee46-4ba3-a169-9441c2658f4c",
+        "answer": "2",
+        "scores": [
+          0.1846,
+          0.3049,
+          0.2369
+        ]
+      },
+      "consumed": {
+        "row": 274,
+        "train_step": 5,
+        "id": "d6e542ed-ba7e-4af0-b37f-d5d8e529905a",
+        "answer": "6",
+        "scores": [
+          0.1677,
+          0.3488,
+          0.0716
+        ]
+      }
+    },
+    {
+      "year": 2024,
+      "question": 27,
+      "rows": [],
+      "all": {
+        "row": 2456,
+        "train_step": null,
+        "id": "38defa7e-88a0-4c81-9595-226662aa1496",
+        "answer": "43",
+        "scores": [
+          0.1198,
+          0.1771,
+          0.1924
+        ]
+      },
+      "consumed": {
+        "row": 655,
+        "train_step": 11,
+        "id": "3b0aa3f3-39f6-43c4-addf-5b997353a4cf",
+        "answer": "47",
+        "scores": [
+          0.0714,
+          0.3299,
+          0.03
+        ]
+      }
+    },
+    {
+      "year": 2024,
+      "question": 28,
+      "rows": [],
+      "all": {
+        "row": 2522,
+        "train_step": null,
+        "id": "c7f8213f-5ba1-460b-b871-b02469ef5ad3",
+        "answer": "95",
+        "scores": [
+          0.2013,
+          0.5195,
+          0.1678
+        ]
+      },
+      "consumed": {
+        "row": 1006,
+        "train_step": 16,
+        "id": "19eafdb0-659b-42b0-85f1-54a5e4ece527",
+        "answer": "95",
+        "scores": [
+          0.1932,
+          0.5195,
+          0.1512
+        ]
+      }
+    },
+    {
+      "year": 2024,
+      "question": 29,
+      "rows": [],
+      "all": {
+        "row": 579,
+        "train_step": 10,
+        "id": "74689d07-29e8-4990-9c34-a021aaa2b151",
+        "answer": "1984",
+        "scores": [
+          0.088,
+          0.2979,
+          0.0486
+        ]
+      },
+      "consumed": {
+        "row": 579,
+        "train_step": 10,
+        "id": "74689d07-29e8-4990-9c34-a021aaa2b151",
+        "answer": "1984",
+        "scores": [
+          0.088,
+          0.2979,
+          0.0486
+        ]
+      }
+    },
+    {
+      "year": 2024,
+      "question": 30,
+      "rows": [],
+      "all": {
+        "row": 15838,
+        "train_step": null,
+        "id": "370776e1-3445-4fe9-bf6d-0f99da851669",
+        "answer": "147",
+        "scores": [
+          0.1603,
+          0.3225,
+          0.2319
+        ]
+      },
+      "consumed": {
+        "row": 751,
+        "train_step": 12,
+        "id": "f5fb58de-e35f-445b-bf30-b4092503ebdf",
+        "answer": "4",
+        "scores": [
+          0.075,
+          0.1753,
+          0.1055
+        ]
+      }
+    },
+    {
+      "year": 2025,
+      "question": 1,
+      "rows": [],
+      "all": {
+        "row": 4524,
+        "train_step": null,
+        "id": "3fabafcf-1389-4d8d-a56f-43d396518541",
+        "answer": "108",
+        "scores": [
+          0.2397,
+          0.2924,
+          0.2244
+        ]
+      },
+      "consumed": {
+        "row": 1023,
+        "train_step": 16,
+        "id": "03066297-5194-4df8-90df-77bbd468ff29",
+        "answer": "550",
+        "scores": [
+          0.2227,
+          0.3132,
+          0.0501
+        ]
+      }
+    },
+    {
+      "year": 2025,
+      "question": 2,
+      "rows": [],
+      "all": {
+        "row": 1201,
+        "train_step": 19,
+        "id": "17deb91f-8fd1-4169-96fc-4fb1042938bb",
+        "answer": "143",
+        "scores": [
+          0.1332,
+          0.3019,
+          0.1013
+        ]
+      },
+      "consumed": {
+        "row": 1201,
+        "train_step": 19,
+        "id": "17deb91f-8fd1-4169-96fc-4fb1042938bb",
+        "answer": "143",
+        "scores": [
+          0.1332,
+          0.3019,
+          0.1013
+        ]
+      }
+    },
+    {
+      "year": 2025,
+      "question": 3,
+      "rows": [],
+      "all": {
+        "row": 6254,
+        "train_step": null,
+        "id": "f279bdbe-78ab-4a4d-b1aa-29a336c352fb",
+        "answer": "122",
+        "scores": [
+          0.1125,
+          0.2118,
+          0.0758
+        ]
+      },
+      "consumed": {
+        "row": 882,
+        "train_step": 14,
+        "id": "c997947b-6315-4a57-abed-df018afcf4b5",
+        "answer": "872",
+        "scores": [
+          0.0869,
+          0.1153,
+          0.0635
+        ]
+      }
+    },
+    {
+      "year": 2025,
+      "question": 4,
+      "rows": [],
+      "all": {
+        "row": 4516,
+        "train_step": null,
+        "id": "ed04cf85-5e67-4a71-9822-00cecae1b297",
+        "answer": "9",
+        "scores": [
+          0.474,
+          0.736,
+          0.339
+        ]
+      },
+      "consumed": {
+        "row": 347,
+        "train_step": 6,
+        "id": "6de8da64-a10d-4db7-9411-1666f49cbeb9",
+        "answer": "66",
+        "scores": [
+          0.2948,
+          0.6231,
+          0.1267
+        ]
+      }
+    },
+    {
+      "year": 2025,
+      "question": 5,
+      "rows": [],
+      "all": {
+        "row": 8770,
+        "train_step": null,
+        "id": "e99a10e5-7a74-423b-aa5f-e38939a32295",
+        "answer": "31254",
+        "scores": [
+          0.236,
+          0.4189,
+          0.1718
+        ]
+      },
+      "consumed": {
+        "row": 1085,
+        "train_step": 17,
+        "id": "6b3542c4-d31e-4208-bf15-45d24f09003d",
+        "answer": "256",
+        "scores": [
+          0.1844,
+          0.364,
+          0.1114
+        ]
+      }
+    },
+    {
+      "year": 2025,
+      "question": 6,
+      "rows": [],
+      "all": {
+        "row": 17894,
+        "train_step": null,
+        "id": "0b7ecc37-28ce-4b23-bd46-c3247a8480fb",
+        "answer": "6",
+        "scores": [
+          0.2268,
+          0.4332,
+          0.0942
+        ]
+      },
+      "consumed": {
+        "row": 945,
+        "train_step": 15,
+        "id": "64021516-9007-4747-a6e6-966aa5ba209d",
+        "answer": "564",
+        "scores": [
+          0.1481,
+          0.3551,
+          0.0271
+        ]
+      }
+    },
+    {
+      "year": 2025,
+      "question": 7,
+      "rows": [],
+      "all": {
+        "row": 6346,
+        "train_step": null,
+        "id": "bbdae79d-3298-429d-a8ae-49e5eca09766",
+        "answer": "247",
+        "scores": [
+          0.1703,
+          0.3228,
+          0.1114
+        ]
+      },
+      "consumed": {
+        "row": 638,
+        "train_step": 10,
+        "id": "726bc673-305d-4381-9da2-28ebed210b8a",
+        "answer": "843",
+        "scores": [
+          0.1462,
+          0.253,
+          0.1063
+        ]
+      }
+    },
+    {
+      "year": 2025,
+      "question": 8,
+      "rows": [],
+      "all": {
+        "row": 626,
+        "train_step": 10,
+        "id": "e68bee68-ebb8-45cf-b884-001ad0a12fd7",
+        "answer": "11",
+        "scores": [
+          0.3067,
+          0.5294,
+          0.221
+        ]
+      },
+      "consumed": {
+        "row": 626,
+        "train_step": 10,
+        "id": "e68bee68-ebb8-45cf-b884-001ad0a12fd7",
+        "answer": "11",
+        "scores": [
+          0.3067,
+          0.5294,
+          0.221
+        ]
+      }
+    },
+    {
+      "year": 2025,
+      "question": 9,
+      "rows": [],
+      "all": {
+        "row": 6023,
+        "train_step": null,
+        "id": "aeb84e2a-8ae4-4f81-9831-df17ffd4136f",
+        "answer": "875",
+        "scores": [
+          0.172,
+          0.5278,
+          0.0628
+        ]
+      },
+      "consumed": {
+        "row": 495,
+        "train_step": 8,
+        "id": "7568a9d9-764e-4826-9177-23b155b0524d",
+        "answer": "14",
+        "scores": [
+          0.1758,
+          0.2204,
+          0.1602
+        ]
+      }
+    },
+    {
+      "year": 2025,
+      "question": 10,
+      "rows": [],
+      "all": {
+        "row": 2947,
+        "train_step": null,
+        "id": "6fb4d35a-9c4b-4749-a1e5-d7e8c8e6fb99",
+        "answer": "13",
+        "scores": [
+          0.084,
+          0.4226,
+          0.0165
+        ]
+      },
+      "consumed": {
+        "row": 491,
+        "train_step": 8,
+        "id": "e77ba7f6-cd46-46bf-bf2d-d52b1984bb3b",
+        "answer": "17",
+        "scores": [
+          0.0569,
+          0.2854,
+          0.0232
+        ]
+      }
+    },
+    {
+      "year": 2025,
+      "question": 11,
+      "rows": [],
+      "all": {
+        "row": 10590,
+        "train_step": null,
+        "id": "8357f22d-9ae3-471f-9ad3-fdcde93d097c",
+        "answer": "32",
+        "scores": [
+          0.2098,
+          0.2768,
+          0.1574
+        ]
+      },
+      "consumed": {
+        "row": 1032,
+        "train_step": 17,
+        "id": "587a4cc9-a73a-41e1-a2e9-3d578cc246b5",
+        "answer": "115",
+        "scores": [
+          0.1317,
+          0.213,
+          0.0931
+        ]
+      }
+    },
+    {
+      "year": 2025,
+      "question": 12,
+      "rows": [],
+      "all": {
+        "row": 5917,
+        "train_step": null,
+        "id": "1fad0198-f997-4357-9e4f-626373b786c4",
+        "answer": "51",
+        "scores": [
+          0.1988,
+          0.4235,
+          0.2069
+        ]
+      },
+      "consumed": {
+        "row": 372,
+        "train_step": 6,
+        "id": "71e1499f-82ca-44a1-8cbb-abfce796942d",
+        "answer": "51",
+        "scores": [
+          0.1506,
+          0.2479,
+          0.1377
+        ]
+      }
+    },
+    {
+      "year": 2025,
+      "question": 13,
+      "rows": [],
+      "all": {
+        "row": 580,
+        "train_step": 10,
+        "id": "8f360b61-a462-4a85-9b66-25208c95ce0d",
+        "answer": "4807",
+        "scores": [
+          0.1346,
+          0.2149,
+          0
+        ]
+      },
+      "consumed": {
+        "row": 580,
+        "train_step": 10,
+        "id": "8f360b61-a462-4a85-9b66-25208c95ce0d",
+        "answer": "4807",
+        "scores": [
+          0.1346,
+          0.2149,
+          0
+        ]
+      }
+    },
+    {
+      "year": 2025,
+      "question": 14,
+      "rows": [],
+      "all": {
+        "row": 6224,
+        "train_step": null,
+        "id": "cf87bdea-ce8b-45ea-8b9b-7258e08e2255",
+        "answer": "682",
+        "scores": [
+          0.3754,
+          0.4507,
+          0.3631
+        ]
+      },
+      "consumed": {
+        "row": 122,
+        "train_step": 2,
+        "id": "de73c551-1c3d-4204-a09a-cbcac6651579",
+        "answer": "76",
+        "scores": [
+          0.1962,
+          0.3634,
+          0.1613
+        ]
+      }
+    },
+    {
+      "year": 2025,
+      "question": 15,
+      "rows": [],
+      "all": {
+        "row": 8891,
+        "train_step": null,
+        "id": "84703352-11b3-40ba-ad6a-2314ff6ebc47",
+        "answer": "760",
+        "scores": [
+          0.3082,
+          0.638,
+          0.1739
+        ]
+      },
+      "consumed": {
+        "row": 882,
+        "train_step": 14,
+        "id": "c997947b-6315-4a57-abed-df018afcf4b5",
+        "answer": "872",
+        "scores": [
+          0.2742,
+          0.4974,
+          0.215
+        ]
+      }
+    },
+    {
+      "year": 2025,
+      "question": 16,
+      "rows": [],
+      "all": {
+        "row": 1765,
+        "train_step": null,
+        "id": "3980910f-6d9c-4515-9ff6-ee3d5deef798",
+        "answer": "90",
+        "scores": [
+          0.2014,
+          0.3381,
+          0.1348
+        ]
+      },
+      "consumed": {
+        "row": 1578,
+        "train_step": 25,
+        "id": "e86f6003-9e81-4adc-a036-53f8bd5eb3b8",
+        "answer": "30",
+        "scores": [
+          0.151,
+          0.3107,
+          0.0258
+        ]
+      }
+    },
+    {
+      "year": 2025,
+      "question": 17,
+      "rows": [],
+      "all": {
+        "row": 3352,
+        "train_step": null,
+        "id": "628923d0-edfa-4c99-88a4-b068014bdc1b",
+        "answer": "64",
+        "scores": [
+          0.3512,
+          0.717,
+          0.2643
+        ]
+      },
+      "consumed": {
+        "row": 1346,
+        "train_step": 22,
+        "id": "cb95f882-0d28-42a7-b522-b86c4799be1e",
+        "answer": "104",
+        "scores": [
+          0.3255,
+          0.6602,
+          0.1217
+        ]
+      }
+    },
+    {
+      "year": 2025,
+      "question": 18,
+      "rows": [],
+      "all": {
+        "row": 1118,
+        "train_step": 18,
+        "id": "4cdcd63a-07b0-431e-b5c7-8a5f31312b93",
+        "answer": "94",
+        "scores": [
+          0.2664,
+          0.5053,
+          0.0672
+        ]
+      },
+      "consumed": {
+        "row": 1118,
+        "train_step": 18,
+        "id": "4cdcd63a-07b0-431e-b5c7-8a5f31312b93",
+        "answer": "94",
+        "scores": [
+          0.2664,
+          0.5053,
+          0.0672
+        ]
+      }
+    },
+    {
+      "year": 2025,
+      "question": 19,
+      "rows": [],
+      "all": {
+        "row": 8505,
+        "train_step": null,
+        "id": "827f2442-fb47-4344-9a06-68b9a78838cc",
+        "answer": "49",
+        "scores": [
+          0.1525,
+          0.2802,
+          0.2375
+        ]
+      },
+      "consumed": {
+        "row": 898,
+        "train_step": 15,
+        "id": "93f1f6b4-165a-438d-89b4-a0a77afc3e2b",
+        "answer": "15001",
+        "scores": [
+          0.1336,
+          0.2776,
+          0.1988
+        ]
+      }
+    },
+    {
+      "year": 2025,
+      "question": 20,
+      "rows": [],
+      "all": {
+        "row": 1585,
+        "train_step": 25,
+        "id": "0c413541-c80f-446f-9d3e-094d89eb3e3b",
+        "answer": "23",
+        "scores": [
+          0.1564,
+          0.3517,
+          0.0463
+        ]
+      },
+      "consumed": {
+        "row": 1585,
+        "train_step": 25,
+        "id": "0c413541-c80f-446f-9d3e-094d89eb3e3b",
+        "answer": "23",
+        "scores": [
+          0.1564,
+          0.3517,
+          0.0463
+        ]
+      }
+    },
+    {
+      "year": 2025,
+      "question": 21,
+      "rows": [],
+      "all": {
+        "row": 9639,
+        "train_step": null,
+        "id": "5a4e10cb-a5b1-40a4-84ce-5ce782960f44",
+        "answer": "11",
+        "scores": [
+          0.1939,
+          0.3413,
+          0.1
+        ]
+      },
+      "consumed": {
+        "row": 809,
+        "train_step": 13,
+        "id": "6d0b145b-d3bc-4855-b513-58047b718c69",
+        "answer": "33",
+        "scores": [
+          0.1779,
+          0.3058,
+          0.0871
+        ]
+      }
+    },
+    {
+      "year": 2025,
+      "question": 22,
+      "rows": [],
+      "all": {
+        "row": 6290,
+        "train_step": null,
+        "id": "cdbac7b5-956c-4640-a7b6-43dde2471e16",
+        "answer": "77",
+        "scores": [
+          0.3408,
+          0.4362,
+          0.3163
+        ]
+      },
+      "consumed": {
+        "row": 363,
+        "train_step": 6,
+        "id": "359b525a-30c2-4dbc-a1bd-db5b780c23e6",
+        "answer": "118",
+        "scores": [
+          0.2785,
+          0.3856,
+          0.2022
+        ]
+      }
+    },
+    {
+      "year": 2025,
+      "question": 23,
+      "rows": [],
+      "all": {
+        "row": 15869,
+        "train_step": null,
+        "id": "49132ac7-f82a-4043-8d89-8548e97b743e",
+        "answer": "55",
+        "scores": [
+          0.0609,
+          0.1559,
+          0.0495
+        ]
+      },
+      "consumed": {
+        "row": 834,
+        "train_step": 14,
+        "id": "5648a62e-399f-4a72-9c49-8e265301f8be",
+        "answer": "67",
+        "scores": [
+          0.0547,
+          0.1212,
+          0.0194
+        ]
+      }
+    },
+    {
+      "year": 2025,
+      "question": 24,
+      "rows": [],
+      "all": {
+        "row": 4115,
+        "train_step": null,
+        "id": "1cb5f52f-45be-4bd1-a183-c03d6bfe0dee",
+        "answer": "2509",
+        "scores": [
+          0.1338,
+          0.3211,
+          0.0857
+        ]
+      },
+      "consumed": {
+        "row": 392,
+        "train_step": 7,
+        "id": "456d6073-53a4-448d-9a86-bdf3e3aea918",
+        "answer": "-1",
+        "scores": [
+          0.0718,
+          0.4004,
+          0
+        ]
+      }
+    },
+    {
+      "year": 2025,
+      "question": 25,
+      "rows": [],
+      "all": {
+        "row": 15739,
+        "train_step": null,
+        "id": "7711fc8d-18aa-4886-876c-2bfdd8b932dd",
+        "answer": "95",
+        "scores": [
+          0.2379,
+          0.2825,
+          0.1451
+        ]
+      },
+      "consumed": {
+        "row": 882,
+        "train_step": 14,
+        "id": "c997947b-6315-4a57-abed-df018afcf4b5",
+        "answer": "872",
+        "scores": [
+          0.1697,
+          0.232,
+          0.1133
+        ]
+      }
+    },
+    {
+      "year": 2025,
+      "question": 26,
+      "rows": [],
+      "all": {
+        "row": 3285,
+        "train_step": null,
+        "id": "b53a00ad-b667-4ea7-828c-366b05b99d84",
+        "answer": "859",
+        "scores": [
+          0.2286,
+          0.3657,
+          0.0252
+        ]
+      },
+      "consumed": {
+        "row": 159,
+        "train_step": 3,
+        "id": "33490cb3-5df6-4837-b40f-912337b71133",
+        "answer": "2011",
+        "scores": [
+          0.1685,
+          0.415,
+          0.1064
+        ]
+      }
+    },
+    {
+      "year": 2025,
+      "question": 27,
+      "rows": [],
+      "all": {
+        "row": 4834,
+        "train_step": null,
+        "id": "3c04de82-b159-4a1c-bd51-ec64d057198d",
+        "answer": "339",
+        "scores": [
+          0.1016,
+          0.2649,
+          0.1017
+        ]
+      },
+      "consumed": {
+        "row": 1587,
+        "train_step": 25,
+        "id": "d87e997d-6b51-43f9-bbcd-49de0e14b891",
+        "answer": "23",
+        "scores": [
+          0.1117,
+          0.2287,
+          0.0378
+        ]
+      }
+    },
+    {
+      "year": 2025,
+      "question": 28,
+      "rows": [],
+      "all": {
+        "row": 5463,
+        "train_step": null,
+        "id": "b18de50c-856d-498d-a00e-7b2ce545a59b",
+        "answer": "601",
+        "scores": [
+          0.3222,
+          0.5444,
+          0.2678
+        ]
+      },
+      "consumed": {
+        "row": 575,
+        "train_step": 9,
+        "id": "901dfc27-5cd8-495a-8938-e714261ffc0e",
+        "answer": "999",
+        "scores": [
+          0.2259,
+          0.409,
+          0.1612
+        ]
+      }
+    },
+    {
+      "year": 2025,
+      "question": 29,
+      "rows": [],
+      "all": {
+        "row": 6363,
+        "train_step": null,
+        "id": "d044fce2-7725-444f-81ee-ebcc268b8965",
+        "answer": "250",
+        "scores": [
+          0.2084,
+          0.4153,
+          0.1055
+        ]
+      },
+      "consumed": {
+        "row": 1597,
+        "train_step": 25,
+        "id": "cba9300d-4611-4cfb-b141-7db0645b9dd1",
+        "answer": "451",
+        "scores": [
+          0.1687,
+          0.4434,
+          0.0925
+        ]
+      }
+    },
+    {
+      "year": 2025,
+      "question": 30,
+      "rows": [],
+      "all": {
+        "row": 5214,
+        "train_step": null,
+        "id": "11ef9522-7703-4f54-a3cc-47df303ce761",
+        "answer": "180",
+        "scores": [
+          0.1453,
+          0.3995,
+          0.0805
+        ]
+      },
+      "consumed": {
+        "row": 626,
+        "train_step": 10,
+        "id": "e68bee68-ebb8-45cf-b884-001ad0a12fd7",
+        "answer": "11",
+        "scores": [
+          0.1167,
+          0.3265,
+          0.0054
+        ]
+      }
+    }
+  ],
+  "retrieval_candidates": 2171,
+  "rule": "Per scope, highest combined score with 0.6 character + 0.2 lexical + 0.2 masked Math template"
+}
