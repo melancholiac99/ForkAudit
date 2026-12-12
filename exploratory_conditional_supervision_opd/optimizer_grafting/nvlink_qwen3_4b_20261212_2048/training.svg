@@ -1,0 +1,775 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 1412" width="1100" height="1412" font-family="Arial,sans-serif"><rect width="100%" height="100%" fill="white"/>
+<text x="30" y="40" fill="#293549" text-anchor="start" font-size="25" font-weight="700">Qwen3-4B   /   On-policy training</text>
+<text x="30" y="66" fill="#566779" text-anchor="start" font-size="15" font-weight="400">All 25 updates shown. Each trajectory follows its own student policy.</text>
+<text x="30" y="97" fill="#3069bd" text-anchor="start" font-size="16" font-weight="700">━ AdamW</text>
+<text x="175" y="97" fill="#008471" text-anchor="start" font-size="16" font-weight="700">━ Momentum</text>
+<text x="320" y="97" fill="#c45618" text-anchor="start" font-size="16" font-weight="700">━ Grafting</text>
+<text x="34" y="134" fill="#293549" text-anchor="start" font-size="17" font-weight="700">Online OPD loss</text>
+<text x="90" y="370.0" fill="#293549" text-anchor="end" font-size="12" font-weight="400">-0.009379</text>
+<path d="M100,366.0 h420" stroke="#dce4ee"/>
+<text x="90" y="317.5" fill="#293549" text-anchor="end" font-size="12" font-weight="400">0.03015</text>
+<path d="M100,313.5 h420" stroke="#dce4ee"/>
+<text x="90" y="265.0" fill="#293549" text-anchor="end" font-size="12" font-weight="400">0.06968</text>
+<path d="M100,261.0 h420" stroke="#dce4ee"/>
+<text x="90" y="212.5" fill="#293549" text-anchor="end" font-size="12" font-weight="400">0.1092</text>
+<path d="M100,208.5 h420" stroke="#dce4ee"/>
+<text x="90" y="160.0" fill="#293549" text-anchor="end" font-size="12" font-weight="400">0.1487</text>
+<path d="M100,156.0 h420" stroke="#dce4ee"/>
+<text x="100.0" y="388" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">0</text>
+<text x="184.0" y="388" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">5</text>
+<text x="268.0" y="388" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">10</text>
+<text x="352.0" y="388" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">15</text>
+<text x="436.0" y="388" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">20</text>
+<text x="520.0" y="388" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">25</text>
+<text x="310" y="410" fill="#293549" text-anchor="middle" font-size="13" font-weight="400">Step</text>
+<polyline points="116.80,173.50 133.60,176.77 150.40,183.44 167.20,177.19 184.00,215.06 200.80,225.83 217.60,223.48 234.40,231.98 251.20,286.82 268.00,296.49 284.80,301.75 301.60,299.95 318.40,315.60 335.20,319.00 352.00,323.07 368.80,339.65 385.60,315.32 402.40,311.33 419.20,311.82 436.00,317.62 452.80,322.52 469.60,326.97 486.40,331.94 503.20,335.40 520.00,339.64" fill="none" stroke="#3069bd" stroke-width="2.5"/>
+<circle cx="116.8" cy="173.5" r="2" fill="#3069bd"><title>AdamW (1, 0.13556)</title></circle>
+<circle cx="133.6" cy="176.76851257133916" r="2" fill="#3069bd"><title>AdamW (2, 0.133099)</title></circle>
+<circle cx="150.4" cy="183.44124415839397" r="2" fill="#3069bd"><title>AdamW (3, 0.128075)</title></circle>
+<circle cx="167.2" cy="177.1903167785722" r="2" fill="#3069bd"><title>AdamW (4, 0.132782)</title></circle>
+<circle cx="184.0" cy="215.05738228442155" r="2" fill="#3069bd"><title>AdamW (5, 0.10427)</title></circle>
+<circle cx="200.8" cy="225.82606566301945" r="2" fill="#3069bd"><title>AdamW (6, 0.0961623)</title></circle>
+<circle cx="217.6" cy="223.48232413242437" r="2" fill="#3069bd"><title>AdamW (7, 0.097927)</title></circle>
+<circle cx="234.4" cy="231.98370846860047" r="2" fill="#3069bd"><title>AdamW (8, 0.0915261)</title></circle>
+<circle cx="251.2" cy="286.82453903090095" r="2" fill="#3069bd"><title>AdamW (9, 0.0502349)</title></circle>
+<circle cx="268.0" cy="296.4938112066154" r="2" fill="#3069bd"><title>AdamW (10, 0.0429546)</title></circle>
+<circle cx="284.8" cy="301.7537767620826" r="2" fill="#3069bd"><title>AdamW (11, 0.0389942)</title></circle>
+<circle cx="301.6" cy="299.9473739721403" r="2" fill="#3069bd"><title>AdamW (12, 0.0403543)</title></circle>
+<circle cx="318.4" cy="315.601751578188" r="2" fill="#3069bd"><title>AdamW (13, 0.0285677)</title></circle>
+<circle cx="335.2" cy="319.00259376554254" r="2" fill="#3069bd"><title>AdamW (14, 0.0260071)</title></circle>
+<circle cx="352.0" cy="323.0669196422375" r="2" fill="#3069bd"><title>AdamW (15, 0.0229469)</title></circle>
+<circle cx="368.8" cy="339.64573184312655" r="2" fill="#3069bd"><title>AdamW (16, 0.0104643)</title></circle>
+<circle cx="385.6" cy="315.31634402420525" r="2" fill="#3069bd"><title>AdamW (17, 0.0287826)</title></circle>
+<circle cx="402.4" cy="311.32504917318556" r="2" fill="#3069bd"><title>AdamW (18, 0.0317877)</title></circle>
+<circle cx="419.2" cy="311.82139099105484" r="2" fill="#3069bd"><title>AdamW (19, 0.031414)</title></circle>
+<circle cx="436.0" cy="317.6165059149407" r="2" fill="#3069bd"><title>AdamW (20, 0.0270507)</title></circle>
+<circle cx="452.8" cy="322.51676874474816" r="2" fill="#3069bd"><title>AdamW (21, 0.0233612)</title></circle>
+<circle cx="469.6" cy="326.96665915200134" r="2" fill="#3069bd"><title>AdamW (22, 0.0200107)</title></circle>
+<circle cx="486.4" cy="331.9426025189673" r="2" fill="#3069bd"><title>AdamW (23, 0.0162642)</title></circle>
+<circle cx="503.2" cy="335.4039208573214" r="2" fill="#3069bd"><title>AdamW (24, 0.013658)</title></circle>
+<circle cx="520.0" cy="339.63571762978916" r="2" fill="#3069bd"><title>AdamW (25, 0.0104718)</title></circle>
+<polyline points="116.80,173.50 133.60,319.37 150.40,274.54 167.20,287.31 184.00,323.55 200.80,329.21 217.60,325.36 234.40,328.82 251.20,333.81 268.00,335.18 284.80,334.33 301.60,337.57 318.40,338.92 335.20,339.91 352.00,341.47 368.80,339.54 385.60,338.34 402.40,341.52 419.20,343.43 436.00,341.39 452.80,342.37 469.60,344.47 486.40,344.12 503.20,343.97 520.00,344.78" fill="none" stroke="#008471" stroke-width="2.5"/>
+<circle cx="116.8" cy="173.5" r="2" fill="#008471"><title>Momentum (1, 0.13556)</title></circle>
+<circle cx="133.6" cy="319.36693251783134" r="2" fill="#008471"><title>Momentum (2, 0.0257328)</title></circle>
+<circle cx="150.4" cy="274.5366638653363" r="2" fill="#008471"><title>Momentum (3, 0.0594867)</title></circle>
+<circle cx="167.2" cy="287.3067748595288" r="2" fill="#008471"><title>Momentum (4, 0.0498718)</title></circle>
+<circle cx="184.0" cy="323.55396466817945" r="2" fill="#008471"><title>Momentum (5, 0.0225802)</title></circle>
+<circle cx="200.8" cy="329.21273983775444" r="2" fill="#008471"><title>Momentum (6, 0.0183196)</title></circle>
+<circle cx="217.6" cy="325.3640708369178" r="2" fill="#008471"><title>Momentum (7, 0.0212173)</title></circle>
+<circle cx="234.4" cy="328.8243452034269" r="2" fill="#008471"><title>Momentum (8, 0.018612)</title></circle>
+<circle cx="251.2" cy="333.8077015126521" r="2" fill="#008471"><title>Momentum (9, 0.0148599)</title></circle>
+<circle cx="268.0" cy="335.178170604384" r="2" fill="#008471"><title>Momentum (10, 0.013828)</title></circle>
+<circle cx="284.8" cy="334.3324321904902" r="2" fill="#008471"><title>Momentum (11, 0.0144648)</title></circle>
+<circle cx="301.6" cy="337.5710765294358" r="2" fill="#008471"><title>Momentum (12, 0.0120263)</title></circle>
+<circle cx="318.4" cy="338.9236014273823" r="2" fill="#008471"><title>Momentum (13, 0.011008)</title></circle>
+<circle cx="335.2" cy="339.90726287042304" r="2" fill="#008471"><title>Momentum (14, 0.0102674)</title></circle>
+<circle cx="352.0" cy="341.47396032406914" r="2" fill="#008471"><title>Momentum (15, 0.00908774)</title></circle>
+<circle cx="368.8" cy="339.5447065392582" r="2" fill="#008471"><title>Momentum (16, 0.0105403)</title></circle>
+<circle cx="385.6" cy="338.3375312189858" r="2" fill="#008471"><title>Momentum (17, 0.0114492)</title></circle>
+<circle cx="402.4" cy="341.52247038072255" r="2" fill="#008471"><title>Momentum (18, 0.00905122)</title></circle>
+<circle cx="419.2" cy="343.42728236025357" r="2" fill="#008471"><title>Momentum (19, 0.00761703)</title></circle>
+<circle cx="436.0" cy="341.3903300155273" r="2" fill="#008471"><title>Momentum (20, 0.00915071)</title></circle>
+<circle cx="452.8" cy="342.37249847987505" r="2" fill="#008471"><title>Momentum (21, 0.00841121)</title></circle>
+<circle cx="469.6" cy="344.4720971753661" r="2" fill="#008471"><title>Momentum (22, 0.00683036)</title></circle>
+<circle cx="486.4" cy="344.1184288296182" r="2" fill="#008471"><title>Momentum (23, 0.00709665)</title></circle>
+<circle cx="503.2" cy="343.9706554808182" r="2" fill="#008471"><title>Momentum (24, 0.00720791)</title></circle>
+<circle cx="520.0" cy="344.7797064481227" r="2" fill="#008471"><title>Momentum (25, 0.00659875)</title></circle>
+<polyline points="116.80,173.50 133.60,271.19 150.40,326.31 167.20,322.88 184.00,312.84 200.80,322.21 217.60,334.33 234.40,339.60 251.20,339.86 268.00,340.05 284.80,340.43 301.60,341.41 318.40,342.56 335.20,344.25 352.00,345.52 368.80,344.95 385.60,345.66 402.40,346.27 419.20,346.77 436.00,346.77 452.80,346.94 469.60,347.72 486.40,348.29 503.20,348.40 520.00,348.50" fill="none" stroke="#c45618" stroke-width="2.5"/>
+<circle cx="116.8" cy="173.5" r="2" fill="#c45618"><title>Grafting (1, 0.13556)</title></circle>
+<circle cx="133.6" cy="271.18889849299006" r="2" fill="#c45618"><title>Grafting (2, 0.0620074)</title></circle>
+<circle cx="150.4" cy="326.3098227431051" r="2" fill="#c45618"><title>Grafting (3, 0.0205053)</title></circle>
+<circle cx="167.2" cy="322.87656795121825" r="2" fill="#c45618"><title>Grafting (4, 0.0230903)</title></circle>
+<circle cx="184.0" cy="312.8354265722765" r="2" fill="#c45618"><title>Grafting (5, 0.0306505)</title></circle>
+<circle cx="200.8" cy="322.20679321827197" r="2" fill="#c45618"><title>Grafting (6, 0.0235945)</title></circle>
+<circle cx="217.6" cy="334.33289604053977" r="2" fill="#c45618"><title>Grafting (7, 0.0144645)</title></circle>
+<circle cx="234.4" cy="339.5989596779923" r="2" fill="#c45618"><title>Grafting (8, 0.0104995)</title></circle>
+<circle cx="251.2" cy="339.8646257738642" r="2" fill="#c45618"><title>Grafting (9, 0.0102995)</title></circle>
+<circle cx="268.0" cy="340.05131243102494" r="2" fill="#c45618"><title>Grafting (10, 0.0101589)</title></circle>
+<circle cx="284.8" cy="340.42519412500076" r="2" fill="#c45618"><title>Grafting (11, 0.00987739)</title></circle>
+<circle cx="301.6" cy="341.41022485338783" r="2" fill="#c45618"><title>Grafting (12, 0.00913573)</title></circle>
+<circle cx="318.4" cy="342.5636071741752" r="2" fill="#c45618"><title>Grafting (13, 0.00826732)</title></circle>
+<circle cx="335.2" cy="344.25333683344275" r="2" fill="#c45618"><title>Grafting (14, 0.00699507)</title></circle>
+<circle cx="352.0" cy="345.5155315727311" r="2" fill="#c45618"><title>Grafting (15, 0.00604473)</title></circle>
+<circle cx="368.8" cy="344.9455087206504" r="2" fill="#c45618"><title>Grafting (16, 0.00647391)</title></circle>
+<circle cx="385.6" cy="345.658810523784" r="2" fill="#c45618"><title>Grafting (17, 0.00593685)</title></circle>
+<circle cx="402.4" cy="346.27205677888617" r="2" fill="#c45618"><title>Grafting (18, 0.00547512)</title></circle>
+<circle cx="419.2" cy="346.76813636686086" r="2" fill="#c45618"><title>Grafting (19, 0.00510161)</title></circle>
+<circle cx="436.0" cy="346.77344466682837" r="2" fill="#c45618"><title>Grafting (20, 0.00509761)</title></circle>
+<circle cx="452.8" cy="346.9390632547365" r="2" fill="#c45618"><title>Grafting (21, 0.00497291)</title></circle>
+<circle cx="469.6" cy="347.7167177583507" r="2" fill="#c45618"><title>Grafting (22, 0.00438739)</title></circle>
+<circle cx="486.4" cy="348.2893604355115" r="2" fill="#c45618"><title>Grafting (23, 0.00395623)</title></circle>
+<circle cx="503.2" cy="348.3959117396374" r="2" fill="#c45618"><title>Grafting (24, 0.00387601)</title></circle>
+<circle cx="520.0" cy="348.5" r="2" fill="#c45618"><title>Grafting (25, 0.00379764)</title></circle>
+<text x="569" y="134" fill="#293549" text-anchor="start" font-size="17" font-weight="700">Student entropy (nats)</text>
+<text x="625" y="370.0" fill="#293549" text-anchor="end" font-size="12" font-weight="400">0.2067</text>
+<path d="M635,366.0 h420" stroke="#dce4ee"/>
+<text x="625" y="317.5" fill="#293549" text-anchor="end" font-size="12" font-weight="400">0.2636</text>
+<path d="M635,313.5 h420" stroke="#dce4ee"/>
+<text x="625" y="265.0" fill="#293549" text-anchor="end" font-size="12" font-weight="400">0.3204</text>
+<path d="M635,261.0 h420" stroke="#dce4ee"/>
+<text x="625" y="212.5" fill="#293549" text-anchor="end" font-size="12" font-weight="400">0.3773</text>
+<path d="M635,208.5 h420" stroke="#dce4ee"/>
+<text x="625" y="160.0" fill="#293549" text-anchor="end" font-size="12" font-weight="400">0.4341</text>
+<path d="M635,156.0 h420" stroke="#dce4ee"/>
+<text x="635.0" y="388" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">0</text>
+<text x="719.0" y="388" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">5</text>
+<text x="803.0" y="388" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">10</text>
+<text x="887.0" y="388" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">15</text>
+<text x="971.0" y="388" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">20</text>
+<text x="1055.0" y="388" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">25</text>
+<text x="845" y="410" fill="#293549" text-anchor="middle" font-size="13" font-weight="400">Step</text>
+<polyline points="651.80,247.34 668.60,272.08 685.40,269.83 702.20,262.94 719.00,292.35 735.80,311.29 752.60,290.43 769.40,307.55 786.20,316.38 803.00,328.13 819.80,342.92 836.60,321.86 853.40,325.78 870.20,308.37 887.00,348.50 903.80,303.26 920.60,280.67 937.40,248.05 954.20,240.79 971.00,227.00 987.80,241.19 1004.60,246.08 1021.40,230.97 1038.20,219.83 1055.00,241.86" fill="none" stroke="#3069bd" stroke-width="2.5"/>
+<circle cx="651.8" cy="247.34051447188068" r="2" fill="#3069bd"><title>AdamW (1, 0.335223)</title></circle>
+<circle cx="668.6" cy="272.0785018700498" r="2" fill="#3069bd"><title>AdamW (2, 0.308435)</title></circle>
+<circle cx="685.4" cy="269.83335694993826" r="2" fill="#3069bd"><title>AdamW (3, 0.310867)</title></circle>
+<circle cx="702.2" cy="262.9428074895725" r="2" fill="#3069bd"><title>AdamW (4, 0.318328)</title></circle>
+<circle cx="719.0" cy="292.34662084521074" r="2" fill="#3069bd"><title>AdamW (5, 0.286488)</title></circle>
+<circle cx="735.8" cy="311.29469610894546" r="2" fill="#3069bd"><title>AdamW (6, 0.26597)</title></circle>
+<circle cx="752.6" cy="290.4277782465276" r="2" fill="#3069bd"><title>AdamW (7, 0.288566)</title></circle>
+<circle cx="769.4" cy="307.5538062274078" r="2" fill="#3069bd"><title>AdamW (8, 0.270021)</title></circle>
+<circle cx="786.2" cy="316.3842802346867" r="2" fill="#3069bd"><title>AdamW (9, 0.260459)</title></circle>
+<circle cx="803.0" cy="328.1321270805056" r="2" fill="#3069bd"><title>AdamW (10, 0.247738)</title></circle>
+<circle cx="819.8" cy="342.91723314409387" r="2" fill="#3069bd"><title>AdamW (11, 0.231728)</title></circle>
+<circle cx="836.6" cy="321.8586511988127" r="2" fill="#3069bd"><title>AdamW (12, 0.254531)</title></circle>
+<circle cx="853.4" cy="325.77683861363664" r="2" fill="#3069bd"><title>AdamW (13, 0.250288)</title></circle>
+<circle cx="870.2" cy="308.3748462790991" r="2" fill="#3069bd"><title>AdamW (14, 0.269132)</title></circle>
+<circle cx="887.0" cy="348.5" r="2" fill="#3069bd"><title>AdamW (15, 0.225682)</title></circle>
+<circle cx="903.8" cy="303.262996753726" r="2" fill="#3069bd"><title>AdamW (16, 0.274667)</title></circle>
+<circle cx="920.6" cy="280.6675793134582" r="2" fill="#3069bd"><title>AdamW (17, 0.299135)</title></circle>
+<circle cx="937.4" cy="248.04662212695547" r="2" fill="#3069bd"><title>AdamW (18, 0.334458)</title></circle>
+<circle cx="954.2" cy="240.78843211247022" r="2" fill="#3069bd"><title>AdamW (19, 0.342318)</title></circle>
+<circle cx="971.0" cy="227.0047736340553" r="2" fill="#3069bd"><title>AdamW (20, 0.357244)</title></circle>
+<circle cx="987.8" cy="241.1942733769593" r="2" fill="#3069bd"><title>AdamW (21, 0.341878)</title></circle>
+<circle cx="1004.6" cy="246.07793695876268" r="2" fill="#3069bd"><title>AdamW (22, 0.33659)</title></circle>
+<circle cx="1021.4" cy="230.96540016659537" r="2" fill="#3069bd"><title>AdamW (23, 0.352955)</title></circle>
+<circle cx="1038.2" cy="219.82725096978143" r="2" fill="#3069bd"><title>AdamW (24, 0.365016)</title></circle>
+<circle cx="1055.0" cy="241.86311607393577" r="2" fill="#3069bd"><title>AdamW (25, 0.341154)</title></circle>
+<polyline points="651.80,247.34 668.60,293.54 685.40,221.43 702.20,173.50 719.00,211.23 735.80,278.49 752.60,313.68 769.40,311.59 786.20,286.99 803.00,261.16 819.80,241.55 836.60,243.22 853.40,271.36 870.20,264.47 887.00,296.55 903.80,245.34 920.60,260.41 937.40,263.67 954.20,265.60 971.00,259.09 987.80,263.53 1004.60,261.85 1021.40,245.14 1038.20,246.84 1055.00,265.73" fill="none" stroke="#008471" stroke-width="2.5"/>
+<circle cx="651.8" cy="247.34051447188068" r="2" fill="#008471"><title>Momentum (1, 0.335223)</title></circle>
+<circle cx="668.6" cy="293.5427324249407" r="2" fill="#008471"><title>Momentum (2, 0.285193)</title></circle>
+<circle cx="685.4" cy="221.43294682308567" r="2" fill="#008471"><title>Momentum (3, 0.363277)</title></circle>
+<circle cx="702.2" cy="173.50000000000003" r="2" fill="#008471"><title>Momentum (4, 0.415181)</title></circle>
+<circle cx="719.0" cy="211.2289260921625" r="2" fill="#008471"><title>Momentum (5, 0.374326)</title></circle>
+<circle cx="735.8" cy="278.4861481141722" r="2" fill="#008471"><title>Momentum (6, 0.301497)</title></circle>
+<circle cx="752.6" cy="313.68405696734015" r="2" fill="#008471"><title>Momentum (7, 0.263383)</title></circle>
+<circle cx="769.4" cy="311.59278825160663" r="2" fill="#008471"><title>Momentum (8, 0.265647)</title></circle>
+<circle cx="786.2" cy="286.98831068485197" r="2" fill="#008471"><title>Momentum (9, 0.29229)</title></circle>
+<circle cx="803.0" cy="261.15857560732877" r="2" fill="#008471"><title>Momentum (10, 0.32026)</title></circle>
+<circle cx="819.8" cy="241.552391275612" r="2" fill="#008471"><title>Momentum (11, 0.341491)</title></circle>
+<circle cx="836.6" cy="243.22380996491245" r="2" fill="#008471"><title>Momentum (12, 0.339681)</title></circle>
+<circle cx="853.4" cy="271.3614954532269" r="2" fill="#008471"><title>Momentum (13, 0.309212)</title></circle>
+<circle cx="870.2" cy="264.4703405060973" r="2" fill="#008471"><title>Momentum (14, 0.316674)</title></circle>
+<circle cx="887.0" cy="296.5548088977617" r="2" fill="#008471"><title>Momentum (15, 0.281931)</title></circle>
+<circle cx="903.8" cy="245.34494018695074" r="2" fill="#008471"><title>Momentum (16, 0.337384)</title></circle>
+<circle cx="920.6" cy="260.4131938789849" r="2" fill="#008471"><title>Momentum (17, 0.321067)</title></circle>
+<circle cx="937.4" cy="263.66878611934965" r="2" fill="#008471"><title>Momentum (18, 0.317542)</title></circle>
+<circle cx="954.2" cy="265.6047750022981" r="2" fill="#008471"><title>Momentum (19, 0.315446)</title></circle>
+<circle cx="971.0" cy="259.08737052117704" r="2" fill="#008471"><title>Momentum (20, 0.322503)</title></circle>
+<circle cx="987.8" cy="263.53458823479457" r="2" fill="#008471"><title>Momentum (21, 0.317687)</title></circle>
+<circle cx="1004.6" cy="261.85367441215294" r="2" fill="#008471"><title>Momentum (22, 0.319507)</title></circle>
+<circle cx="1021.4" cy="245.14218468745992" r="2" fill="#008471"><title>Momentum (23, 0.337603)</title></circle>
+<circle cx="1038.2" cy="246.83911638721617" r="2" fill="#008471"><title>Momentum (24, 0.335766)</title></circle>
+<circle cx="1055.0" cy="265.7335785502304" r="2" fill="#008471"><title>Momentum (25, 0.315306)</title></circle>
+<polyline points="651.80,247.34 668.60,276.87 685.40,304.92 702.20,271.63 719.00,228.55 735.80,202.68 752.60,193.26 769.40,257.18 786.20,275.69 803.00,305.14 819.80,301.96 836.60,281.15 853.40,252.47 870.20,232.99 887.00,261.28 903.80,248.68 920.60,269.28 937.40,263.57 954.20,272.47 971.00,253.82 987.80,249.65 1004.60,261.73 1021.40,251.06 1038.20,249.77 1055.00,258.31" fill="none" stroke="#c45618" stroke-width="2.5"/>
+<circle cx="651.8" cy="247.34051447188068" r="2" fill="#c45618"><title>Grafting (1, 0.335223)</title></circle>
+<circle cx="668.6" cy="276.8657004015321" r="2" fill="#c45618"><title>Grafting (2, 0.303252)</title></circle>
+<circle cx="685.4" cy="304.92203048649446" r="2" fill="#c45618"><title>Grafting (3, 0.272871)</title></circle>
+<circle cx="702.2" cy="271.6335241429197" r="2" fill="#c45618"><title>Grafting (4, 0.308917)</title></circle>
+<circle cx="719.0" cy="228.55121435088557" r="2" fill="#c45618"><title>Grafting (5, 0.355569)</title></circle>
+<circle cx="735.8" cy="202.67893006714377" r="2" fill="#c45618"><title>Grafting (6, 0.383585)</title></circle>
+<circle cx="752.6" cy="193.2631980584163" r="2" fill="#c45618"><title>Grafting (7, 0.393781)</title></circle>
+<circle cx="769.4" cy="257.18440818898046" r="2" fill="#c45618"><title>Grafting (8, 0.324564)</title></circle>
+<circle cx="786.2" cy="275.6924872303235" r="2" fill="#c45618"><title>Grafting (9, 0.304522)</title></circle>
+<circle cx="803.0" cy="305.1389048364317" r="2" fill="#c45618"><title>Grafting (10, 0.272636)</title></circle>
+<circle cx="819.8" cy="301.95927366279625" r="2" fill="#c45618"><title>Grafting (11, 0.276079)</title></circle>
+<circle cx="836.6" cy="281.1485835030335" r="2" fill="#c45618"><title>Grafting (12, 0.298614)</title></circle>
+<circle cx="853.4" cy="252.47344594548372" r="2" fill="#c45618"><title>Grafting (13, 0.329665)</title></circle>
+<circle cx="870.2" cy="232.98769843550872" r="2" fill="#c45618"><title>Grafting (14, 0.350765)</title></circle>
+<circle cx="887.0" cy="261.2782968538043" r="2" fill="#c45618"><title>Grafting (15, 0.32013)</title></circle>
+<circle cx="903.8" cy="248.67916314023051" r="2" fill="#c45618"><title>Grafting (16, 0.333773)</title></circle>
+<circle cx="920.6" cy="269.27741001228196" r="2" fill="#c45618"><title>Grafting (17, 0.311469)</title></circle>
+<circle cx="937.4" cy="263.5725687681592" r="2" fill="#c45618"><title>Grafting (18, 0.317646)</title></circle>
+<circle cx="954.2" cy="272.4683527795499" r="2" fill="#c45618"><title>Grafting (19, 0.308013)</title></circle>
+<circle cx="971.0" cy="253.82376399509917" r="2" fill="#c45618"><title>Grafting (20, 0.328203)</title></circle>
+<circle cx="987.8" cy="249.6543546175561" r="2" fill="#c45618"><title>Grafting (21, 0.332717)</title></circle>
+<circle cx="1004.6" cy="261.73257705939614" r="2" fill="#c45618"><title>Grafting (22, 0.319639)</title></circle>
+<circle cx="1021.4" cy="251.05968939629904" r="2" fill="#c45618"><title>Grafting (23, 0.331196)</title></circle>
+<circle cx="1038.2" cy="249.76862648315753" r="2" fill="#c45618"><title>Grafting (24, 0.332594)</title></circle>
+<circle cx="1055.0" cy="258.3053568436242" r="2" fill="#c45618"><title>Grafting (25, 0.32335)</title></circle>
+<text x="34" y="452" fill="#293549" text-anchor="start" font-size="17" font-weight="700">Gradient norm before clipping</text>
+<text x="90" y="688.0" fill="#293549" text-anchor="end" font-size="12" font-weight="400">-0.2321</text>
+<path d="M100,684.0 h420" stroke="#dce4ee"/>
+<text x="90" y="635.5" fill="#293549" text-anchor="end" font-size="12" font-weight="400">1.567</text>
+<path d="M100,631.5 h420" stroke="#dce4ee"/>
+<text x="90" y="583.0" fill="#293549" text-anchor="end" font-size="12" font-weight="400">3.367</text>
+<path d="M100,579.0 h420" stroke="#dce4ee"/>
+<text x="90" y="530.5" fill="#293549" text-anchor="end" font-size="12" font-weight="400">5.166</text>
+<path d="M100,526.5 h420" stroke="#dce4ee"/>
+<text x="90" y="478.0" fill="#293549" text-anchor="end" font-size="12" font-weight="400">6.966</text>
+<path d="M100,474.0 h420" stroke="#dce4ee"/>
+<text x="100.0" y="706" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">0</text>
+<text x="184.0" y="706" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">5</text>
+<text x="268.0" y="706" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">10</text>
+<text x="352.0" y="706" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">15</text>
+<text x="436.0" y="706" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">20</text>
+<text x="520.0" y="706" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">25</text>
+<text x="310" y="728" fill="#293549" text-anchor="middle" font-size="13" font-weight="400">Step</text>
+<polyline points="116.80,491.50 133.60,495.20 150.40,497.75 167.20,492.47 184.00,528.42 200.80,537.87 217.60,534.36 234.40,544.72 251.20,573.64 268.00,585.24 284.80,588.11 301.60,576.55 318.40,599.54 335.20,601.64 352.00,609.54 368.80,637.96 385.60,589.71 402.40,587.96 419.20,589.94 436.00,604.58 452.80,610.37 469.60,617.41 486.40,626.49 503.20,634.40 520.00,642.94" fill="none" stroke="#3069bd" stroke-width="2.5"/>
+<circle cx="116.8" cy="491.50482737690703" r="2" fill="#3069bd"><title>AdamW (1, 6.36586)</title></circle>
+<circle cx="133.6" cy="495.20364146886885" r="2" fill="#3069bd"><title>AdamW (2, 6.23908)</title></circle>
+<circle cx="150.4" cy="497.75118877137425" r="2" fill="#3069bd"><title>AdamW (3, 6.15176)</title></circle>
+<circle cx="167.2" cy="492.46821599596154" r="2" fill="#3069bd"><title>AdamW (4, 6.33284)</title></circle>
+<circle cx="184.0" cy="528.4207524074058" r="2" fill="#3069bd"><title>AdamW (5, 5.10054)</title></circle>
+<circle cx="200.8" cy="537.8705165997821" r="2" fill="#3069bd"><title>AdamW (6, 4.77664)</title></circle>
+<circle cx="217.6" cy="534.3600397659396" r="2" fill="#3069bd"><title>AdamW (7, 4.89696)</title></circle>
+<circle cx="234.4" cy="544.7162657004149" r="2" fill="#3069bd"><title>AdamW (8, 4.542)</title></circle>
+<circle cx="251.2" cy="573.6354322081812" r="2" fill="#3069bd"><title>AdamW (9, 3.55077)</title></circle>
+<circle cx="268.0" cy="585.2398133081043" r="2" fill="#3069bd"><title>AdamW (10, 3.15302)</title></circle>
+<circle cx="284.8" cy="588.1120886560388" r="2" fill="#3069bd"><title>AdamW (11, 3.05457)</title></circle>
+<circle cx="301.6" cy="576.5518008446081" r="2" fill="#3069bd"><title>AdamW (12, 3.4508)</title></circle>
+<circle cx="318.4" cy="599.5378150751548" r="2" fill="#3069bd"><title>AdamW (13, 2.66294)</title></circle>
+<circle cx="335.2" cy="601.6425514066204" r="2" fill="#3069bd"><title>AdamW (14, 2.5908)</title></circle>
+<circle cx="352.0" cy="609.5367872950118" r="2" fill="#3069bd"><title>AdamW (15, 2.32022)</title></circle>
+<circle cx="368.8" cy="637.9591304662007" r="2" fill="#3069bd"><title>AdamW (16, 1.34602)</title></circle>
+<circle cx="385.6" cy="589.7119745717474" r="2" fill="#3069bd"><title>AdamW (17, 2.99973)</title></circle>
+<circle cx="402.4" cy="587.9573065365356" r="2" fill="#3069bd"><title>AdamW (18, 3.05987)</title></circle>
+<circle cx="419.2" cy="589.9357728780973" r="2" fill="#3069bd"><title>AdamW (19, 2.99206)</title></circle>
+<circle cx="436.0" cy="604.5802050190351" r="2" fill="#3069bd"><title>AdamW (20, 2.49011)</title></circle>
+<circle cx="452.8" cy="610.3683551363067" r="2" fill="#3069bd"><title>AdamW (21, 2.29171)</title></circle>
+<circle cx="469.6" cy="617.4140438937344" r="2" fill="#3069bd"><title>AdamW (22, 2.05022)</title></circle>
+<circle cx="486.4" cy="626.4928478207787" r="2" fill="#3069bd"><title>AdamW (23, 1.73903)</title></circle>
+<circle cx="503.2" cy="634.4038925799133" r="2" fill="#3069bd"><title>AdamW (24, 1.46787)</title></circle>
+<circle cx="520.0" cy="642.9421868005464" r="2" fill="#3069bd"><title>AdamW (25, 1.17522)</title></circle>
+<polyline points="116.80,491.50 133.60,627.03 150.40,532.52 167.20,563.76 184.00,631.71 200.80,636.25 217.60,629.44 234.40,620.52 251.20,647.08 268.00,644.96 284.80,641.93 301.60,648.28 318.40,644.61 335.20,651.48 352.00,587.25 368.80,566.66 385.60,648.39 402.40,657.41 419.20,656.93 436.00,655.64 452.80,657.79 469.60,663.30 486.40,659.70 503.20,643.86 520.00,657.70" fill="none" stroke="#008471" stroke-width="2.5"/>
+<circle cx="116.8" cy="491.5" r="2" fill="#008471"><title>Momentum (1, 6.36603)</title></circle>
+<circle cx="133.6" cy="627.0251322055867" r="2" fill="#008471"><title>Momentum (2, 1.72079)</title></circle>
+<circle cx="150.4" cy="532.5245096895977" r="2" fill="#008471"><title>Momentum (3, 4.95988)</title></circle>
+<circle cx="167.2" cy="563.7629943014595" r="2" fill="#008471"><title>Momentum (4, 3.88915)</title></circle>
+<circle cx="184.0" cy="631.7074791291718" r="2" fill="#008471"><title>Momentum (5, 1.5603)</title></circle>
+<circle cx="200.8" cy="636.2466254643059" r="2" fill="#008471"><title>Momentum (6, 1.40471)</title></circle>
+<circle cx="217.6" cy="629.4370086537936" r="2" fill="#008471"><title>Momentum (7, 1.63812)</title></circle>
+<circle cx="234.4" cy="620.5182072300692" r="2" fill="#008471"><title>Momentum (8, 1.94382)</title></circle>
+<circle cx="251.2" cy="647.0782262963198" r="2" fill="#008471"><title>Momentum (9, 1.03345)</title></circle>
+<circle cx="268.0" cy="644.9560585433427" r="2" fill="#008471"><title>Momentum (10, 1.10619)</title></circle>
+<circle cx="284.8" cy="641.9279333491683" r="2" fill="#008471"><title>Momentum (11, 1.20998)</title></circle>
+<circle cx="301.6" cy="648.2828463822045" r="2" fill="#008471"><title>Momentum (12, 0.992161)</title></circle>
+<circle cx="318.4" cy="644.6123409605127" r="2" fill="#008471"><title>Momentum (13, 1.11797)</title></circle>
+<circle cx="335.2" cy="651.4752623763317" r="2" fill="#008471"><title>Momentum (14, 0.882739)</title></circle>
+<circle cx="352.0" cy="587.2534694187909" r="2" fill="#008471"><title>Momentum (15, 3.084)</title></circle>
+<circle cx="368.8" cy="566.6553999502138" r="2" fill="#008471"><title>Momentum (16, 3.79001)</title></circle>
+<circle cx="385.6" cy="648.3870366874584" r="2" fill="#008471"><title>Momentum (17, 0.98859)</title></circle>
+<circle cx="402.4" cy="657.4052340799335" r="2" fill="#008471"><title>Momentum (18, 0.679484)</title></circle>
+<circle cx="419.2" cy="656.9311164567117" r="2" fill="#008471"><title>Momentum (19, 0.695735)</title></circle>
+<circle cx="436.0" cy="655.6446865917957" r="2" fill="#008471"><title>Momentum (20, 0.739828)</title></circle>
+<circle cx="452.8" cy="657.789511367007" r="2" fill="#008471"><title>Momentum (21, 0.666312)</title></circle>
+<circle cx="469.6" cy="663.3029905202461" r="2" fill="#008471"><title>Momentum (22, 0.477333)</title></circle>
+<circle cx="486.4" cy="659.6975825196012" r="2" fill="#008471"><title>Momentum (23, 0.600912)</title></circle>
+<circle cx="503.2" cy="643.8559104756295" r="2" fill="#008471"><title>Momentum (24, 1.1439)</title></circle>
+<circle cx="520.0" cy="657.6983946278867" r="2" fill="#008471"><title>Momentum (25, 0.669435)</title></circle>
+<polyline points="116.80,491.51 133.60,568.71 150.40,627.97 167.20,607.42 184.00,584.73 200.80,606.51 217.60,637.09 234.40,652.74 251.20,648.45 268.00,649.16 284.80,652.15 301.60,656.06 318.40,651.72 335.20,653.26 352.00,659.67 368.80,656.85 385.60,658.64 402.40,661.00 419.20,628.52 436.00,649.63 452.80,646.21 469.60,662.89 486.40,662.15 503.20,666.50 520.00,664.34" fill="none" stroke="#c45618" stroke-width="2.5"/>
+<circle cx="116.8" cy="491.50797143218364" r="2" fill="#c45618"><title>Grafting (1, 6.36576)</title></circle>
+<circle cx="133.6" cy="568.7108608666803" r="2" fill="#c45618"><title>Grafting (2, 3.71956)</title></circle>
+<circle cx="150.4" cy="627.9657785929444" r="2" fill="#c45618"><title>Grafting (3, 1.68855)</title></circle>
+<circle cx="167.2" cy="607.4212763139367" r="2" fill="#c45618"><title>Grafting (4, 2.39273)</title></circle>
+<circle cx="184.0" cy="584.7311510731181" r="2" fill="#c45618"><title>Grafting (5, 3.17045)</title></circle>
+<circle cx="200.8" cy="606.5104949737695" r="2" fill="#c45618"><title>Grafting (6, 2.42394)</title></circle>
+<circle cx="217.6" cy="637.0926789142592" r="2" fill="#c45618"><title>Grafting (7, 1.37571)</title></circle>
+<circle cx="234.4" cy="652.7386439510726" r="2" fill="#c45618"><title>Grafting (8, 0.839435)</title></circle>
+<circle cx="251.2" cy="648.4451756255465" r="2" fill="#c45618"><title>Grafting (9, 0.986597)</title></circle>
+<circle cx="268.0" cy="649.1638617963926" r="2" fill="#c45618"><title>Grafting (10, 0.961964)</title></circle>
+<circle cx="284.8" cy="652.1488901310977" r="2" fill="#c45618"><title>Grafting (11, 0.859649)</title></circle>
+<circle cx="301.6" cy="656.0562639473358" r="2" fill="#c45618"><title>Grafting (12, 0.725721)</title></circle>
+<circle cx="318.4" cy="651.7224567665818" r="2" fill="#c45618"><title>Grafting (13, 0.874266)</title></circle>
+<circle cx="335.2" cy="653.2638003034808" r="2" fill="#c45618"><title>Grafting (14, 0.821435)</title></circle>
+<circle cx="352.0" cy="659.6674009801204" r="2" fill="#c45618"><title>Grafting (15, 0.601946)</title></circle>
+<circle cx="368.8" cy="656.8508474038833" r="2" fill="#c45618"><title>Grafting (16, 0.698486)</title></circle>
+<circle cx="385.6" cy="658.6448091741784" r="2" fill="#c45618"><title>Grafting (17, 0.636996)</title></circle>
+<circle cx="402.4" cy="660.9974320054075" r="2" fill="#c45618"><title>Grafting (18, 0.556358)</title></circle>
+<circle cx="419.2" cy="628.520224393928" r="2" fill="#c45618"><title>Grafting (19, 1.66954)</title></circle>
+<circle cx="436.0" cy="649.6329937965623" r="2" fill="#c45618"><title>Grafting (20, 0.945884)</title></circle>
+<circle cx="452.8" cy="646.2120355896723" r="2" fill="#c45618"><title>Grafting (21, 1.06314)</title></circle>
+<circle cx="469.6" cy="662.8920235426939" r="2" fill="#c45618"><title>Grafting (22, 0.491419)</title></circle>
+<circle cx="486.4" cy="662.1474536933274" r="2" fill="#c45618"><title>Grafting (23, 0.51694)</title></circle>
+<circle cx="503.2" cy="666.5" r="2" fill="#c45618"><title>Grafting (24, 0.367753)</title></circle>
+<circle cx="520.0" cy="664.3403696459031" r="2" fill="#c45618"><title>Grafting (25, 0.441776)</title></circle>
+<text x="569" y="452" fill="#293549" text-anchor="start" font-size="17" font-weight="700">Parameter movement per step</text>
+<text x="625" y="688.0" fill="#293549" text-anchor="end" font-size="12" font-weight="400">0.002932</text>
+<path d="M635,684.0 h420" stroke="#dce4ee"/>
+<text x="625" y="635.5" fill="#293549" text-anchor="end" font-size="12" font-weight="400">0.01799</text>
+<path d="M635,631.5 h420" stroke="#dce4ee"/>
+<text x="625" y="583.0" fill="#293549" text-anchor="end" font-size="12" font-weight="400">0.03305</text>
+<path d="M635,579.0 h420" stroke="#dce4ee"/>
+<text x="625" y="530.5" fill="#293549" text-anchor="end" font-size="12" font-weight="400">0.04811</text>
+<path d="M635,526.5 h420" stroke="#dce4ee"/>
+<text x="625" y="478.0" fill="#293549" text-anchor="end" font-size="12" font-weight="400">0.06316</text>
+<path d="M635,474.0 h420" stroke="#dce4ee"/>
+<text x="635.0" y="706" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">0</text>
+<text x="719.0" y="706" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">5</text>
+<text x="803.0" y="706" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">10</text>
+<text x="887.0" y="706" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">15</text>
+<text x="971.0" y="706" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">20</text>
+<text x="1055.0" y="706" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">25</text>
+<text x="845" y="728" fill="#293549" text-anchor="middle" font-size="13" font-weight="400">Step</text>
+<polyline points="651.80,491.50 668.60,504.61 685.40,508.83 702.20,510.70 719.00,513.43 735.80,515.24 752.60,516.84 769.40,517.88 786.20,526.44 803.00,531.05 819.80,534.87 836.60,537.12 853.40,538.85 870.20,541.04 887.00,541.77 903.80,551.86 920.60,571.95 937.40,581.46 954.20,585.81 971.00,587.36 987.80,587.52 1004.60,586.67 1021.40,586.15 1038.20,585.47 1055.00,585.67" fill="none" stroke="#3069bd" stroke-width="2.5"/>
+<circle cx="651.8" cy="491.5008583656215" r="2" fill="#3069bd"><title>AdamW (1, 0.0581437)</title></circle>
+<circle cx="668.6" cy="504.6087247278422" r="2" fill="#3069bd"><title>AdamW (2, 0.0543842)</title></circle>
+<circle cx="685.4" cy="508.8280760813593" r="2" fill="#3069bd"><title>AdamW (3, 0.053174)</title></circle>
+<circle cx="702.2" cy="510.6982982358088" r="2" fill="#3069bd"><title>AdamW (4, 0.0526376)</title></circle>
+<circle cx="719.0" cy="513.4283559945453" r="2" fill="#3069bd"><title>AdamW (5, 0.0518545)</title></circle>
+<circle cx="735.8" cy="515.244338934432" r="2" fill="#3069bd"><title>AdamW (6, 0.0513337)</title></circle>
+<circle cx="752.6" cy="516.8350909468304" r="2" fill="#3069bd"><title>AdamW (7, 0.0508774)</title></circle>
+<circle cx="769.4" cy="517.878156834367" r="2" fill="#3069bd"><title>AdamW (8, 0.0505783)</title></circle>
+<circle cx="786.2" cy="526.4359449556923" r="2" fill="#3069bd"><title>AdamW (9, 0.0481237)</title></circle>
+<circle cx="803.0" cy="531.0489579782508" r="2" fill="#3069bd"><title>AdamW (10, 0.0468007)</title></circle>
+<circle cx="819.8" cy="534.8700897451059" r="2" fill="#3069bd"><title>AdamW (11, 0.0457047)</title></circle>
+<circle cx="836.6" cy="537.1206549716138" r="2" fill="#3069bd"><title>AdamW (12, 0.0450592)</title></circle>
+<circle cx="853.4" cy="538.8528077180872" r="2" fill="#3069bd"><title>AdamW (13, 0.0445624)</title></circle>
+<circle cx="870.2" cy="541.0358447971306" r="2" fill="#3069bd"><title>AdamW (14, 0.0439363)</title></circle>
+<circle cx="887.0" cy="541.7652801384369" r="2" fill="#3069bd"><title>AdamW (15, 0.043727)</title></circle>
+<circle cx="903.8" cy="551.8591890868184" r="2" fill="#3069bd"><title>AdamW (16, 0.0408319)</title></circle>
+<circle cx="920.6" cy="571.9474862564352" r="2" fill="#3069bd"><title>AdamW (17, 0.0350703)</title></circle>
+<circle cx="937.4" cy="581.4645952504667" r="2" fill="#3069bd"><title>AdamW (18, 0.0323406)</title></circle>
+<circle cx="954.2" cy="585.8075283271244" r="2" fill="#3069bd"><title>AdamW (19, 0.031095)</title></circle>
+<circle cx="971.0" cy="587.3608208860463" r="2" fill="#3069bd"><title>AdamW (20, 0.0306495)</title></circle>
+<circle cx="987.8" cy="587.5168012993565" r="2" fill="#3069bd"><title>AdamW (21, 0.0306047)</title></circle>
+<circle cx="1004.6" cy="586.6701986518848" r="2" fill="#3069bd"><title>AdamW (22, 0.0308476)</title></circle>
+<circle cx="1021.4" cy="586.1496718339922" r="2" fill="#3069bd"><title>AdamW (23, 0.0309969)</title></circle>
+<circle cx="1038.2" cy="585.4717092197076" r="2" fill="#3069bd"><title>AdamW (24, 0.0311913)</title></circle>
+<circle cx="1055.0" cy="585.6737726942008" r="2" fill="#3069bd"><title>AdamW (25, 0.0311333)</title></circle>
+<polyline points="651.80,491.50 668.60,552.02 685.40,617.27 702.20,609.73 719.00,607.47 735.80,631.99 752.60,643.28 769.40,637.28 786.20,636.78 803.00,644.52 819.80,648.26 836.60,645.76 853.40,650.53 870.20,654.37 887.00,651.22 903.80,651.67 920.60,653.47 937.40,651.71 954.20,655.40 971.00,661.11 987.80,661.67 1004.60,663.29 1021.40,666.50 1038.20,661.98 1055.00,663.47" fill="none" stroke="#008471" stroke-width="2.5"/>
+<circle cx="651.8" cy="491.5" r="2" fill="#008471"><title>Momentum (1, 0.058144)</title></circle>
+<circle cx="668.6" cy="552.0188489771274" r="2" fill="#008471"><title>Momentum (2, 0.0407861)</title></circle>
+<circle cx="685.4" cy="617.2657236765253" r="2" fill="#008471"><title>Momentum (3, 0.0220723)</title></circle>
+<circle cx="702.2" cy="609.7284729185365" r="2" fill="#008471"><title>Momentum (4, 0.0242341)</title></circle>
+<circle cx="719.0" cy="607.4737066557354" r="2" fill="#008471"><title>Momentum (5, 0.0248808)</title></circle>
+<circle cx="735.8" cy="631.9931689211347" r="2" fill="#008471"><title>Momentum (6, 0.0178482)</title></circle>
+<circle cx="752.6" cy="643.2797864479309" r="2" fill="#008471"><title>Momentum (7, 0.014611)</title></circle>
+<circle cx="769.4" cy="637.2814308204668" r="2" fill="#008471"><title>Momentum (8, 0.0163314)</title></circle>
+<circle cx="786.2" cy="636.7806788241769" r="2" fill="#008471"><title>Momentum (9, 0.016475)</title></circle>
+<circle cx="803.0" cy="644.5195369092582" r="2" fill="#008471"><title>Momentum (10, 0.0142554)</title></circle>
+<circle cx="819.8" cy="648.2626251548029" r="2" fill="#008471"><title>Momentum (11, 0.0131818)</title></circle>
+<circle cx="836.6" cy="645.7587363592521" r="2" fill="#008471"><title>Momentum (12, 0.0139)</title></circle>
+<circle cx="853.4" cy="650.5317494317707" r="2" fill="#008471"><title>Momentum (13, 0.012531)</title></circle>
+<circle cx="870.2" cy="654.3671994172719" r="2" fill="#008471"><title>Momentum (14, 0.0114309)</title></circle>
+<circle cx="887.0" cy="651.2177755497585" r="2" fill="#008471"><title>Momentum (15, 0.0123342)</title></circle>
+<circle cx="903.8" cy="651.6715785256315" r="2" fill="#008471"><title>Momentum (16, 0.0122041)</title></circle>
+<circle cx="920.6" cy="653.4744223108808" r="2" fill="#008471"><title>Momentum (17, 0.011687)</title></circle>
+<circle cx="937.4" cy="651.7138640872156" r="2" fill="#008471"><title>Momentum (18, 0.0121919)</title></circle>
+<circle cx="954.2" cy="655.4017362664625" r="2" fill="#008471"><title>Momentum (19, 0.0111342)</title></circle>
+<circle cx="971.0" cy="661.1073283521182" r="2" fill="#008471"><title>Momentum (20, 0.00949775)</title></circle>
+<circle cx="987.8" cy="661.6747086283432" r="2" fill="#008471"><title>Momentum (21, 0.00933501)</title></circle>
+<circle cx="1004.6" cy="663.2876632293516" r="2" fill="#008471"><title>Momentum (22, 0.00887239)</title></circle>
+<circle cx="1021.4" cy="666.5" r="2" fill="#008471"><title>Momentum (23, 0.00795104)</title></circle>
+<circle cx="1038.2" cy="661.9805391119737" r="2" fill="#008471"><title>Momentum (24, 0.0092473)</title></circle>
+<circle cx="1055.0" cy="663.47342214686" r="2" fill="#008471"><title>Momentum (25, 0.00881911)</title></circle>
+<polyline points="651.80,491.50 668.60,522.10 685.40,550.08 702.20,587.45 719.00,597.19 735.80,600.65 752.60,603.21 769.40,612.85 786.20,620.90 803.00,625.86 819.80,627.56 836.60,630.04 853.40,631.14 870.20,634.25 887.00,637.39 903.80,640.82 920.60,643.09 937.40,644.64 954.20,646.78 971.00,640.76 987.80,643.76 1004.60,646.34 1021.40,646.20 1038.20,648.87 1055.00,649.79" fill="none" stroke="#c45618" stroke-width="2.5"/>
+<circle cx="651.8" cy="491.50016165302253" r="2" fill="#c45618"><title>Grafting (1, 0.0581439)</title></circle>
+<circle cx="668.6" cy="522.1044712515045" r="2" fill="#c45618"><title>Grafting (2, 0.0493661)</title></circle>
+<circle cx="685.4" cy="550.082398292804" r="2" fill="#c45618"><title>Grafting (3, 0.0413415)</title></circle>
+<circle cx="702.2" cy="587.4492938742478" r="2" fill="#c45618"><title>Grafting (4, 0.0306241)</title></circle>
+<circle cx="719.0" cy="597.1917107113769" r="2" fill="#c45618"><title>Grafting (5, 0.0278298)</title></circle>
+<circle cx="735.8" cy="600.6528185899274" r="2" fill="#c45618"><title>Grafting (6, 0.0268371)</title></circle>
+<circle cx="752.6" cy="603.2123851103105" r="2" fill="#c45618"><title>Grafting (7, 0.026103)</title></circle>
+<circle cx="769.4" cy="612.8531606788702" r="2" fill="#c45618"><title>Grafting (8, 0.0233378)</title></circle>
+<circle cx="786.2" cy="620.8981144211398" r="2" fill="#c45618"><title>Grafting (9, 0.0210304)</title></circle>
+<circle cx="803.0" cy="625.855252642417" r="2" fill="#c45618"><title>Grafting (10, 0.0196086)</title></circle>
+<circle cx="819.8" cy="627.5610612804246" r="2" fill="#c45618"><title>Grafting (11, 0.0191194)</title></circle>
+<circle cx="836.6" cy="630.037771210575" r="2" fill="#c45618"><title>Grafting (12, 0.018409)</title></circle>
+<circle cx="853.4" cy="631.136330742705" r="2" fill="#c45618"><title>Grafting (13, 0.0180939)</title></circle>
+<circle cx="870.2" cy="634.2454685600757" r="2" fill="#c45618"><title>Grafting (14, 0.0172022)</title></circle>
+<circle cx="887.0" cy="637.387346479758" r="2" fill="#c45618"><title>Grafting (15, 0.016301)</title></circle>
+<circle cx="903.8" cy="640.815461842911" r="2" fill="#c45618"><title>Grafting (16, 0.0153178)</title></circle>
+<circle cx="920.6" cy="643.0917722514138" r="2" fill="#c45618"><title>Grafting (17, 0.0146649)</title></circle>
+<circle cx="937.4" cy="644.6375700598635" r="2" fill="#c45618"><title>Grafting (18, 0.0142215)</title></circle>
+<circle cx="954.2" cy="646.778324603738" r="2" fill="#c45618"><title>Grafting (19, 0.0136075)</title></circle>
+<circle cx="971.0" cy="640.7606062113771" r="2" fill="#c45618"><title>Grafting (20, 0.0153335)</title></circle>
+<circle cx="987.8" cy="643.7561911621085" r="2" fill="#c45618"><title>Grafting (21, 0.0144743)</title></circle>
+<circle cx="1004.6" cy="646.3397080462305" r="2" fill="#c45618"><title>Grafting (22, 0.0137333)</title></circle>
+<circle cx="1021.4" cy="646.204715874945" r="2" fill="#c45618"><title>Grafting (23, 0.0137721)</title></circle>
+<circle cx="1038.2" cy="648.871080952612" r="2" fill="#c45618"><title>Grafting (24, 0.0130073)</title></circle>
+<circle cx="1055.0" cy="649.7944520482212" r="2" fill="#c45618"><title>Grafting (25, 0.0127425)</title></circle>
+<text x="34" y="770" fill="#293549" text-anchor="start" font-size="17" font-weight="700">Mean rollout tokens</text>
+<text x="90" y="1006.0" fill="#293549" text-anchor="end" font-size="12" font-weight="400">1423</text>
+<path d="M100,1002.0 h420" stroke="#dce4ee"/>
+<text x="90" y="953.5" fill="#293549" text-anchor="end" font-size="12" font-weight="400">1593</text>
+<path d="M100,949.5 h420" stroke="#dce4ee"/>
+<text x="90" y="901.0" fill="#293549" text-anchor="end" font-size="12" font-weight="400">1763</text>
+<path d="M100,897.0 h420" stroke="#dce4ee"/>
+<text x="90" y="848.5" fill="#293549" text-anchor="end" font-size="12" font-weight="400">1933</text>
+<path d="M100,844.5 h420" stroke="#dce4ee"/>
+<text x="90" y="796.0" fill="#293549" text-anchor="end" font-size="12" font-weight="400">2103</text>
+<path d="M100,792.0 h420" stroke="#dce4ee"/>
+<text x="100.0" y="1024" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">0</text>
+<text x="184.0" y="1024" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">5</text>
+<text x="268.0" y="1024" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">10</text>
+<text x="352.0" y="1024" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">15</text>
+<text x="436.0" y="1024" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">20</text>
+<text x="520.0" y="1024" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">25</text>
+<text x="310" y="1046" fill="#293549" text-anchor="middle" font-size="13" font-weight="400">Step</text>
+<polyline points="116.80,961.69 133.60,955.48 150.40,980.48 167.20,959.91 184.00,973.07 200.80,984.50 217.60,946.13 234.40,963.84 251.20,925.70 268.00,899.72 284.80,931.86 301.60,956.85 318.40,921.67 335.20,902.23 352.00,925.89 368.80,881.62 385.60,823.12 402.40,817.71 419.20,823.57 436.00,811.29 452.80,815.76 469.60,820.68 486.40,817.98 503.20,825.82 520.00,828.32" fill="none" stroke="#3069bd" stroke-width="2.5"/>
+<circle cx="116.8" cy="961.691954561747" r="2" fill="#3069bd"><title>AdamW (1, 1553.73)</title></circle>
+<circle cx="133.6" cy="955.4821059306846" r="2" fill="#3069bd"><title>AdamW (2, 1573.84)</title></circle>
+<circle cx="150.4" cy="980.4759022856986" r="2" fill="#3069bd"><title>AdamW (3, 1492.91)</title></circle>
+<circle cx="167.2" cy="959.9066833935317" r="2" fill="#3069bd"><title>AdamW (4, 1559.52)</title></circle>
+<circle cx="184.0" cy="973.0742645234222" r="2" fill="#3069bd"><title>AdamW (5, 1516.88)</title></circle>
+<circle cx="200.8" cy="984.5" r="2" fill="#3069bd"><title>AdamW (6, 1479.88)</title></circle>
+<circle cx="217.6" cy="946.1263199977943" r="2" fill="#3069bd"><title>AdamW (7, 1604.14)</title></circle>
+<circle cx="234.4" cy="963.843930078028" r="2" fill="#3069bd"><title>AdamW (8, 1546.77)</title></circle>
+<circle cx="251.2" cy="925.6970277647578" r="2" fill="#3069bd"><title>AdamW (9, 1670.3)</title></circle>
+<circle cx="268.0" cy="899.7189197386198" r="2" fill="#3069bd"><title>AdamW (10, 1754.42)</title></circle>
+<circle cx="284.8" cy="931.8586258237062" r="2" fill="#3069bd"><title>AdamW (11, 1650.34)</title></circle>
+<circle cx="301.6" cy="956.8475971215088" r="2" fill="#3069bd"><title>AdamW (12, 1569.42)</title></circle>
+<circle cx="318.4" cy="921.6729300504563" r="2" fill="#3069bd"><title>AdamW (13, 1683.33)</title></circle>
+<circle cx="335.2" cy="902.2279494885439" r="2" fill="#3069bd"><title>AdamW (14, 1746.3)</title></circle>
+<circle cx="352.0" cy="925.8852049960021" r="2" fill="#3069bd"><title>AdamW (15, 1669.69)</title></circle>
+<circle cx="368.8" cy="881.6201301386859" r="2" fill="#3069bd"><title>AdamW (16, 1813.03)</title></circle>
+<circle cx="385.6" cy="823.1211365077614" r="2" fill="#3069bd"><title>AdamW (17, 2002.47)</title></circle>
+<circle cx="402.4" cy="817.7122473737903" r="2" fill="#3069bd"><title>AdamW (18, 2019.98)</title></circle>
+<circle cx="419.2" cy="823.5650417712095" r="2" fill="#3069bd"><title>AdamW (19, 2001.03)</title></circle>
+<circle cx="436.0" cy="811.2852711682152" r="2" fill="#3069bd"><title>AdamW (20, 2040.8)</title></circle>
+<circle cx="452.8" cy="815.7580992031762" r="2" fill="#3069bd"><title>AdamW (21, 2026.31)</title></circle>
+<circle cx="469.6" cy="820.6796575587967" r="2" fill="#3069bd"><title>AdamW (22, 2010.38)</title></circle>
+<circle cx="486.4" cy="817.9776255204168" r="2" fill="#3069bd"><title>AdamW (23, 2019.12)</title></circle>
+<circle cx="503.2" cy="825.8183434889299" r="2" fill="#3069bd"><title>AdamW (24, 1993.73)</title></circle>
+<circle cx="520.0" cy="828.3177231244313" r="2" fill="#3069bd"><title>AdamW (25, 1985.64)</title></circle>
+<polyline points="116.80,961.69 133.60,837.40 150.40,809.50 167.20,810.90 184.00,844.42 200.80,865.35 217.60,856.83 234.40,858.61 251.20,845.41 268.00,833.15 284.80,831.76 301.60,861.93 318.40,848.58 335.20,850.80 352.00,850.65 368.80,856.42 385.60,853.94 402.40,843.76 419.20,847.85 436.00,838.76 452.80,843.95 469.60,843.62 486.40,829.40 503.20,840.61 520.00,834.02" fill="none" stroke="#008471" stroke-width="2.5"/>
+<circle cx="116.8" cy="961.691954561747" r="2" fill="#008471"><title>Momentum (1, 1553.73)</title></circle>
+<circle cx="133.6" cy="837.4033058534836" r="2" fill="#008471"><title>Momentum (2, 1956.22)</title></circle>
+<circle cx="150.4" cy="809.5" r="2" fill="#008471"><title>Momentum (3, 2046.58)</title></circle>
+<circle cx="167.2" cy="810.9040916485152" r="2" fill="#008471"><title>Momentum (4, 2042.03)</title></circle>
+<circle cx="184.0" cy="844.4237640960599" r="2" fill="#008471"><title>Momentum (5, 1933.48)</title></circle>
+<circle cx="200.8" cy="865.3548622790813" r="2" fill="#008471"><title>Momentum (6, 1865.7)</title></circle>
+<circle cx="217.6" cy="856.8289861865505" r="2" fill="#008471"><title>Momentum (7, 1893.31)</title></circle>
+<circle cx="234.4" cy="858.6142573547658" r="2" fill="#008471"><title>Momentum (8, 1887.53)</title></circle>
+<circle cx="251.2" cy="845.4080757671841" r="2" fill="#008471"><title>Momentum (9, 1930.3)</title></circle>
+<circle cx="268.0" cy="833.1476053930354" r="2" fill="#008471"><title>Momentum (10, 1970)</title></circle>
+<circle cx="284.8" cy="831.7579889161543" r="2" fill="#008471"><title>Momentum (11, 1974.5)</title></circle>
+<circle cx="301.6" cy="861.9338967162039" r="2" fill="#008471"><title>Momentum (12, 1876.78)</title></circle>
+<circle cx="318.4" cy="848.5829634122805" r="2" fill="#008471"><title>Momentum (13, 1920.02)</title></circle>
+<circle cx="335.2" cy="850.7976646723097" r="2" fill="#008471"><title>Momentum (14, 1912.84)</title></circle>
+<circle cx="352.0" cy="850.6529129559678" r="2" fill="#008471"><title>Momentum (15, 1913.31)</title></circle>
+<circle cx="368.8" cy="856.4236813807935" r="2" fill="#008471"><title>Momentum (16, 1894.62)</title></circle>
+<circle cx="385.6" cy="853.9387769169263" r="2" fill="#008471"><title>Momentum (17, 1902.67)</title></circle>
+<circle cx="402.4" cy="843.7627312580992" r="2" fill="#008471"><title>Momentum (18, 1935.62)</title></circle>
+<circle cx="419.2" cy="847.8543797733602" r="2" fill="#008471"><title>Momentum (19, 1922.38)</title></circle>
+<circle cx="436.0" cy="838.759146929885" r="2" fill="#008471"><title>Momentum (20, 1951.83)</title></circle>
+<circle cx="452.8" cy="843.9509084893435" r="2" fill="#008471"><title>Momentum (21, 1935.02)</title></circle>
+<circle cx="469.6" cy="843.6179795417574" r="2" fill="#008471"><title>Momentum (22, 1936.09)</title></circle>
+<circle cx="486.4" cy="829.3985359397833" r="2" fill="#008471"><title>Momentum (23, 1982.14)</title></circle>
+<circle cx="503.2" cy="840.6071438418484" r="2" fill="#008471"><title>Momentum (24, 1945.84)</title></circle>
+<circle cx="520.0" cy="834.016115691086" r="2" fill="#008471"><title>Momentum (25, 1967.19)</title></circle>
+<polyline points="116.80,961.69 133.60,905.95 150.40,856.41 167.20,820.29 184.00,826.33 200.80,819.71 217.60,812.38 234.40,851.09 251.20,856.80 268.00,866.35 284.80,858.65 301.60,860.19 318.40,833.50 335.20,828.68 352.00,832.55 368.80,858.07 385.60,857.83 402.40,852.45 419.20,842.78 436.00,831.84 452.80,837.63 469.60,837.08 486.40,831.20 503.20,848.74 520.00,840.39" fill="none" stroke="#c45618" stroke-width="2.5"/>
+<circle cx="116.8" cy="961.691954561747" r="2" fill="#c45618"><title>Grafting (1, 1553.73)</title></circle>
+<circle cx="133.6" cy="905.9480685985277" r="2" fill="#c45618"><title>Grafting (2, 1734.25)</title></circle>
+<circle cx="150.4" cy="856.4140312663707" r="2" fill="#c45618"><title>Grafting (3, 1894.66)</title></circle>
+<circle cx="167.2" cy="820.2936529818853" r="2" fill="#c45618"><title>Grafting (4, 2011.62)</title></circle>
+<circle cx="184.0" cy="826.3297995533376" r="2" fill="#c45618"><title>Grafting (5, 1992.08)</title></circle>
+<circle cx="200.8" cy="819.7146461165182" r="2" fill="#c45618"><title>Grafting (6, 2013.5)</title></circle>
+<circle cx="217.6" cy="812.37573409799" r="2" fill="#c45618"><title>Grafting (7, 2037.27)</title></circle>
+<circle cx="234.4" cy="851.0871681049932" r="2" fill="#c45618"><title>Grafting (8, 1911.91)</title></circle>
+<circle cx="251.2" cy="856.8048609004935" r="2" fill="#c45618"><title>Grafting (9, 1893.39)</title></circle>
+<circle cx="268.0" cy="866.3488240646282" r="2" fill="#c45618"><title>Grafting (10, 1862.48)</title></circle>
+<circle cx="284.8" cy="858.6480327552455" r="2" fill="#c45618"><title>Grafting (11, 1887.42)</title></circle>
+<circle cx="301.6" cy="860.1872260056798" r="2" fill="#c45618"><title>Grafting (12, 1882.44)</title></circle>
+<circle cx="318.4" cy="833.5046596266784" r="2" fill="#c45618"><title>Grafting (13, 1968.84)</title></circle>
+<circle cx="335.2" cy="828.6844274724972" r="2" fill="#c45618"><title>Grafting (14, 1984.45)</title></circle>
+<circle cx="352.0" cy="832.5541233560341" r="2" fill="#c45618"><title>Grafting (15, 1971.92)</title></circle>
+<circle cx="368.8" cy="858.0738509470898" r="2" fill="#c45618"><title>Grafting (16, 1889.28)</title></circle>
+<circle cx="385.6" cy="857.8325980865202" r="2" fill="#c45618"><title>Grafting (17, 1890.06)</title></circle>
+<circle cx="402.4" cy="852.4526592958174" r="2" fill="#c45618"><title>Grafting (18, 1907.48)</title></circle>
+<circle cx="419.2" cy="842.7784195869751" r="2" fill="#c45618"><title>Grafting (19, 1938.81)</title></circle>
+<circle cx="436.0" cy="831.840014888748" r="2" fill="#c45618"><title>Grafting (20, 1974.23)</title></circle>
+<circle cx="452.8" cy="837.6300835424191" r="2" fill="#c45618"><title>Grafting (21, 1955.48)</title></circle>
+<circle cx="469.6" cy="837.075201963109" r="2" fill="#c45618"><title>Grafting (22, 1957.28)</title></circle>
+<circle cx="486.4" cy="831.1982822796327" r="2" fill="#c45618"><title>Grafting (23, 1976.31)</title></circle>
+<circle cx="503.2" cy="848.737365243045" r="2" fill="#c45618"><title>Grafting (24, 1919.52)</title></circle>
+<circle cx="520.0" cy="840.3948413245471" r="2" fill="#c45618"><title>Grafting (25, 1946.53)</title></circle>
+<text x="569" y="770" fill="#293549" text-anchor="start" font-size="17" font-weight="700">Fraction at the 2,048-token cap</text>
+<text x="625" y="1006.0" fill="#293549" text-anchor="end" font-size="12" font-weight="400">0.2281</text>
+<path d="M635,1002.0 h420" stroke="#dce4ee"/>
+<text x="625" y="953.5" fill="#293549" text-anchor="end" font-size="12" font-weight="400">0.4344</text>
+<path d="M635,949.5 h420" stroke="#dce4ee"/>
+<text x="625" y="901.0" fill="#293549" text-anchor="end" font-size="12" font-weight="400">0.6406</text>
+<path d="M635,897.0 h420" stroke="#dce4ee"/>
+<text x="625" y="848.5" fill="#293549" text-anchor="end" font-size="12" font-weight="400">0.8469</text>
+<path d="M635,844.5 h420" stroke="#dce4ee"/>
+<text x="625" y="796.0" fill="#293549" text-anchor="end" font-size="12" font-weight="400">1.053</text>
+<path d="M635,792.0 h420" stroke="#dce4ee"/>
+<text x="635.0" y="1024" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">0</text>
+<text x="719.0" y="1024" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">5</text>
+<text x="803.0" y="1024" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">10</text>
+<text x="887.0" y="1024" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">15</text>
+<text x="971.0" y="1024" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">20</text>
+<text x="1055.0" y="1024" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">25</text>
+<text x="845" y="1046" fill="#293549" text-anchor="middle" font-size="13" font-weight="400">Step</text>
+<polyline points="651.80,984.50 668.60,956.66 685.40,980.52 702.20,976.55 719.00,964.61 735.80,968.59 752.60,944.73 769.40,968.59 786.20,928.82 803.00,885.07 819.80,916.89 836.60,956.66 853.40,900.98 870.20,904.95 887.00,924.84 903.80,869.16 920.60,825.41 937.40,817.45 954.20,813.48 971.00,809.50 987.80,817.45 1004.60,821.43 1021.40,817.45 1038.20,817.45 1055.00,825.41" fill="none" stroke="#3069bd" stroke-width="2.5"/>
+<circle cx="651.8" cy="984.5" r="2" fill="#3069bd"><title>AdamW (1, 0.296875)</title></circle>
+<circle cx="668.6" cy="956.659090909091" r="2" fill="#3069bd"><title>AdamW (2, 0.40625)</title></circle>
+<circle cx="685.4" cy="980.5227272727273" r="2" fill="#3069bd"><title>AdamW (3, 0.3125)</title></circle>
+<circle cx="702.2" cy="976.5454545454545" r="2" fill="#3069bd"><title>AdamW (4, 0.328125)</title></circle>
+<circle cx="719.0" cy="964.6136363636364" r="2" fill="#3069bd"><title>AdamW (5, 0.375)</title></circle>
+<circle cx="735.8" cy="968.5909090909091" r="2" fill="#3069bd"><title>AdamW (6, 0.359375)</title></circle>
+<circle cx="752.6" cy="944.7272727272727" r="2" fill="#3069bd"><title>AdamW (7, 0.453125)</title></circle>
+<circle cx="769.4" cy="968.5909090909091" r="2" fill="#3069bd"><title>AdamW (8, 0.359375)</title></circle>
+<circle cx="786.2" cy="928.8181818181818" r="2" fill="#3069bd"><title>AdamW (9, 0.515625)</title></circle>
+<circle cx="803.0" cy="885.0681818181819" r="2" fill="#3069bd"><title>AdamW (10, 0.6875)</title></circle>
+<circle cx="819.8" cy="916.8863636363636" r="2" fill="#3069bd"><title>AdamW (11, 0.5625)</title></circle>
+<circle cx="836.6" cy="956.659090909091" r="2" fill="#3069bd"><title>AdamW (12, 0.40625)</title></circle>
+<circle cx="853.4" cy="900.9772727272727" r="2" fill="#3069bd"><title>AdamW (13, 0.625)</title></circle>
+<circle cx="870.2" cy="904.9545454545455" r="2" fill="#3069bd"><title>AdamW (14, 0.609375)</title></circle>
+<circle cx="887.0" cy="924.8409090909091" r="2" fill="#3069bd"><title>AdamW (15, 0.53125)</title></circle>
+<circle cx="903.8" cy="869.159090909091" r="2" fill="#3069bd"><title>AdamW (16, 0.75)</title></circle>
+<circle cx="920.6" cy="825.4090909090909" r="2" fill="#3069bd"><title>AdamW (17, 0.921875)</title></circle>
+<circle cx="937.4" cy="817.4545454545455" r="2" fill="#3069bd"><title>AdamW (18, 0.953125)</title></circle>
+<circle cx="954.2" cy="813.4772727272727" r="2" fill="#3069bd"><title>AdamW (19, 0.96875)</title></circle>
+<circle cx="971.0" cy="809.5" r="2" fill="#3069bd"><title>AdamW (20, 0.984375)</title></circle>
+<circle cx="987.8" cy="817.4545454545455" r="2" fill="#3069bd"><title>AdamW (21, 0.953125)</title></circle>
+<circle cx="1004.6" cy="821.4318181818182" r="2" fill="#3069bd"><title>AdamW (22, 0.9375)</title></circle>
+<circle cx="1021.4" cy="817.4545454545455" r="2" fill="#3069bd"><title>AdamW (23, 0.953125)</title></circle>
+<circle cx="1038.2" cy="817.4545454545455" r="2" fill="#3069bd"><title>AdamW (24, 0.953125)</title></circle>
+<circle cx="1055.0" cy="825.4090909090909" r="2" fill="#3069bd"><title>AdamW (25, 0.921875)</title></circle>
+<polyline points="651.80,984.50 668.60,845.30 685.40,809.50 702.20,809.50 719.00,837.34 735.80,861.20 752.60,873.14 769.40,857.23 786.20,845.30 803.00,833.36 819.80,825.41 836.60,853.25 853.40,849.27 870.20,849.27 887.00,873.14 903.80,845.30 920.60,861.20 937.40,833.36 954.20,841.32 971.00,841.32 987.80,845.30 1004.60,837.34 1021.40,833.36 1038.20,837.34 1055.00,837.34" fill="none" stroke="#008471" stroke-width="2.5"/>
+<circle cx="651.8" cy="984.5" r="2" fill="#008471"><title>Momentum (1, 0.296875)</title></circle>
+<circle cx="668.6" cy="845.2954545454546" r="2" fill="#008471"><title>Momentum (2, 0.84375)</title></circle>
+<circle cx="685.4" cy="809.5" r="2" fill="#008471"><title>Momentum (3, 0.984375)</title></circle>
+<circle cx="702.2" cy="809.5" r="2" fill="#008471"><title>Momentum (4, 0.984375)</title></circle>
+<circle cx="719.0" cy="837.3409090909091" r="2" fill="#008471"><title>Momentum (5, 0.875)</title></circle>
+<circle cx="735.8" cy="861.2045454545455" r="2" fill="#008471"><title>Momentum (6, 0.78125)</title></circle>
+<circle cx="752.6" cy="873.1363636363636" r="2" fill="#008471"><title>Momentum (7, 0.734375)</title></circle>
+<circle cx="769.4" cy="857.2272727272727" r="2" fill="#008471"><title>Momentum (8, 0.796875)</title></circle>
+<circle cx="786.2" cy="845.2954545454546" r="2" fill="#008471"><title>Momentum (9, 0.84375)</title></circle>
+<circle cx="803.0" cy="833.3636363636364" r="2" fill="#008471"><title>Momentum (10, 0.890625)</title></circle>
+<circle cx="819.8" cy="825.4090909090909" r="2" fill="#008471"><title>Momentum (11, 0.921875)</title></circle>
+<circle cx="836.6" cy="853.25" r="2" fill="#008471"><title>Momentum (12, 0.8125)</title></circle>
+<circle cx="853.4" cy="849.2727272727273" r="2" fill="#008471"><title>Momentum (13, 0.828125)</title></circle>
+<circle cx="870.2" cy="849.2727272727273" r="2" fill="#008471"><title>Momentum (14, 0.828125)</title></circle>
+<circle cx="887.0" cy="873.1363636363636" r="2" fill="#008471"><title>Momentum (15, 0.734375)</title></circle>
+<circle cx="903.8" cy="845.2954545454546" r="2" fill="#008471"><title>Momentum (16, 0.84375)</title></circle>
+<circle cx="920.6" cy="861.2045454545455" r="2" fill="#008471"><title>Momentum (17, 0.78125)</title></circle>
+<circle cx="937.4" cy="833.3636363636364" r="2" fill="#008471"><title>Momentum (18, 0.890625)</title></circle>
+<circle cx="954.2" cy="841.3181818181819" r="2" fill="#008471"><title>Momentum (19, 0.859375)</title></circle>
+<circle cx="971.0" cy="841.3181818181819" r="2" fill="#008471"><title>Momentum (20, 0.859375)</title></circle>
+<circle cx="987.8" cy="845.2954545454546" r="2" fill="#008471"><title>Momentum (21, 0.84375)</title></circle>
+<circle cx="1004.6" cy="837.3409090909091" r="2" fill="#008471"><title>Momentum (22, 0.875)</title></circle>
+<circle cx="1021.4" cy="833.3636363636364" r="2" fill="#008471"><title>Momentum (23, 0.890625)</title></circle>
+<circle cx="1038.2" cy="837.3409090909091" r="2" fill="#008471"><title>Momentum (24, 0.875)</title></circle>
+<circle cx="1055.0" cy="837.3409090909091" r="2" fill="#008471"><title>Momentum (25, 0.875)</title></circle>
+<polyline points="651.80,984.50 668.60,920.86 685.40,849.27 702.20,825.41 719.00,821.43 735.80,813.48 752.60,821.43 769.40,841.32 786.20,865.18 803.00,857.23 819.80,853.25 836.60,857.23 853.40,833.36 870.20,821.43 887.00,841.32 903.80,841.32 920.60,853.25 937.40,845.30 954.20,837.34 971.00,833.36 987.80,841.32 1004.60,825.41 1021.40,837.34 1038.20,841.32 1055.00,841.32" fill="none" stroke="#c45618" stroke-width="2.5"/>
+<circle cx="651.8" cy="984.5" r="2" fill="#c45618"><title>Grafting (1, 0.296875)</title></circle>
+<circle cx="668.6" cy="920.8636363636364" r="2" fill="#c45618"><title>Grafting (2, 0.546875)</title></circle>
+<circle cx="685.4" cy="849.2727272727273" r="2" fill="#c45618"><title>Grafting (3, 0.828125)</title></circle>
+<circle cx="702.2" cy="825.4090909090909" r="2" fill="#c45618"><title>Grafting (4, 0.921875)</title></circle>
+<circle cx="719.0" cy="821.4318181818182" r="2" fill="#c45618"><title>Grafting (5, 0.9375)</title></circle>
+<circle cx="735.8" cy="813.4772727272727" r="2" fill="#c45618"><title>Grafting (6, 0.96875)</title></circle>
+<circle cx="752.6" cy="821.4318181818182" r="2" fill="#c45618"><title>Grafting (7, 0.9375)</title></circle>
+<circle cx="769.4" cy="841.3181818181819" r="2" fill="#c45618"><title>Grafting (8, 0.859375)</title></circle>
+<circle cx="786.2" cy="865.1818181818182" r="2" fill="#c45618"><title>Grafting (9, 0.765625)</title></circle>
+<circle cx="803.0" cy="857.2272727272727" r="2" fill="#c45618"><title>Grafting (10, 0.796875)</title></circle>
+<circle cx="819.8" cy="853.25" r="2" fill="#c45618"><title>Grafting (11, 0.8125)</title></circle>
+<circle cx="836.6" cy="857.2272727272727" r="2" fill="#c45618"><title>Grafting (12, 0.796875)</title></circle>
+<circle cx="853.4" cy="833.3636363636364" r="2" fill="#c45618"><title>Grafting (13, 0.890625)</title></circle>
+<circle cx="870.2" cy="821.4318181818182" r="2" fill="#c45618"><title>Grafting (14, 0.9375)</title></circle>
+<circle cx="887.0" cy="841.3181818181819" r="2" fill="#c45618"><title>Grafting (15, 0.859375)</title></circle>
+<circle cx="903.8" cy="841.3181818181819" r="2" fill="#c45618"><title>Grafting (16, 0.859375)</title></circle>
+<circle cx="920.6" cy="853.25" r="2" fill="#c45618"><title>Grafting (17, 0.8125)</title></circle>
+<circle cx="937.4" cy="845.2954545454546" r="2" fill="#c45618"><title>Grafting (18, 0.84375)</title></circle>
+<circle cx="954.2" cy="837.3409090909091" r="2" fill="#c45618"><title>Grafting (19, 0.875)</title></circle>
+<circle cx="971.0" cy="833.3636363636364" r="2" fill="#c45618"><title>Grafting (20, 0.890625)</title></circle>
+<circle cx="987.8" cy="841.3181818181819" r="2" fill="#c45618"><title>Grafting (21, 0.859375)</title></circle>
+<circle cx="1004.6" cy="825.4090909090909" r="2" fill="#c45618"><title>Grafting (22, 0.921875)</title></circle>
+<circle cx="1021.4" cy="837.3409090909091" r="2" fill="#c45618"><title>Grafting (23, 0.875)</title></circle>
+<circle cx="1038.2" cy="841.3181818181819" r="2" fill="#c45618"><title>Grafting (24, 0.859375)</title></circle>
+<circle cx="1055.0" cy="841.3181818181819" r="2" fill="#c45618"><title>Grafting (25, 0.859375)</title></circle>
+<text x="34" y="1088" fill="#293549" text-anchor="start" font-size="17" font-weight="700">Cumulative parameter movement</text>
+<text x="90" y="1324.0" fill="#293549" text-anchor="end" font-size="12" font-weight="400">-0.04261</text>
+<path d="M100,1320.0 h420" stroke="#dce4ee"/>
+<text x="90" y="1271.5" fill="#293549" text-anchor="end" font-size="12" font-weight="400">0.2596</text>
+<path d="M100,1267.5 h420" stroke="#dce4ee"/>
+<text x="90" y="1219.0" fill="#293549" text-anchor="end" font-size="12" font-weight="400">0.5619</text>
+<path d="M100,1215.0 h420" stroke="#dce4ee"/>
+<text x="90" y="1166.5" fill="#293549" text-anchor="end" font-size="12" font-weight="400">0.8642</text>
+<path d="M100,1162.5 h420" stroke="#dce4ee"/>
+<text x="90" y="1114.0" fill="#293549" text-anchor="end" font-size="12" font-weight="400">1.166</text>
+<path d="M100,1110.0 h420" stroke="#dce4ee"/>
+<text x="100.0" y="1342" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">0</text>
+<text x="184.0" y="1342" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">5</text>
+<text x="268.0" y="1342" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">10</text>
+<text x="352.0" y="1342" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">15</text>
+<text x="436.0" y="1342" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">20</text>
+<text x="520.0" y="1342" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">25</text>
+<text x="310" y="1364" fill="#293549" text-anchor="middle" font-size="13" font-weight="400">Step</text>
+<polyline points="116.80,1302.50 133.60,1293.05 150.40,1283.82 167.20,1274.67 184.00,1265.67 200.80,1256.75 217.60,1247.91 234.40,1239.13 251.20,1230.77 268.00,1222.64 284.80,1214.70 301.60,1206.88 318.40,1199.14 335.20,1191.50 352.00,1183.91 368.80,1176.82 385.60,1170.73 402.40,1165.11 419.20,1159.71 436.00,1154.38 452.80,1149.07 469.60,1143.71 486.40,1138.33 503.20,1132.91 520.00,1127.50" fill="none" stroke="#3069bd" stroke-width="2.5"/>
+<circle cx="116.8" cy="1302.5" r="2" fill="#3069bd"><title>AdamW (1, 0.0581437)</title></circle>
+<circle cx="133.6" cy="1293.0537579135726" r="2" fill="#3069bd"><title>AdamW (2, 0.112528)</title></circle>
+<circle cx="150.4" cy="1283.8177177868351" r="2" fill="#3069bd"><title>AdamW (3, 0.165702)</title></circle>
+<circle cx="167.2" cy="1274.6748494130486" r="2" fill="#3069bd"><title>AdamW (4, 0.218339)</title></circle>
+<circle cx="184.0" cy="1265.6679885538947" r="2" fill="#3069bd"><title>AdamW (5, 0.270194)</title></circle>
+<circle cx="200.8" cy="1256.7515973287548" r="2" fill="#3069bd"><title>AdamW (6, 0.321528)</title></circle>
+<circle cx="217.6" cy="1247.9144550597628" r="2" fill="#3069bd"><title>AdamW (7, 0.372405)</title></circle>
+<circle cx="234.4" cy="1239.1292768191902" r="2" fill="#3069bd"><title>AdamW (8, 0.422983)</title></circle>
+<circle cx="251.2" cy="1230.770435160476" r="2" fill="#3069bd"><title>AdamW (9, 0.471107)</title></circle>
+<circle cx="268.0" cy="1222.6414071143708" r="2" fill="#3069bd"><title>AdamW (10, 0.517908)</title></circle>
+<circle cx="284.8" cy="1214.7027423061975" r="2" fill="#3069bd"><title>AdamW (11, 0.563612)</title></circle>
+<circle cx="301.6" cy="1206.876197390725" r="2" fill="#3069bd"><title>AdamW (12, 0.608672)</title></circle>
+<circle cx="318.4" cy="1199.1359458107172" r="2" fill="#3069bd"><title>AdamW (13, 0.653234)</title></circle>
+<circle cx="335.2" cy="1191.504449969126" r="2" fill="#3069bd"><title>AdamW (14, 0.69717)</title></circle>
+<circle cx="352.0" cy="1183.9092935374022" r="2" fill="#3069bd"><title>AdamW (15, 0.740897)</title></circle>
+<circle cx="368.8" cy="1176.8170009973326" r="2" fill="#3069bd"><title>AdamW (16, 0.781729)</title></circle>
+<circle cx="385.6" cy="1170.7254782624075" r="2" fill="#3069bd"><title>AdamW (17, 0.8168)</title></circle>
+<circle cx="402.4" cy="1165.1080840826844" r="2" fill="#3069bd"><title>AdamW (18, 0.84914)</title></circle>
+<circle cx="419.2" cy="1159.707048524709" r="2" fill="#3069bd"><title>AdamW (19, 0.880235)</title></circle>
+<circle cx="436.0" cy="1154.3833957472852" r="2" fill="#3069bd"><title>AdamW (20, 0.910885)</title></circle>
+<circle cx="452.8" cy="1149.067513687634" r="2" fill="#3069bd"><title>AdamW (21, 0.941489)</title></circle>
+<circle cx="469.6" cy="1143.7094551129999" r="2" fill="#3069bd"><title>AdamW (22, 0.972337)</title></circle>
+<circle cx="486.4" cy="1138.325464647887" r="2" fill="#3069bd"><title>AdamW (23, 1.00333)</title></circle>
+<circle cx="503.2" cy="1132.9076990694498" r="2" fill="#3069bd"><title>AdamW (24, 1.03453)</title></circle>
+<circle cx="520.0" cy="1127.5" r="2" fill="#3069bd"><title>AdamW (25, 1.06566)</title></circle>
+<polyline points="116.80,1302.50 133.60,1295.42 150.40,1291.58 167.20,1287.37 184.00,1283.05 200.80,1279.95 217.60,1277.41 234.40,1274.58 251.20,1271.71 268.00,1269.24 284.80,1266.95 301.60,1264.53 318.40,1262.36 335.20,1260.37 352.00,1258.23 368.80,1256.11 385.60,1254.08 402.40,1251.96 419.20,1250.03 436.00,1248.38 452.80,1246.76 469.60,1245.22 486.40,1243.84 503.20,1242.23 520.00,1240.70" fill="none" stroke="#008471" stroke-width="2.5"/>
+<circle cx="116.8" cy="1302.4999572374707" r="2" fill="#008471"><title>Momentum (1, 0.058144)</title></circle>
+<circle cx="133.6" cy="1295.4156187213766" r="2" fill="#008471"><title>Momentum (2, 0.0989301)</title></circle>
+<circle cx="150.4" cy="1291.5817847915034" r="2" fill="#008471"><title>Momentum (3, 0.121002)</title></circle>
+<circle cx="167.2" cy="1287.372455969818" r="2" fill="#008471"><title>Momentum (4, 0.145236)</title></circle>
+<circle cx="184.0" cy="1283.050797965902" r="2" fill="#008471"><title>Momentum (5, 0.170117)</title></circle>
+<circle cx="200.8" cy="1279.9506639799947" r="2" fill="#008471"><title>Momentum (6, 0.187965)</title></circle>
+<circle cx="217.6" cy="1277.4128128958023" r="2" fill="#008471"><title>Momentum (7, 0.202576)</title></circle>
+<circle cx="234.4" cy="1274.576132441365" r="2" fill="#008471"><title>Momentum (8, 0.218908)</title></circle>
+<circle cx="251.2" cy="1271.714505249356" r="2" fill="#008471"><title>Momentum (9, 0.235383)</title></circle>
+<circle cx="268.0" cy="1269.2384167335451" r="2" fill="#008471"><title>Momentum (10, 0.249638)</title></circle>
+<circle cx="284.8" cy="1266.9488034407213" r="2" fill="#008471"><title>Momentum (11, 0.26282)</title></circle>
+<circle cx="301.6" cy="1264.5344500427072" r="2" fill="#008471"><title>Momentum (12, 0.27672)</title></circle>
+<circle cx="318.4" cy="1262.357881227538" r="2" fill="#008471"><title>Momentum (13, 0.289251)</title></circle>
+<circle cx="335.2" cy="1260.3723889631694" r="2" fill="#008471"><title>Momentum (14, 0.300682)</title></circle>
+<circle cx="352.0" cy="1258.229996973374" r="2" fill="#008471"><title>Momentum (15, 0.313016)</title></circle>
+<circle cx="368.8" cy="1256.1102127891036" r="2" fill="#008471"><title>Momentum (16, 0.32522)</title></circle>
+<circle cx="385.6" cy="1254.0802436652352" r="2" fill="#008471"><title>Momentum (17, 0.336907)</title></circle>
+<circle cx="402.4" cy="1251.9625660862619" r="2" fill="#008471"><title>Momentum (18, 0.349099)</title></circle>
+<circle cx="419.2" cy="1250.0286129460032" r="2" fill="#008471"><title>Momentum (19, 0.360233)</title></circle>
+<circle cx="436.0" cy="1248.378904121307" r="2" fill="#008471"><title>Momentum (20, 0.369731)</title></circle>
+<circle cx="452.8" cy="1246.7574613583724" r="2" fill="#008471"><title>Momentum (21, 0.379066)</title></circle>
+<circle cx="469.6" cy="1245.2163736523216" r="2" fill="#008471"><title>Momentum (22, 0.387939)</title></circle>
+<circle cx="486.4" cy="1243.8353199012083" r="2" fill="#008471"><title>Momentum (23, 0.39589)</title></circle>
+<circle cx="503.2" cy="1242.2291131690297" r="2" fill="#008471"><title>Momentum (24, 0.405137)</title></circle>
+<circle cx="520.0" cy="1240.6972797026044" r="2" fill="#008471"><title>Momentum (25, 0.413956)</title></circle>
+<polyline points="116.80,1302.50 133.60,1293.93 150.40,1286.74 167.20,1281.43 184.00,1276.59 200.80,1271.93 217.60,1267.40 234.40,1263.34 251.20,1259.69 268.00,1256.28 284.80,1252.96 301.60,1249.77 318.40,1246.62 335.20,1243.63 352.00,1240.80 368.80,1238.14 385.60,1235.60 402.40,1233.12 419.20,1230.76 436.00,1228.10 452.80,1225.58 469.60,1223.20 486.40,1220.81 503.20,1218.55 520.00,1216.33" fill="none" stroke="#c45618" stroke-width="2.5"/>
+<circle cx="116.8" cy="1302.4999652907898" r="2" fill="#c45618"><title>Grafting (1, 0.0581439)</title></circle>
+<circle cx="133.6" cy="1293.9253358996295" r="2" fill="#c45618"><title>Grafting (2, 0.10751)</title></circle>
+<circle cx="150.4" cy="1286.7445262213628" r="2" fill="#c45618"><title>Grafting (3, 0.148852)</title></circle>
+<circle cx="167.2" cy="1281.4252810397852" r="2" fill="#c45618"><title>Grafting (4, 0.179476)</title></circle>
+<circle cx="184.0" cy="1276.5913889230992" r="2" fill="#c45618"><title>Grafting (5, 0.207305)</title></circle>
+<circle cx="200.8" cy="1271.929924176835" r="2" fill="#c45618"><title>Grafting (6, 0.234143)</title></circle>
+<circle cx="217.6" cy="1267.3959733191907" r="2" fill="#c45618"><title>Grafting (7, 0.260246)</title></circle>
+<circle cx="234.4" cy="1263.3423119059792" r="2" fill="#c45618"><title>Grafting (8, 0.283583)</title></circle>
+<circle cx="251.2" cy="1259.6894384102832" r="2" fill="#c45618"><title>Grafting (9, 0.304614)</title></circle>
+<circle cx="268.0" cy="1256.2835223450702" r="2" fill="#c45618"><title>Grafting (10, 0.324222)</title></circle>
+<circle cx="284.8" cy="1252.9625871900785" r="2" fill="#c45618"><title>Grafting (11, 0.343342)</title></circle>
+<circle cx="301.6" cy="1249.7650381286549" r="2" fill="#c45618"><title>Grafting (12, 0.361751)</title></circle>
+<circle cx="318.4" cy="1246.622217708471" r="2" fill="#c45618"><title>Grafting (13, 0.379845)</title></circle>
+<circle cx="335.2" cy="1243.6342900211744" r="2" fill="#c45618"><title>Grafting (14, 0.397047)</title></circle>
+<circle cx="352.0" cy="1240.8028861311377" r="2" fill="#c45618"><title>Grafting (15, 0.413348)</title></circle>
+<circle cx="368.8" cy="1238.1422659722966" r="2" fill="#c45618"><title>Grafting (16, 0.428666)</title></circle>
+<circle cx="385.6" cy="1235.595048293752" r="2" fill="#c45618"><title>Grafting (17, 0.443331)</title></circle>
+<circle cx="402.4" cy="1233.1248400181692" r="2" fill="#c45618"><title>Grafting (18, 0.457552)</title></circle>
+<circle cx="419.2" cy="1230.7612810264777" r="2" fill="#c45618"><title>Grafting (19, 0.47116)</title></circle>
+<circle cx="436.0" cy="1228.0979280397012" r="2" fill="#c45618"><title>Grafting (20, 0.486493)</title></circle>
+<circle cx="452.8" cy="1225.5838107468276" r="2" fill="#c45618"><title>Grafting (21, 0.500968)</title></circle>
+<circle cx="469.6" cy="1223.1984005149297" r="2" fill="#c45618"><title>Grafting (22, 0.514701)</title></circle>
+<circle cx="486.4" cy="1220.806265169011" r="2" fill="#c45618"><title>Grafting (23, 0.528473)</title></circle>
+<circle cx="503.2" cy="1218.5469642608095" r="2" fill="#c45618"><title>Grafting (24, 0.54148)</title></circle>
+<circle cx="520.0" cy="1216.3336643602406" r="2" fill="#c45618"><title>Grafting (25, 0.554223)</title></circle>
+<text x="569" y="1088" fill="#293549" text-anchor="start" font-size="17" font-weight="700">Peak allocated GPU memory (GiB)</text>
+<text x="625" y="1324.0" fill="#293549" text-anchor="end" font-size="12" font-weight="400">45.43</text>
+<path d="M635,1320.0 h420" stroke="#dce4ee"/>
+<text x="625" y="1271.5" fill="#293549" text-anchor="end" font-size="12" font-weight="400">48.75</text>
+<path d="M635,1267.5 h420" stroke="#dce4ee"/>
+<text x="625" y="1219.0" fill="#293549" text-anchor="end" font-size="12" font-weight="400">52.07</text>
+<path d="M635,1215.0 h420" stroke="#dce4ee"/>
+<text x="625" y="1166.5" fill="#293549" text-anchor="end" font-size="12" font-weight="400">55.39</text>
+<path d="M635,1162.5 h420" stroke="#dce4ee"/>
+<text x="625" y="1114.0" fill="#293549" text-anchor="end" font-size="12" font-weight="400">58.71</text>
+<path d="M635,1110.0 h420" stroke="#dce4ee"/>
+<text x="635.0" y="1342" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">0</text>
+<text x="719.0" y="1342" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">5</text>
+<text x="803.0" y="1342" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">10</text>
+<text x="887.0" y="1342" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">15</text>
+<text x="971.0" y="1342" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">20</text>
+<text x="1055.0" y="1342" fill="#293549" text-anchor="middle" font-size="12" font-weight="400">25</text>
+<text x="845" y="1364" fill="#293549" text-anchor="middle" font-size="13" font-weight="400">Step</text>
+<polyline points="651.80,1127.51 668.60,1127.51 685.40,1127.51 702.20,1127.51 719.00,1127.51 735.80,1127.51 752.60,1127.51 769.40,1127.50 786.20,1127.50 803.00,1127.50 819.80,1127.50 836.60,1127.50 853.40,1127.50 870.20,1127.50 887.00,1127.50 903.80,1127.50 920.60,1127.50 937.40,1127.50 954.20,1127.50 971.00,1127.50 987.80,1127.50 1004.60,1127.50 1021.40,1127.50 1038.20,1127.50 1055.00,1127.50" fill="none" stroke="#3069bd" stroke-width="2.5"/>
+<circle cx="651.8" cy="1127.5086814448455" r="2" fill="#3069bd"><title>AdamW (1, 57.6065)</title></circle>
+<circle cx="668.6" cy="1127.5086814448455" r="2" fill="#3069bd"><title>AdamW (2, 57.6065)</title></circle>
+<circle cx="685.4" cy="1127.5086814448455" r="2" fill="#3069bd"><title>AdamW (3, 57.6065)</title></circle>
+<circle cx="702.2" cy="1127.5086814448455" r="2" fill="#3069bd"><title>AdamW (4, 57.6065)</title></circle>
+<circle cx="719.0" cy="1127.5086814448455" r="2" fill="#3069bd"><title>AdamW (5, 57.6065)</title></circle>
+<circle cx="735.8" cy="1127.5086814448455" r="2" fill="#3069bd"><title>AdamW (6, 57.6065)</title></circle>
+<circle cx="752.6" cy="1127.5086814448455" r="2" fill="#3069bd"><title>AdamW (7, 57.6065)</title></circle>
+<circle cx="769.4" cy="1127.5" r="2" fill="#3069bd"><title>AdamW (8, 57.607)</title></circle>
+<circle cx="786.2" cy="1127.5" r="2" fill="#3069bd"><title>AdamW (9, 57.607)</title></circle>
+<circle cx="803.0" cy="1127.5" r="2" fill="#3069bd"><title>AdamW (10, 57.607)</title></circle>
+<circle cx="819.8" cy="1127.5" r="2" fill="#3069bd"><title>AdamW (11, 57.607)</title></circle>
+<circle cx="836.6" cy="1127.5" r="2" fill="#3069bd"><title>AdamW (12, 57.607)</title></circle>
+<circle cx="853.4" cy="1127.5" r="2" fill="#3069bd"><title>AdamW (13, 57.607)</title></circle>
+<circle cx="870.2" cy="1127.5" r="2" fill="#3069bd"><title>AdamW (14, 57.607)</title></circle>
+<circle cx="887.0" cy="1127.5" r="2" fill="#3069bd"><title>AdamW (15, 57.607)</title></circle>
+<circle cx="903.8" cy="1127.5" r="2" fill="#3069bd"><title>AdamW (16, 57.607)</title></circle>
+<circle cx="920.6" cy="1127.5" r="2" fill="#3069bd"><title>AdamW (17, 57.607)</title></circle>
+<circle cx="937.4" cy="1127.5" r="2" fill="#3069bd"><title>AdamW (18, 57.607)</title></circle>
+<circle cx="954.2" cy="1127.5" r="2" fill="#3069bd"><title>AdamW (19, 57.607)</title></circle>
+<circle cx="971.0" cy="1127.5" r="2" fill="#3069bd"><title>AdamW (20, 57.607)</title></circle>
+<circle cx="987.8" cy="1127.5" r="2" fill="#3069bd"><title>AdamW (21, 57.607)</title></circle>
+<circle cx="1004.6" cy="1127.5" r="2" fill="#3069bd"><title>AdamW (22, 57.607)</title></circle>
+<circle cx="1021.4" cy="1127.5" r="2" fill="#3069bd"><title>AdamW (23, 57.607)</title></circle>
+<circle cx="1038.2" cy="1127.5" r="2" fill="#3069bd"><title>AdamW (24, 57.607)</title></circle>
+<circle cx="1055.0" cy="1127.5" r="2" fill="#3069bd"><title>AdamW (25, 57.607)</title></circle>
+<polyline points="651.80,1302.50 668.60,1242.83 685.40,1242.83 702.20,1242.83 719.00,1242.83 735.80,1242.82 752.60,1242.82 769.40,1242.82 786.20,1242.82 803.00,1242.82 819.80,1242.82 836.60,1242.82 853.40,1242.82 870.20,1242.82 887.00,1242.82 903.80,1242.77 920.60,1242.77 937.40,1242.77 954.20,1242.77 971.00,1242.77 987.80,1242.77 1004.60,1242.77 1021.40,1242.77 1038.20,1242.77 1055.00,1242.77" fill="none" stroke="#008471" stroke-width="2.5"/>
+<circle cx="651.8" cy="1302.5" r="2" fill="#008471"><title>Momentum (1, 46.534)</title></circle>
+<circle cx="668.6" cy="1242.828239573083" r="2" fill="#008471"><title>Momentum (2, 50.3097)</title></circle>
+<circle cx="685.4" cy="1242.828239573083" r="2" fill="#008471"><title>Momentum (3, 50.3097)</title></circle>
+<circle cx="702.2" cy="1242.828239573083" r="2" fill="#008471"><title>Momentum (4, 50.3097)</title></circle>
+<circle cx="719.0" cy="1242.828239573083" r="2" fill="#008471"><title>Momentum (5, 50.3097)</title></circle>
+<circle cx="735.8" cy="1242.8221278961996" r="2" fill="#008471"><title>Momentum (6, 50.3101)</title></circle>
+<circle cx="752.6" cy="1242.8221278961996" r="2" fill="#008471"><title>Momentum (7, 50.3101)</title></circle>
+<circle cx="769.4" cy="1242.8221278961996" r="2" fill="#008471"><title>Momentum (8, 50.3101)</title></circle>
+<circle cx="786.2" cy="1242.8221278961996" r="2" fill="#008471"><title>Momentum (9, 50.3101)</title></circle>
+<circle cx="803.0" cy="1242.8221278961996" r="2" fill="#008471"><title>Momentum (10, 50.3101)</title></circle>
+<circle cx="819.8" cy="1242.8221278961996" r="2" fill="#008471"><title>Momentum (11, 50.3101)</title></circle>
+<circle cx="836.6" cy="1242.8221278961996" r="2" fill="#008471"><title>Momentum (12, 50.3101)</title></circle>
+<circle cx="853.4" cy="1242.8221278961996" r="2" fill="#008471"><title>Momentum (13, 50.3101)</title></circle>
+<circle cx="870.2" cy="1242.8221278961996" r="2" fill="#008471"><title>Momentum (14, 50.3101)</title></circle>
+<circle cx="887.0" cy="1242.8221278961996" r="2" fill="#008471"><title>Momentum (15, 50.3101)</title></circle>
+<circle cx="903.8" cy="1242.7724205956772" r="2" fill="#008471"><title>Momentum (16, 50.3132)</title></circle>
+<circle cx="920.6" cy="1242.7724205956772" r="2" fill="#008471"><title>Momentum (17, 50.3132)</title></circle>
+<circle cx="937.4" cy="1242.7724205956772" r="2" fill="#008471"><title>Momentum (18, 50.3132)</title></circle>
+<circle cx="954.2" cy="1242.7724205956772" r="2" fill="#008471"><title>Momentum (19, 50.3132)</title></circle>
+<circle cx="971.0" cy="1242.7724205956772" r="2" fill="#008471"><title>Momentum (20, 50.3132)</title></circle>
+<circle cx="987.8" cy="1242.7724205956772" r="2" fill="#008471"><title>Momentum (21, 50.3132)</title></circle>
+<circle cx="1004.6" cy="1242.7724205956772" r="2" fill="#008471"><title>Momentum (22, 50.3132)</title></circle>
+<circle cx="1021.4" cy="1242.7724205956772" r="2" fill="#008471"><title>Momentum (23, 50.3132)</title></circle>
+<circle cx="1038.2" cy="1242.7724205956772" r="2" fill="#008471"><title>Momentum (24, 50.3132)</title></circle>
+<circle cx="1055.0" cy="1242.7724205956772" r="2" fill="#008471"><title>Momentum (25, 50.3132)</title></circle>
+<polyline points="651.80,1127.51 668.60,1127.51 685.40,1127.51 702.20,1127.51 719.00,1127.51 735.80,1127.51 752.60,1127.51 769.40,1127.51 786.20,1127.51 803.00,1127.51 819.80,1127.51 836.60,1127.51 853.40,1127.51 870.20,1127.51 887.00,1127.51 903.80,1127.51 920.60,1127.51 937.40,1127.51 954.20,1127.51 971.00,1127.51 987.80,1127.51 1004.60,1127.51 1021.40,1127.51 1038.20,1127.51 1055.00,1127.51" fill="none" stroke="#c45618" stroke-width="2.5"/>
+<circle cx="651.8" cy="1127.5086814448455" r="2" fill="#c45618"><title>Grafting (1, 57.6065)</title></circle>
+<circle cx="668.6" cy="1127.5086814448455" r="2" fill="#c45618"><title>Grafting (2, 57.6065)</title></circle>
+<circle cx="685.4" cy="1127.5086814448455" r="2" fill="#c45618"><title>Grafting (3, 57.6065)</title></circle>
+<circle cx="702.2" cy="1127.5086814448455" r="2" fill="#c45618"><title>Grafting (4, 57.6065)</title></circle>
+<circle cx="719.0" cy="1127.5086814448455" r="2" fill="#c45618"><title>Grafting (5, 57.6065)</title></circle>
+<circle cx="735.8" cy="1127.5086814448455" r="2" fill="#c45618"><title>Grafting (6, 57.6065)</title></circle>
+<circle cx="752.6" cy="1127.5086814448455" r="2" fill="#c45618"><title>Grafting (7, 57.6065)</title></circle>
+<circle cx="769.4" cy="1127.5086814448455" r="2" fill="#c45618"><title>Grafting (8, 57.6065)</title></circle>
+<circle cx="786.2" cy="1127.5086814448455" r="2" fill="#c45618"><title>Grafting (9, 57.6065)</title></circle>
+<circle cx="803.0" cy="1127.5086814448455" r="2" fill="#c45618"><title>Grafting (10, 57.6065)</title></circle>
+<circle cx="819.8" cy="1127.5086814448455" r="2" fill="#c45618"><title>Grafting (11, 57.6065)</title></circle>
+<circle cx="836.6" cy="1127.5086814448455" r="2" fill="#c45618"><title>Grafting (12, 57.6065)</title></circle>
+<circle cx="853.4" cy="1127.5086814448455" r="2" fill="#c45618"><title>Grafting (13, 57.6065)</title></circle>
+<circle cx="870.2" cy="1127.5086814448455" r="2" fill="#c45618"><title>Grafting (14, 57.6065)</title></circle>
+<circle cx="887.0" cy="1127.5086814448455" r="2" fill="#c45618"><title>Grafting (15, 57.6065)</title></circle>
+<circle cx="903.8" cy="1127.5086814448455" r="2" fill="#c45618"><title>Grafting (16, 57.6065)</title></circle>
+<circle cx="920.6" cy="1127.5086814448455" r="2" fill="#c45618"><title>Grafting (17, 57.6065)</title></circle>
+<circle cx="937.4" cy="1127.5086814448455" r="2" fill="#c45618"><title>Grafting (18, 57.6065)</title></circle>
+<circle cx="954.2" cy="1127.5086814448455" r="2" fill="#c45618"><title>Grafting (19, 57.6065)</title></circle>
+<circle cx="971.0" cy="1127.5086814448455" r="2" fill="#c45618"><title>Grafting (20, 57.6065)</title></circle>
+<circle cx="987.8" cy="1127.5086814448455" r="2" fill="#c45618"><title>Grafting (21, 57.6065)</title></circle>
+<circle cx="1004.6" cy="1127.5086814448455" r="2" fill="#c45618"><title>Grafting (22, 57.6065)</title></circle>
+<circle cx="1021.4" cy="1127.5086814448455" r="2" fill="#c45618"><title>Grafting (23, 57.6065)</title></circle>
+<circle cx="1038.2" cy="1127.5086814448455" r="2" fill="#c45618"><title>Grafting (24, 57.6065)</title></circle>
+<circle cx="1055.0" cy="1127.5086814448455" r="2" fill="#c45618"><title>Grafting (25, 57.6065)</title></circle>
+</svg>
