@@ -1,5 +1,6 @@
 """Wake the authorized research thread on a failed service, stalled progress, or completed archive."""
 
+import json
 import subprocess
 import sys
 import time
@@ -17,15 +18,27 @@ def active(name):
 def reason():
     if (HERE / "REPORT.md").exists() and (HERE / "training_verification.json").exists():
         return "R1 轻量版50步和第10、25、50步AIME评测已完成。请核验第25步主指标、配对区间与每步训练记录，归档并上传 GitHub。"
-    if active("opd-r1gd-train"):
+    fast = active("opd-r1gd-fast")
+    if fast and not (ROOT / "transport-verified.json").is_file():
+        log = ROOT / "driver.jsonl"
+        rows = log.read_text().splitlines() if log.exists() else []
+        if rows and rows[-1].endswith("}") and json.loads(rows[-1])["step"] >= 12:
+            return "R1 轻量版已从第10步恢复并完成两步。请核对原状态恢复、实际步长和切换前后的训练耗时，将核验结果写入 transport-verified.json，继续监控。"
+    if active("opd-r1gd-train") and subprocess.run(
+        ["systemctl", "--user", "is-failed", "--quiet", "opd-r1gd-handoff"],
+    ).returncode == 0:
+        return "R1 轻量版加速切换服务退出，原训练仍在运行。请核验 opd-r1gd-handoff 日志并从有效检查点继续加速方案。"
+    if active("opd-r1gd-train") or fast:
         state = ROOT / "driver.jsonl"
         timeout = 900
-    elif active("opd-r1gd-eval"):
+    elif active("opd-r1gd-handoff"):
+        return
+    elif active("opd-r1gd-eval") or active("opd-r1gd-eval-fast"):
         files = [ROOT / "driver.jsonl", *ROOT.glob("*-aime*-*.log")]
         state = max((p for p in files if p.is_file()), key=lambda p: p.stat().st_mtime)
         timeout = 2100
     else:
-        return "R1 轻量版训练或 AIME 服务退出。请查看 opd-r1gd-train、opd-r1gd-eval 和最近有效检查点或评测回执，修复并继续。"
+        return "R1 轻量版训练或 AIME 服务退出。请查看 opd-r1gd-train、opd-r1gd-fast、opd-r1gd-eval、opd-r1gd-eval-fast 和最近有效检查点或评测回执，修复并继续。"
     if state.exists() and time.time() - state.stat().st_mtime > timeout:
         return "R1 轻量版服务长时间没有新进度。请检查训练与 AIME 日志、显卡和磁盘，并从有效阶段继续。"
 

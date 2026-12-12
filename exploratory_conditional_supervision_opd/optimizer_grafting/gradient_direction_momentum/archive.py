@@ -72,9 +72,14 @@ def training():
     with gzip.open(HERE / "driver.jsonl.gz", "wb", compresslevel=6) as stream:
         stream.write((ROOT / "driver.jsonl").read_bytes())
     shutil.copyfile(ROOT / "config.json", HERE / "config.json")
+    resumed_launches = [json.loads(p.read_text()) for p in sorted(ROOT.glob("launch-from-*.json"))]
+    benchmark = ROOT / "transport_benchmark.json"
+    if benchmark.is_file():
+        shutil.copyfile(benchmark, HERE / benchmark.name)
     save("training_verification.json", dict(base_fixed_prefix_loss=base, panel_sha256=sha(PANEL),
          frozen_probe_sha256=sha(ROOT/"fixed.pt"), checkpoint_receipts={
-             s: json.loads((ROOT/f"evaluated-{s}.json").read_text()) for s in STEPS}))
+             s: json.loads((ROOT/f"evaluated-{s}.json").read_text()) for s in STEPS},
+         resumed_launches=resumed_launches))
     return rows
 
 
@@ -160,11 +165,15 @@ def report(dynamics, stats):
         lines.append(f"| {row['step']} | {a}/360 | {b}/360 | {new:.2f}% | {old:.2f}% | {graft:.2f}% | {d:+.2f} [{lo:+.2f}, {hi:+.2f}] | {l24:,.0f} / {l25:,.0f} |")
     end = dynamics[-1]
     peak = max(r["peak_allocated_gib"] for r in dynamics)
+    runtime = json.loads((HERE / "training_verification.json").read_text())["resumed_launches"]
     lines += [
         "", f"两张 A100 共计 {end['cumulative_gpu_hours']:.2f} 训练 GPU 小时，生成 {end['cumulative_response_tokens']:,} 个训练回答 token，训练记录的峰值 PyTorch 显存为 {peak:.2f} GiB。训练计时含固定前缀监测，评测单独运行。",
         "", "逐步表记录裁剪前后梯度、旧与新动量、衰减前目标和实际更新长度、最终参数移动、固定前缀与在线 loss。第 1 步使用同一梯度复现原 Momentum 原生更新。历史对照使用四卡，这次使用两卡。区间以单条训练轨迹为条件。",
-        "", "[训练逐步表](training_metrics.csv) · [逐题成绩](aime_per_question.csv) · [配对汇总](aime_summary.json) · [评测回执](aime_receipts.json) · [协议](PROTOCOL.md)",
     ]
+    for launch in runtime:
+        restoration = "已恢复" if launch["rollout_rng_restored"] else "未恢复"
+        lines.extend(["", f"从第 {launch['start_step']} 步完整模型和优化器状态续训，通信路径为 {launch['transport']}，rollout 随机状态{restoration}。"])
+    lines.extend(["", "[训练逐步表](training_metrics.csv) · [逐题成绩](aime_per_question.csv) · [配对汇总](aime_summary.json) · [评测回执](aime_receipts.json) · [协议](PROTOCOL.md)"])
     (HERE / "REPORT.md").write_text("\n".join(lines) + "\n")
 
 
