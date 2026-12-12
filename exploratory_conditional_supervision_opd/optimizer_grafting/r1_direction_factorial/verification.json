@@ -1,0 +1,33 @@
+{
+  "reference_commit": "b6cabb9f43e5556616b02acae253c7f3d756f2f5",
+  "folds_sha256": "3ff93084d4a226656b1cae71a391f53b86f9b671471bcdaa2ced879867296832",
+  "panel_sha256": "e700faecb1a58e86dc5feacc03bb8902875b3d4ad3a9c8dabfcf95f49e57e80d",
+  "checks": {
+    "0": {
+      "max_tensor_norm_relative_error": 5.784831471457594e-08,
+      "realized_move_range": [
+        0.03591265126467564,
+        0.03591505567492344
+      ],
+      "max_base_pair_per_token_difference": 7.742595640736205e-07
+    },
+    "10": {
+      "max_tensor_norm_relative_error": 7.355890814838401e-08,
+      "realized_move_range": [
+        0.02088484340091,
+        0.02092641119118515
+      ]
+    },
+    "25": {
+      "max_tensor_norm_relative_error": 6.717053796888777e-08,
+      "realized_move_range": [
+        0.017630330054306115,
+        0.017703896391947194
+      ]
+    }
+  },
+  "missing": {
+    "AdamW@10": "save_freq=25; no checkpoint",
+    "AdamW@25": "four model shards; optimizer shards not saved at step 25"
+  }
+}
