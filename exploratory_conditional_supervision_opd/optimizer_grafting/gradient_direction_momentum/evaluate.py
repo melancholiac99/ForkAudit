@@ -11,6 +11,9 @@ sys.path.insert(0, str(HERE.parent / "long_response/paired50"))
 from run import checkpoint, evaluate, records
 
 
+EVALUATION_ORDER = (25, 10, 50)
+
+
 def verify_states(step):
     folder = ROOT / "checkpoints" / f"global_step_{step}" / "actor"
     assert checkpoint(ROOT, step, world=2)
@@ -32,7 +35,7 @@ def verify_states(step):
 def main():
     torch.set_num_threads(4)
     assert records(ROOT) == list(range(1, 51))
-    for step in (10, 25, 50):
+    for step in EVALUATION_ORDER:
         receipt = ROOT / f"evaluated-{step}.json"
         if receipt.exists():
             continue

@@ -18,6 +18,8 @@ def active(name):
 def reason():
     if (HERE / "REPORT.md").exists() and (HERE / "training_verification.json").exists():
         return "R1 轻量版50步和第10、25、50步AIME评测已完成。请核验第25步主指标、配对区间与每步训练记录，归档并上传 GitHub。"
+    if (ROOT / "evaluated-25.json").is_file() and not (HERE / "primary-aime_summary.json").is_file():
+        return "R1 轻量版第25步 AIME 主评测的8个分片已完成。请用同一配对协议核验主指标并告知用户，同时继续等待第10、50步评测。先把单步结果写入 primary-aime_summary.json，完整报告留待三步齐备。"
     fast = active("opd-r1gd-fast")
     if fast and not (ROOT / "transport-verified.json").is_file():
         log = ROOT / "driver.jsonl"

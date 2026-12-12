@@ -91,13 +91,13 @@ def paired(new, old):
     return [delta.mean().item(), *np.percentile(replicates, [2.5, 97.5]).tolist()]
 
 
-def evaluation():
+def evaluation(steps=STEPS, output_prefix=""):
     with (OLD / "aime_per_question.csv").open() as f:
         controls = {(int(r["step"]), r["year"], int(r["question_index"])): r for r in csv.DictReader(f)}
     ref = json.loads((HERE.parent / "training/intermediate_aime/per_question.json").read_text())
     old_receipts = json.loads((OLD / "aime_receipts.json").read_text())
     counts, receipts, stats = [], {}, []
-    for step in STEPS:
+    for step in steps:
         result, momentum, graft, lengths = [], [], [], []
         weights = None
         for year in YEARS:
@@ -140,12 +140,12 @@ def evaluation():
                           macro_percent=(np.mean(totals, axis=1) / 360 * 100).tolist(),
                           vs_momentum_pp=paired(result, momentum), vs_graft_pp=paired(result, graft),
                           mean_response_tokens=lengths))
-    with (HERE / "aime_per_question.csv").open("w") as stream:
+    with (HERE / f"{output_prefix}aime_per_question.csv").open("w") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(counts[0]))
         writer.writeheader()
         writer.writerows(counts)
-    save("aime_receipts.json", receipts)
-    save("aime_summary.json", dict(primary_step=25, years=YEARS, arms=["lightweight", "momentum", "graft"], steps=stats))
+    save(f"{output_prefix}aime_receipts.json", receipts)
+    save(f"{output_prefix}aime_summary.json", dict(primary_step=25, years=YEARS, arms=["lightweight", "momentum", "graft"], steps=stats))
     return stats
 
 
