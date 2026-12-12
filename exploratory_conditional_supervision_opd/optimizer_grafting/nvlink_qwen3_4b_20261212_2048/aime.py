@@ -140,7 +140,7 @@ def main(arm, lane):
         engine = LLM(model=str(model_path), tokenizer=str(base), dtype='bfloat16',
                      max_model_len=cap+max(len(x[2]) for x in jobs), seed=1001,
                      tensor_parallel_size=1, enable_prefix_caching=True, gpu_memory_utilization=float(os.getenv("FORKAUDIT_EVAL_GPU_MEMORY", ".91")),
-                     disable_log_stats=False, max_num_seqs=40)
+                     disable_log_stats=False, max_num_seqs=int(os.getenv("FORKAUDIT_MAX_SEQS","40")))
 
 
         prompts = [{'prompt_token_ids':j[2]} for j in missing]
