@@ -40,8 +40,9 @@ from tempfile import TemporaryDirectory
 
 q, graft, local = map(Path, sys.argv[1:])
 exports=[(q/f'eval-step{step}'/'momentum',local/'aime-2048-momentum'/f'step{step}'/'momentum')
-         for step in (10,25,50)]
-exports.append((graft/'eval-step50'/'graft',local/'aime-2048'/'step50'/'graft'))
+         for step in (10,25,50) if not (q/f'eval-step{step}'/'aime-results.json').is_file()]
+if not (graft/'eval-step50'/'aime-results.json').is_file():
+    exports.append((graft/'eval-step50'/'graft',local/'aime-2048'/'step50'/'graft'))
 for source, target in exports:
     expected=(source/'.complete').read_text().strip()
     def valid(path):
