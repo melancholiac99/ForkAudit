@@ -41,6 +41,28 @@ def sha(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
+def archived_interruptions():
+    receipts = sorted(ROOT.glob("interrupted-*/receipt.json"))
+    if not receipts:
+        return []
+    replays = sorted(ROOT.glob("driver.before-resume-*.jsonl"))
+    records = []
+    for i, receipt in enumerate(receipts):
+        record = json.loads(receipt.read_text())
+        if i < len(replays):
+            raw = replays[i].read_bytes()
+            rows = [json.loads(line) for line in raw.splitlines()]
+            assert [row["step"] for row in rows] == list(range(1, record["last_logged_step"] + 1))
+            discarded = rows[record["durable_step"]:]
+            record["discarded_logged_gpu_hours"] = sum(2 * row["data"]["timing_s/step"] / 3600 for row in discarded)
+            name = f"interrupted-attempt-{i + 1}.jsonl.gz"
+            with gzip.open(HERE / name, "wb", compresslevel=6) as stream:
+                stream.write(raw)
+            record["archived_log"] = name
+        records.append(record)
+    return records
+
+
 def training():
     logs = [json.loads(line) for line in (ROOT / "driver.jsonl").read_text().splitlines()]
     assert [row["step"] for row in logs] == list(range(1, 51))
@@ -80,7 +102,7 @@ def training():
     save("training_verification.json", dict(base_fixed_prefix_loss=base, panel_sha256=sha(PANEL),
          frozen_probe_sha256=sha(ROOT/"fixed.pt"), checkpoint_receipts={
              s: json.loads((ROOT/f"evaluated-{s}.json").read_text()) for s in STEPS},
-         resumed_launches=resumed_launches))
+         resumed_launches=resumed_launches, interruptions=archived_interruptions()))
     return rows
 
 
@@ -166,14 +188,17 @@ def report(dynamics, stats):
         lines.append(f"| {row['step']} | {a}/360 | {b}/360 | {new:.2f}% | {old:.2f}% | {graft:.2f}% | {d:+.2f} [{lo:+.2f}, {hi:+.2f}] | {l24:,.0f} / {l25:,.0f} |")
     end = dynamics[-1]
     peak = max(r["peak_allocated_gib"] for r in dynamics)
-    runtime = json.loads((HERE / "training_verification.json").read_text())["resumed_launches"]
+    verification = json.loads((HERE / "training_verification.json").read_text())
     lines += [
         "", f"两张 A100 共计 {end['cumulative_gpu_hours']:.2f} 训练 GPU 小时，生成 {end['cumulative_response_tokens']:,} 个训练回答 token，训练记录的峰值 PyTorch 显存为 {peak:.2f} GiB。训练计时含固定前缀监测，评测单独运行。",
         "", "逐步表记录裁剪前后梯度、旧与新动量、衰减前目标和实际更新长度、最终参数移动、固定前缀与在线 loss。第 1 步使用同一梯度复现原 Momentum 原生更新。历史对照使用四卡，这次使用两卡。区间以单条训练轨迹为条件。",
     ]
-    for launch in runtime:
+    for launch in verification["resumed_launches"]:
         restoration = "已恢复" if launch["rollout_rng_restored"] else "未恢复"
         lines.extend(["", f"从第 {launch['start_step']} 步完整模型和优化器状态续训，通信路径为 {launch['transport']}，rollout 随机状态{restoration}。"])
+    for event in verification["interruptions"]:
+        if "discarded_logged_gpu_hours" in event:
+            lines.extend(["", f"第 {event['incomplete_step']} 步首次保存时触发主机内存保护。已从第 {event['durable_step']} 步恢复。作废轨迹中已落盘的重复步骤额外用时 {event['discarded_logged_gpu_hours']:.2f} GPU 小时，部分写入、中间启动耗时另计。 [中断日志]({event['archived_log']})"])
     transport_check = HERE / "transport-verified.json"
     if transport_check.is_file():
         speed = json.loads(transport_check.read_text())

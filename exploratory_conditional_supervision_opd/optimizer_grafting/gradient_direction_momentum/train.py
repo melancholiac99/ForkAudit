@@ -14,6 +14,7 @@ ROOT = Path("/mnt/data5/ForkAudit/r1-gradient-direction-momentum")
 REFERENCE = Path.home() / ".local/share/ForkAudit/momentum-formal50"
 SHORT = Path("/tmp/opd-r1gd")
 CHECKPOINT_STEPS = (10, 25, 50)
+RECOVERY_STEP = 20
 TRANSPORT_ENV = {
     "default": {},
     "shm-copy": {
@@ -58,7 +59,7 @@ def configure():
 def resume_checkpoint(log_path):
     checkpoints = ROOT / "checkpoints"
     step = int((checkpoints / "latest_checkpointed_iteration.txt").read_text())
-    assert step in CHECKPOINT_STEPS and step < 50
+    assert step in (*CHECKPOINT_STEPS, RECOVERY_STEP) and step < 50
     folder = checkpoints / f"global_step_{step}"
     state_files = [folder / "data.pt"]
     state_files.extend(
@@ -114,6 +115,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--transport", choices=TRANSPORT_ENV, default="default")
+    parser.add_argument("--checkpoint-recovery", action="store_true")
     options = parser.parse_args()
     ROOT.mkdir(exist_ok=True)
     if not SHORT.exists():
@@ -123,6 +125,11 @@ def main():
         (ROOT / name).mkdir(exist_ok=True)
     log_path = ROOT / "driver.jsonl"
     backend = configure()
+    save_steps = CHECKPOINT_STEPS
+    if options.checkpoint_recovery:
+        from checkpoint_recovery import prepare
+        prepare(backend)
+        save_steps = (*save_steps, RECOVERY_STEP)
     config = json.loads((REFERENCE / "config.json").read_text())
     argv = [
         value.replace(str(REFERENCE), str(ROOT)).replace("/tmp/opd-m50", str(SHORT))
@@ -148,14 +155,16 @@ def main():
             ["sha256sum", str(REFERENCE / "config.json")], text=True,
         ).split()[0]
         (ROOT / "config.json").write_text(json.dumps(config, indent=2) + "\n")
-    minimum_free_gib = 14 * sum(s > step for s in CHECKPOINT_STEPS) + 5
+    minimum_free_gib = 14 * sum(s > step for s in save_steps) + 5
     assert shutil.disk_usage(ROOT).free >= minimum_free_gib * 1024**3
     transport = TRANSPORT_ENV[options.transport]
     argv.extend(f"+ray_kwargs.ray_init.runtime_env.env_vars.{k}={json.dumps(v)}" for k, v in transport.items())
     if options.resume or transport:
         launch_record = ROOT / f"launch-from-{step}-{time.time_ns()}.json"
         launch_record.write_text(json.dumps(dict(start_step=step, transport=options.transport,
-                                                  rollout_rng_restored=rollout_file is not None, argv=argv), indent=2) + "\n")
+                                                rollout_rng_restored=rollout_file is not None,
+                                                checkpoint_recovery=options.checkpoint_recovery,
+                                                argv=argv), indent=2) + "\n")
     env = dict(
         os.environ, CUDA_VISIBLE_DEVICES="0,1", OPD_FIXED_MOMENTUM_LR=str(config["alpha"]),
         OPD_FIXED_PROBE=str(ROOT / "fixed.pt"), GRAFT_RUN=str(ROOT),
