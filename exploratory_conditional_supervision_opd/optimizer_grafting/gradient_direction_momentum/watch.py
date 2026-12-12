@@ -16,6 +16,15 @@ def active(name):
 
 
 def reason():
+    if (ROOT / "run-to-25.json").exists() and not (ROOT / "step25-reported.json").exists():
+        if (HERE / "primary-aime_summary.json").exists():
+            return "R1 轻量版第25步 AIME 已齐。请核验同一步 Momentum 主指标、配对区间和第10步固定的几何题及逐题差异是否延续，上传 GitHub 后写入 step25-reported.json，训练保持暂停。"
+        if not active("opd-r1gd-aime25"):
+            return "R1 第25步评测队列退出，请检查 opd-r1gd-fast 与 opd-r1gd-aime25、检查点和回执，从有效阶段继续，训练只到25步。"
+        files = [ROOT / "driver.jsonl", ROOT / "launch.log", *ROOT.glob("25-aime*.log")]
+        if time.time() - max(p.stat().st_mtime for p in files) > 1800:
+            return "R1 轻量版第25步任务长时间无进度，请检查训练和评测日志。"
+        return
     if (HERE / "REPORT.md").exists() and (HERE / "training_verification.json").exists():
         return "R1 轻量版50步和第10、25、50步AIME评测已完成。请核验第25步主指标、配对区间与每步训练记录，归档并上传 GitHub。"
     if (ROOT / "paused-after-20.json").is_file() and (HERE / "step10-aime_summary.json").is_file():
