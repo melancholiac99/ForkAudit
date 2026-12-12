@@ -28,7 +28,7 @@ def write(path, contents):
 
 def main():
     new, counts, keys = panel(EVAL, 'graft')
-    assert new == read(EVAL / 'aime-results.json') and new['total'] == 720
+    assert json.loads(json.dumps(new)) == read(EVAL / 'aime-results.json') and new['total'] == 720
     references = [
         ('2048 Grafting @25', STEP25 / 'eval-step25', 'graft'),
         ('7168 Grafting @50', LONG / 'eval-step50', 'graft'),

@@ -6,7 +6,7 @@ import sys
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT / 'eval-step25'))
+sys.path.insert(0, str(ROOT / 'eval-step50'))
 from grade_aime import correct
 
 YEARS = (2024, 2025)
